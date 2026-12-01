@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-01T13:33:33.910Z",
+        "reason": "user confirmed: accent emerald + Inter chốt trong docs/DESIGN_SYSTEM.md"
+      }
+    ]
+  }
+}
