@@ -2,6 +2,7 @@
 const nav = [
   { to: '/', label: 'Home' },
   { to: '/portfolio', label: 'Portfolio' },
+  { to: '/blog', label: 'Blog' },
 ]
 </script>
 

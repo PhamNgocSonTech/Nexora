@@ -74,4 +74,66 @@
   .container-page {
     @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
   }
+
+  /* Prose — editorial reading surface for MDC output */
+  .prose-editorial {
+    @apply text-slate-200;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .prose-editorial > * + * {
+    @apply mt-6;
+  }
+  .prose-editorial p {
+    max-width: 65ch;
+  }
+  .prose-editorial h2 {
+    @apply mt-16 text-2xl sm:text-3xl font-semibold text-slate-50;
+    letter-spacing: -0.03em;
+  }
+  .prose-editorial h3 {
+    @apply mt-10 text-xl font-semibold text-slate-100;
+    letter-spacing: -0.02em;
+  }
+  .prose-editorial strong {
+    @apply font-semibold text-slate-50;
+  }
+  .prose-editorial :where(p, li) a {
+    @apply text-accent-hi underline decoration-slate-700 underline-offset-4 hover:decoration-accent-hi transition-colors;
+  }
+  .prose-editorial :where(h1, h2, h3, h4) a {
+    @apply no-underline;
+    color: inherit;
+  }
+  .prose-editorial ul {
+    @apply pl-5 space-y-2;
+    list-style: none;
+  }
+  .prose-editorial ul > li {
+    position: relative;
+  }
+  .prose-editorial ul > li::before {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 0.75em;
+    width: 6px;
+    height: 1px;
+    background: rgb(52 211 153);
+  }
+  .prose-editorial code:not(pre code) {
+    @apply font-mono text-[0.92em] px-1.5 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-200;
+  }
+  .prose-editorial pre {
+    @apply mt-8 overflow-x-auto rounded-xl border border-slate-800 bg-[#0a0e17] p-5 text-sm leading-relaxed;
+  }
+  .prose-editorial pre code {
+    @apply font-mono;
+    background: transparent;
+  }
+  .prose-editorial blockquote {
+    @apply mt-8 pl-5 text-slate-300 italic;
+    border-left: 1px solid rgb(52 211 153);
+    max-width: 60ch;
+  }
 }

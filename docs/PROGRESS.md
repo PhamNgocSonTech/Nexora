@@ -49,6 +49,72 @@ Log tiến trình xuyên session. Mỗi session cập nhật 1 block ngày + che
 
 **Next:** Auth (nuxt-auth-utils) + admin CRUD portfolio.
 
+---
+
+## 2026-12-01 — Session: Blog module (branch `feat/blog`)
+
+### Backend
+- [x] Schema `posts` + enum `post_status` (draft|published)
+- [x] Seed 2 bài markdown chất (self-host vs Vercel, tech stack Nexora)
+- [x] API `GET /api/blog`, `GET /api/blog/:slug` — parse markdown qua `@nuxtjs/mdc`
+- [x] RSS feed `/blog/rss.xml` — nitro route, 2 item, pubDate chuẩn RFC 822
+
+### UI — Editorial mode
+- [x] `@nuxtjs/mdc` wire trong `nuxt.config.ts` + Shiki `github-dark` theme
+- [x] Nav thêm "Blog" trong `app/layouts/default.vue`
+- [x] `/blog` — divider list, mono eyebrow (date + reading time), big title hover accent
+- [x] `/blog/[slug]` — reading progress bar sticky top, display heading, prose-editorial typography
+- [x] CSS tokens `prose-editorial` trong `main.css`: 17px body line-height 1.75, max 65ch, custom bullet accent, inline code chips, code block rounded, blockquote border-l 1px emerald
+
+### Scripts & verification
+- [x] `db:seed:portfolio` + `db:seed:blog` + `db:seed` chạy cả 2
+- [x] Local verify: 3 trang + RSS XML render OK
+- [x] Tests pass 2/2, typecheck pass, impeccable detect zero finding
+
+**Next:** Projects module (case study) — reuse pattern từ blog.
+
+---
+
+## 2026-12-01 — Session cont: Blog authors + tags + cover + share (branch `feat/blog`)
+
+### Schema
+- [x] `users`: thêm `displayName`, `avatarUrl`, `bio`
+- [x] `posts`: thêm `authorId` FK → users, `coverImageUrl`
+- [x] Bảng mới `tags` + `post_tags` (M2M, cascade delete)
+- [x] Relations trong Drizzle (one-to-many author, many-to-many tags)
+
+### Seed & API
+- [x] Seed 1 user "Sơn" + 6 tags, wire vào 2 bài có sẵn
+- [x] `/api/blog?tag=xxx` filter theo tag (subquery innerJoin)
+- [x] `/api/blog/:slug` return author + tags
+- [x] `/api/blog/:slug/related` — thuật toán **shared-tag score** (groupBy, count distinct tag), order theo score desc rồi publishedAt
+
+### UI
+- [x] Cover image hero trên detail + preview card trên list (aspect-[16/10], object-cover)
+- [x] 2 cover SVG abstract (server rack + stack blocks) — theme emerald + slate
+- [x] Byline: avatar (SVG init "S"), displayName, bio ngắn
+- [x] Tag chips clickable → filter, filter banner có nút xoá
+- [x] `BlogShareBar` — share X + copy link (clipboard API, "copied" feedback)
+- [x] "Đọc tiếp" section cuối bài — 3-column grid related posts
+
+### Static assets (local, approach B theo quyết định)
+- [x] `public/img/blog/self-host.svg`
+- [x] `public/img/blog/tech-stack.svg`
+- [x] `public/img/author/son.svg`
+
+### Verify
+- [x] Tag filter: `/blog?tag=devops` lọc đúng
+- [x] Related: 1 bài hiện khi share tag
+- [x] Share bar: X intent URL, clipboard copy, "copied" state
+- [x] Typecheck pass, tests 2/2 pass, impeccable detect 0 finding
+
+### Chưa làm — backlog (chờ auth)
+- Like/comment → cần session auth, tránh spam
+- Upload image thật qua UI → cần storage (VPS disk hoặc R2)
+- View count → nghĩ sau (có thể dùng umami/plausible self-host thay vì tự đếm)
+
+**Next:** Auth + admin CRUD.
+
 **Chưa làm (backlog):**
 - Auth (nuxt-auth-utils) + trang `/admin` CRUD portfolio
 - Blog module

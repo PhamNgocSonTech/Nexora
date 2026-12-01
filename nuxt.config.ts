@@ -7,10 +7,18 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     '@nuxt/fonts',
     '@nuxt/icon',
+    '@nuxtjs/mdc',
     '@pinia/nuxt',
     '@vueuse/nuxt',
     'nuxt-auth-utils',
   ],
+
+  mdc: {
+    highlight: {
+      theme: { default: 'github-dark', dark: 'github-dark' },
+      langs: ['ts', 'js', 'vue', 'bash', 'sql', 'json', 'yaml', 'md'],
+    },
+  },
 
   css: ['~/assets/css/main.css'],
 
