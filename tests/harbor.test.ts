@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { CORE, ISLANDS } from '~/utils/islands'
+import { PAST } from '~/utils/past'
 import { findRoute, isWater, nearestWater, step, type Point } from '../shared/utils/harbor'
 import { CAPACITY, Harbor, parseMessage, SILENCE_LIMIT } from '../server/utils/harbor'
 
@@ -8,10 +9,11 @@ const T = 1_000_000
 describe('sea map', () => {
   it('puts every island on land', () => {
     for (const i of [CORE, ...ISLANDS]) expect(isWater(i.x, i.y), i.key).toBe(false)
+    for (const p of PAST) expect(isWater(...p.rest), p.slug).toBe(false)
   })
 
   it('finds a way by water between any two sides', () => {
-    const corners: Point[] = [[6.2, -6.2], [6.2, 6.2], [-6.2, 6.2], [-6.2, -6.2], [18, 4], [-4, -18]]
+    const corners: Point[] = [[6.2, -6.2], [6.2, 6.2], [-6.2, 6.2], [-6.2, -6.2], [17.5, 8], [-16.5, -6.5], [13.5, -5.5], [-5.5, 13.5]]
     for (const from of corners)
       for (const to of corners) {
         let here = from

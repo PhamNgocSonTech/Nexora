@@ -1,3 +1,4 @@
+import { type Rank } from '#shared/utils/timeline'
 import {
   blob, box, circle, cyl, floor, lamp, lit, loft, palm, pyramid, roundRect, scale, shade, slab, tree, wallL, wallR, worker,
   type Face, type P2,
@@ -118,6 +119,8 @@ export type World = {
   posts: number
   latestPostAt: string | null
   commits: { nexora: number | null; buddio: number | null }
+  // How far the harbour in the middle has grown. Leave out for today's.
+  rank?: Rank
 }
 
 export const QUIET_WORLD: World = { posts: 2, latestPostAt: null, commits: { nexora: 4, buddio: null } }
@@ -140,7 +143,7 @@ export function islandFact(i: Island, w: World): string {
 
 export type Layer =
   | { cls?: string; faces: Face[] }
-  | { slot: 'beam' | 'jib' | 'buds'; fast?: boolean }
+  | { slot: 'beam' | 'jib' | 'buds' | 'crest'; fast?: boolean }
   | { glow: [number, number, number][] }
 
 const CREAM = '#f4ede1'
@@ -165,6 +168,19 @@ export const COASTS: Record<IslandKey, P2[]> = {
   crm: roundRect(-4, -3.9, 8, 7.8, 1.9),
 }
 
+const TODAY: Rank = 4
+const HARBOR_COASTS: Record<Rank, P2[]> = {
+  0: blob(0, 0, 2.3, [0.05, 0.03]),
+  1: blob(0, 0, 3.4, [0.03, 0.02]),
+  2: roundRect(-4, -4, 8, 8, 1.4),
+  3: COASTS.core,
+  4: COASTS.core,
+}
+const HARBOR_RISE: Record<Rank, number> = { 0: 0.35, 1: 0.5, 2: 0.9, 3: 1.3, 4: 1.5 }
+
+export const coastOf = (i: Island, w: World = QUIET_WORLD) => (i.key === 'core' ? HARBOR_COASTS[w.rank ?? TODAY] : COASTS[i.key])
+export const riseOf = (i: Island, w: World = QUIET_WORLD) => (i.key === 'core' ? HARBOR_RISE[w.rank ?? TODAY] : i.rise)
+
 function pier(side: 'x+' | 'x-' | 'y+' | 'y-', edge: number, rise: number): Face[] {
   const z = 0.22 - rise
   const at = side.endsWith('+') ? edge - 0.3 : -edge - 0.75
@@ -176,14 +192,6 @@ function land(i: Island): Face[] {
   const coast = COASTS[i.key]
   const h = i.rise
   const top = (k: number, c: string) => floor(scale(coast, k), 0, c)
-  if (i.key === 'core')
-    return [
-      ...pier('x-', 4.7, h), ...pier('y-', 4.7, h),
-      ...loft(coast, -h, h, '#a3b1c6'),
-      top(0.93, i.ground),
-      floor(roundRect(-4, 0.2, 8, 3.7, 0.4), 0, shade(i.ground, 0.8)),
-      ...pier('x+', 4.7, h), ...pier('y+', 4.7, h),
-    ]
   if (i.key === 'blog')
     return [
       ...pier('x-', 4.1, h),
@@ -202,6 +210,34 @@ function land(i: Island): Face[] {
     ...loft(coast, -h, h, rim, 0.97),
     top(0.9, i.ground),
     ...(i.key === 'portfolio' ? pier('y+', 4.1, h) : []),
+  ]
+}
+
+const GOLD = '#fbbf24'
+const MARBLE = '#f3effc'
+
+function harborLand(rank: Rank, ground: string): Face[] {
+  const coast = HARBOR_COASTS[rank]
+  const h = HARBOR_RISE[rank]
+  const top = (k: number, c: string) => floor(scale(coast, k), 0, c)
+  if (rank === 0) return [...loft(coast, -h, h, SAND, 0.94), top(0.7, '#8fae6a')]
+  if (rank === 1) return [...pier('x+', 3.2, h), ...loft(coast, -h, h, SAND, 0.96), top(0.86, '#6fa56c'), ...pier('y+', 3.2, h)]
+  const edge = rank === 2 ? 4 : 4.7
+  const back = [...pier('x-', edge, h), ...pier('y-', edge, h)]
+  const front = [...pier('x+', edge, h), ...pier('y+', edge, h)]
+  if (rank === 2) return [...back, ...loft(coast, -h, h, '#9a8c7a'), top(0.92, '#4f9a74'), ...front]
+  const yard = floor(roundRect(-4, 0.2, 8, 3.7, 0.4), 0, shade(ground, rank === 4 ? 0.72 : 0.8))
+  if (rank === 3) return [...back, ...loft(coast, -h, h, '#a3b1c6'), top(0.93, ground), yard, ...front]
+  return [
+    ...back,
+    ...loft(coast, -h, h * 0.62, '#b9aede'),
+    ...loft(scale(coast, 1.012), -h * 0.38, h * 0.16, GOLD),
+    ...loft(coast, -h * 0.22, h * 0.22, MARBLE),
+    top(0.95, GOLD),
+    top(0.925, '#149a70'),
+    floor(roundRect(-4.08, 0.12, 8.16, 3.86, 0.45), 0, GOLD),
+    yard,
+    ...front,
   ]
 }
 
@@ -275,10 +311,70 @@ const PLOTS: [number, number, string][] = [
 ]
 const PLOT_ORDER = [3, 1, 0, 2, 4]
 
+const camp = (): Layer[] => [
+  { glow: [[0.7, 0.8, 1.3]] },
+  {
+    faces: [
+      ...palm(-1.1, -0.9, 1.7),
+      ...loft([[-0.7, -0.9], [0.9, -0.9], [0.9, 0.5], [-0.7, 0.5]], 0, 1.15, '#e2b07a', 0),
+      ...box(0.5, 0.95, 0, 0.55, 0.14, 0.1, WOOD),
+      ...box(0.7, 0.75, 0, 0.14, 0.55, 0.12, WOOD),
+    ],
+  },
+  { cls: 'blink', faces: lit(loft(circle(0.77, 1, 0.2, 6), 0.12, 0.5, '#fb923c', 0)) },
+]
+
+const hamlet = (): Layer[] => [
+  { glow: [[1.9, 1.7, 1.5]] },
+  {
+    faces: [
+      ...tree(-2.2, -1.4, 0.9, PINE),
+      ...tree(1.9, -1.9, 0.8, PINE),
+      ...house(-1.3, -1.6, '#d97757'),
+      ...house(0.6, -0.3, '#c98a4b'),
+      floor([[-0.7, -0.4], [-0.1, -0.4], [0.5, 2.7], [-0.2, 2.7]], 0, PATH),
+      ...box(-2.1, 0.7, 0, 0.9, 0.9, 0.7, WOOD),
+      ...box(-1.9, 1.7, 0, 0.7, 0.7, 0.5, shade(WOOD, 1.2)),
+      ...lamp(1.8, 1.8),
+    ],
+  },
+]
+
+// Top of the terrace the palace stands on.
+const BASE = 1.27
+
+const spire = (x: number, y: number, h: number, roof: string): Face[] => [
+  ...cyl(x, y, 0.55, BASE, h, MARBLE),
+  ...cyl(x, y, 0.66, BASE + h, 0.16, GOLD),
+  ...loft(circle(x, y, 0.64), BASE + 0.16 + h, 1.35, roof, 0),
+  ...lit(cyl(x, y, 0.1, BASE + 1.5 + h, 0.22, '#fde68a')),
+]
+
+function palace(x: number, y: number): Face[] {
+  const z = BASE
+  const front = y + 2.5
+  return [
+    ...box(x, y, z, 2.7, 2.5, 2.4, MARBLE),
+    ...lit([0.3, 1.8].map((o) => wallL(front, x + o, z + 1.1, 0.6, 0.85, '#fde68a'))),
+    wallL(front, x + 1.05, z, 0.6, 1.15, '#7c3aed'),
+    ...lit([0.35, 1.45].map((o) => wallR(x + 2.7, y + o, z + 1.1, 0.6, 0.85, '#fde68a'))),
+    ...box(x - 0.12, y - 0.12, z + 2.4, 2.94, 2.74, 0.2, GOLD),
+    ...box(x + 0.4, y + 0.35, z + 2.6, 1.9, 1.8, 1.3, MARBLE),
+    ...lit([wallL(y + 2.15, x + 0.95, z + 2.95, 0.8, 0.65, '#fde68a'), wallR(x + 2.3, y + 0.85, z + 2.95, 0.8, 0.65, '#fde68a')]),
+    ...box(x + 0.3, y + 0.25, z + 3.9, 2.1, 2, 0.18, GOLD),
+    ...loft([[x + 0.45, y + 0.4], [x + 2.25, y + 0.4], [x + 2.25, y + 2.1], [x + 0.45, y + 2.1]], z + 4.08, 1.1, '#7c3aed', 0.18),
+    ...box(x + 1.18, y + 1.08, z + 5.18, 0.34, 0.34, 0.12, GOLD),
+  ]
+}
+
 const RECENT = 7 * 86_400_000
 
 const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
   core: ({ color: c }, w) => {
+    const rank = w.rank ?? TODAY
+    if (rank === 0) return camp()
+    if (rank === 1) return hamlet()
+    const royal = rank === 4
     const rack = (x: number, y: number, h: number) => [
       ...box(x, y, 0, 1.7, 1.7, h, '#64748b'),
       ...Array.from({ length: Math.floor((h - 0.4) / 0.55) }, (_, i) =>
@@ -291,6 +387,45 @@ const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
           .filter((i) => i % 2 === odd)
           .map((i) => wallL(y + 1.7, x + 0.32 + (i % 3) * 0.3, 0.39 + i * 0.55, 0.3, 0.16, '#6ee7b7')),
       ).map((f) => ({ ...f, lit: false }))
+    const store = (x: number, y: number, tiers: number, ring: string) =>
+      Array.from({ length: tiers }, (_, i) => [
+        ...cyl(x, y, 1.2, i * 0.9, 0.68, CREAM),
+        ...(i < tiers - 1 || royal ? cyl(x, y, royal ? 1.24 : 1, i * 0.9 + 0.68, royal ? 0.12 : 0.22, ring) : []),
+      ]).flat()
+    if (rank === 2)
+      return [
+        { glow: [[2.9, -2.6, 1.6], [-2.9, 3, 1.6]] },
+        { faces: [...rack(-2.9, -2.9, 3), ...house(0.2, -2.6, '#fb923c'), ...lamp(3, -2.8)] },
+        { cls: 'blink', faces: leds(-2.9, -2.9, 3, 0) },
+        { faces: [...store(1.9, 0, 2, c), ...cargo(2), ...lamp(-3, 3.1), ...tree(2.8, 2.4, 0.8, PINE)] },
+      ]
+    if (royal)
+      return [
+        { glow: [[-3.6, 3.6, 2], [3.7, -3.4, 2], [3.7, 3.6, 2], [-0.9, -0.9, 2.6]] },
+        {
+          faces: [
+            ...loft(roundRect(-4.3, -4.3, 6.9, 4.3, 0.5), 0, 0.55, '#cfc4f0'),
+            ...loft(roundRect(-4.3, -4.3, 6.9, 4.3, 0.5), 0.55, 0.12, GOLD),
+            ...loft(roundRect(-4.1, -4.1, 6.5, 3.9, 0.45), 0.67, 0.5, MARBLE),
+            ...loft(roundRect(-4.1, -4.1, 6.5, 3.9, 0.45), 1.17, 0.1, GOLD),
+            ...spire(-3.4, -3.3, 2.6, '#7c3aed'),
+            ...palace(-2.55, -3.75),
+            ...spire(1.55, -3.3, 2.6, '#7c3aed'),
+            ...spire(-3.4, -0.95, 1.5, '#7c3aed'),
+            ...spire(1.55, -0.95, 1.5, '#7c3aed'),
+            ...lamp(3.8, -3.6),
+          ],
+        },
+        { slot: 'crest' },
+        {
+          faces: [
+            ...store(3.1, -1.3, 2, GOLD),
+            ...cargo(w.commits.nexora ?? 3),
+            ...lamp(-3.7, 3.7),
+            ...lamp(3.8, 3.7),
+          ],
+        },
+      ]
     return [
       { glow: [[-3.6, 3.6, 1.7], [3.7, -3.4, 1.7], [3.7, 3.6, 1.7]] },
       { faces: [...rack(-3.5, -3.5, 4.8), ...rack(-1.4, -3.5, 3.6), ...lamp(3.8, -3.6)] },
@@ -469,4 +604,7 @@ const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
   ],
 }
 
-export const islandLayers = (i: Island, w: World = QUIET_WORLD): Layer[] => [{ faces: land(i) }, ...art[i.key](i, w)]
+export const islandLayers = (i: Island, w: World = QUIET_WORLD): Layer[] => [
+  { faces: i.key === 'core' ? harborLand(w.rank ?? TODAY, i.ground) : land(i) },
+  ...art[i.key](i, w),
+]

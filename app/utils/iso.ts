@@ -77,7 +77,9 @@ export function loft(base: P2[], z: number, h: number, color: string, topScale =
       const s = nx * mx + ny * my < 0 ? -1 : 1
       nx = (nx / len) * s
       ny = (ny / len) * s
-      return { a, b, nx, ny, depth: mx + my }
+      // Rounded, because Node and browsers disagree on the last digit of sin and cos, and faces at
+      // equal depth would then be drawn in a different order on each.
+      return { a, b, nx, ny, depth: Math.round((mx + my) * 1e6) }
     })
     .filter((e) => topScale !== botScale || e.nx + e.ny > 0.001)
     .sort((p, q) => p.depth - q.depth)

@@ -170,6 +170,25 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 
 ---
 
+## 2026-12-29 — Cỗ máy thời gian, thời tiết, chai thư (branch `feat/time-machine`)
+
+- [x] Thanh thời gian 2022 đến nay: 6 đảo dự án cũ nhô lên theo thứ tự thật, rồi lùi ra rìa khi Nexora xuất hiện
+- [x] Đảo Nexora lên cấp từ Lv 1 (túp lều) tới Lv 100 (cung điện), kèm 5 bậc huy hiệu; cấp tính từ số công nghệ học thêm
+- [x] Thời tiết thật ở TP.HCM: mây, mưa, dông
+- [x] Chai thư trôi trên biển: danh ngôn tiếng Anh nguyên văn kèm bản dịch và nguồn
+- [x] Chai vàng: câu của ngày, ai cũng thấy cùng một câu, đổi lúc 0h giờ Việt Nam; 31 câu, một tháng mới lặp
+
+**Tiếp theo:** phòng tranh bên trong đảo Portfolio, treo theo dòng tiến hóa của từng bài toán.
+
+**Tồn đọng, đã duyệt nhưng để sau:**
+- [ ] Đua thuyền: vòng đua quanh đảo, bóng ma kỷ lục, bảng xếp hạng do server tính giờ
+- [ ] Bấm khối ở Playground thì đổ, bấm tai nghe thì nắp đóng mở
+- [ ] "Xem cách trang này chạy" bản gọn cho trang chủ
+- [ ] Mang tính năng của Dream Diary sang blog (viết bài trên web, bài xem nhiều), cần đăng nhập trước
+- [ ] VPS: chỉ làm khi Sơn thấy trang đủ wow
+
+---
+
 **Chưa làm (backlog):**
 - Push `feat/blog` → PR → merge `main`
 - Auth (nuxt-auth-utils) + trang `/admin` CRUD portfolio
