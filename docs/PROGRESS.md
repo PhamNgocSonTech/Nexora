@@ -127,9 +127,24 @@ Log tiến trình xuyên session. Mỗi session cập nhật 1 block ngày + che
 
 ---
 
-## Hiện trạng (2026-12-29)
+## 2026-12-29 — Trang chủ quần đảo isometric (branch `feat/home-isometric`, tách từ `feat/blog`)
 
-- Nexora không có code mới từ sau blog. Nhánh `feat/blog` đã commit (`9ca80c0`), chưa push, chưa có PR.
+- [x] Trang chủ mới: 7 đảo SVG, cáp nối, hải đăng, cần cẩu, tai nghe Buddio; bấm vào đảo thì phóng tới rồi mở trang
+- [x] Accent riêng cho Portfolio (amber) và Blog (sky)
+- [x] Portfolio: thêm Buddio, ẩn "Demo Analytics Dashboard" (dữ liệu mẫu)
+- [x] Bỏ các câu nói đã chạy trên VPS vì chưa deploy
+- [x] Sửa lỗi hydration ở `/blog` (link lồng trong link)
+- [x] Thương hiệu: logo mẹ Nexora + 7 logo con (nét chữ, màu, nét gạch riêng), trang `/brand`, favicon, header và footer mới
+- [x] Trang chủ thêm: bộ sản phẩm, Buddio với popup mô phỏng, bốn lớp công nghệ, bài mới. Hero và danh sách trạng thái giữ nguyên
+- [x] **Chốt logo (2026-12-29):** chữ N đặc, hai móc mờ gợi dấu vô cực. Ý nghĩa: sáng tạo không ngừng, không giới hạn, không bỏ cuộc. Không vẽ lại nếu Sơn không yêu cầu
+- [x] Quần đảo nâng cấp: biển, bờ đảo riêng, thuyền, hải âu, dữ liệu thật (`/api/world`), ngày / hoàng hôn / đêm theo giờ Việt Nam
+- [ ] Quần đảo, để sau: bấm khối ở Playground thì khối đổ; bấm tai nghe thì nắp đóng mở
+- [ ] Đặt `progress` thật cho Playground, Tools, CRM (đang để 0.1)
+- [ ] Portfolio có hình và câu chuyện thật cho từng dự án
+- [ ] Xem lại 2 bài blog mẫu: có câu về kinh nghiệm phỏng vấn, production cần đúng với Sơn
+- [ ] Lên Node 22: Nuxt 4.6 không còn hỗ trợ Node 20
+
+`feat/blog` (`9ca80c0`) chưa push, chưa có PR.
 
 **Chưa làm (backlog):**
 - Push `feat/blog` → PR → merge `main`
