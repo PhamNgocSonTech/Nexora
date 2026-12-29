@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { PORTFOLIO } from '../server/db/portfolio-data'
 import { buildTimeline, rankOf } from '../shared/utils/timeline'
 import { readWeather } from '../shared/utils/weather'
-import { QUOTES } from '~/utils/quotes'
+import { QUOTES, quoteOfDay } from '~/utils/quotes'
 
 describe('timeline', () => {
   const eras = buildTimeline(PORTFOLIO.filter((p) => p.status === 'published'))
@@ -42,6 +42,18 @@ describe('weather', () => {
 })
 
 describe('quotes', () => {
+  const at = (time: string) => quoteOfDay(Date.parse(`${time}+07:00`))
+
+  it('keeps one line all day and changes at midnight in Vietnam', () => {
+    expect(at('2026-12-30T00:00:00')).toBe(at('2026-12-30T23:59:59'))
+    expect(at('2026-12-31T00:00:00')).not.toBe(at('2026-12-30T23:59:59'))
+  })
+
+  it('goes a month without repeating', () => {
+    const month = Array.from({ length: 31 }, (_, i) => quoteOfDay(Date.UTC(2027, 0, i + 1)))
+    expect(new Set(month).size).toBe(31)
+  })
+
   it('all have a translation, an author and a source', () => {
     for (const q of QUOTES) expect(q.text && q.vi && q.author && q.source).toBeTruthy()
   })

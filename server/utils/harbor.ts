@@ -6,8 +6,8 @@ const NAMES = [
   'Sò Điệp', 'Hải Âu', 'San Hô', 'Cá Ngựa',
 ]
 const COLORS = ['#f472b6', '#facc15', '#4ade80', '#fb923c', '#c084fc', '#f87171', '#22d3ee', '#e2e8f0']
-// Open water that no building hides, so newcomers can spot their boat.
-const BERTHS: Point[] = [[8, 17.5], [17.5, 8], [13.5, -5.5], [-5.5, 13.5]]
+// Open water that no building hides and no label sits on, so newcomers can spot their boat.
+const BERTHS: Point[] = [[21, 13], [13, 21], [13.5, -5.5], [-5.5, 13.5]]
 
 export const CAPACITY = 40
 export const SILENCE_LIMIT = 70_000

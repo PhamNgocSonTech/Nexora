@@ -274,6 +274,11 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
 .resting .shrink {
   scale: 0.42;
 }
+/* Lifts the islet over its big neighbours while its label shows; the inline z-index needs beating. */
+.resting:hover,
+.resting:focus-visible {
+  z-index: 1600 !important;
+}
 .resting .tag {
   top: 72%;
   opacity: 0;

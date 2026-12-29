@@ -176,6 +176,7 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 - [x] Đảo Nexora lên cấp từ Lv 1 (túp lều) tới Lv 100 (cung điện), kèm 5 bậc huy hiệu; cấp tính từ số công nghệ học thêm
 - [x] Thời tiết thật ở TP.HCM: mây, mưa, dông
 - [x] Chai thư trôi trên biển: danh ngôn tiếng Anh nguyên văn kèm bản dịch và nguồn
+- [x] Chai vàng: câu của ngày, ai cũng thấy cùng một câu, đổi lúc 0h giờ Việt Nam; 31 câu, một tháng mới lặp
 
 **Tiếp theo:** phòng tranh bên trong đảo Portfolio, treo theo dòng tiến hóa của từng bài toán.
 
