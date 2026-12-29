@@ -158,6 +158,18 @@ Nguồn: https://github.com/PhamNgocSonTech/ngocson_portfolio_dev_v2 (Vue 3, gi�
 
 Database đã có dữ liệu thì chạy `pnpm db:push` rồi `pnpm db:seed:portfolio`.
 
+## 2026-12-29 — Khách ghé thăm là thuyền (branch `feat/live-harbor`)
+
+- [x] WebSocket `/_ws/harbor` (Nitro): mỗi khách một thuyền, tên và màu ngẫu nhiên, thấy nhau trực tiếp
+- [x] Lái bằng phím mũi tên hoặc bấm mặt biển, tự tìm đường vòng qua đảo, cập bến thì có nút ghé
+- [x] Server tự kiểm tra: không dịch chuyển tức thời, không lên bờ, giới hạn tin nhắn và còi, tối đa 40 thuyền, chỉ nhận kết nối từ chính trang này
+- [x] Không chat, không lưu gì về khách
+- [ ] Bản gọn "Xem cách trang này chạy" cho trang chủ (quần đảo, bài mới, thuyền)
+
+Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, header `Upgrade`, `Connection`, và giữ nguyên `Host`). Danh sách thuyền nằm trong bộ nhớ nên chỉ chạy được một tiến trình; muốn chạy nhiều thì cần thêm Redis.
+
+---
+
 **Chưa làm (backlog):**
 - Push `feat/blog` → PR → merge `main`
 - Auth (nuxt-auth-utils) + trang `/admin` CRUD portfolio

@@ -4,6 +4,7 @@ import { NuxtLink } from '#components'
 type LatestPost = { id: string; slug: string; title: string; excerpt: string | null; readingTime: number | null; publishedAt: string | null }
 
 const sky = useSky()
+const harbor = useHarbor()
 const { data: world } = await useFetch<World>('/api/world')
 const { data: blog } = await useFetch<{ items: LatestPost[] }>('/api/blog')
 const latest = computed(() => blog.value?.items.slice(0, 3) ?? [])
@@ -53,9 +54,10 @@ useHead({
               Mã nguồn
             </a>
           </div>
+          <HomeHelm :harbor="harbor" class="mt-8" />
         </div>
 
-        <HomeArchipelago :world="world" class="lg:max-w-[calc((100svh-6.5rem)*0.93)]" />
+        <HomeArchipelago :world="world" :harbor="harbor" class="lg:max-w-[calc((100svh-6.5rem)*0.93)]" />
       </section>
     </div>
 

@@ -22,6 +22,10 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  nitro: {
+    experimental: { websocket: true },
+  },
+
   fonts: {
     families: [
       { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700] },

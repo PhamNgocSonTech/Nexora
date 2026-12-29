@@ -184,3 +184,21 @@ export function barge(axis: 'x' | 'y', dir: 1 | -1, cargo: string): Face[] {
   const load = block(-0.38, 0.95, 0.3, 0.32, 0.46, cargo)
   return [...loft(hull, 0, 0.32, '#e2e8f0', 1, 0.82), ...(dir === 1 ? [...house, ...load] : [...load, ...house])]
 }
+
+// A visitor's boat, drawn for any heading (radians on the ground plane).
+export function sailboat(heading: number, color: string): Face[] {
+  const cos = Math.cos(heading)
+  const sin = Math.sin(heading)
+  const p = (along: number, across: number): P2 => [along * cos - across * sin, along * sin + across * cos]
+  const up = (along: number, across: number, z: number): P3 => [...p(along, across), z]
+  const hull = [p(-0.95, -0.34), p(0.4, -0.4), p(1.15, 0), p(0.4, 0.4), p(-0.95, 0.34)]
+  const main = poly([up(0.08, 0, 2.5), up(0.08, 0, 0.62), up(-0.95, 0.22, 0.7)], color)
+  const jib = poly([up(0.2, 0, 2.1), up(0.24, 0, 0.58), up(1.05, 0.12, 0.48)], shade(color, 1.45))
+  const mast = loft([p(0.08, -0.05), p(0.18, -0.05), p(0.18, 0.05), p(0.08, 0.05)], 0.36, 2.25, '#7c5a43')
+  const bowIsFar = cos + sin < 0
+  return [
+    ...loft(hull, 0, 0.38, '#f8fafc', 1, 0.74),
+    floor(scale(hull, 0.72), 0.38, '#c99a6b'),
+    ...(bowIsFar ? [jib, ...mast, main] : [main, ...mast, jib]),
+  ]
+}

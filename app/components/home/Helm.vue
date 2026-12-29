@@ -1,0 +1,80 @@
+<script setup lang="ts">
+const props = defineProps<{ harbor: HarborControls }>()
+const { me, count, dock, steering, hornReady, honk, release } = props.harbor
+
+const crowd = computed(() => (count.value > 1 ? `${count.value} thuyền đang ở đây` : 'Chỉ có bạn trên biển lúc này'))
+</script>
+
+<template>
+  <div class="helm" :class="{ ready: me }">
+    <template v-if="me">
+      <p class="text-slate-100">
+        Bạn là thuyền <strong class="font-semibold" :style="{ color: me.color }">{{ me.name }}</strong>.
+        <span class="text-slate-300">{{ crowd }}.</span>
+      </p>
+      <p class="mt-1 text-sm text-slate-300">
+        <template v-if="steering">
+          <span class="max-sm:hidden">Lái bằng phím mũi tên hoặc bấm vào mặt biển. Esc để thôi lái.</span>
+          <span class="sm:hidden">Chạm vào chỗ nào, thuyền đi tới đó.</span>
+        </template>
+        <template v-else>Chạm vào mặt biển để ra khơi.</template>
+      </p>
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <button type="button" class="control max-sm:hidden" :aria-pressed="steering" @click="steering ? release() : (steering = true)">
+          <Icon name="lucide:sailboat" class="h-4 w-4" />
+          {{ steering ? 'Thôi lái' : 'Lái thuyền' }}
+        </button>
+        <button type="button" class="control" :aria-disabled="!hornReady" @click="honk()">
+          <Icon name="lucide:megaphone" class="h-4 w-4" />
+          Bóp còi
+        </button>
+        <NuxtLink v-if="dock" :to="dock.to" class="control dock" :style="{ '--c': dock.color }">
+          <Icon name="lucide:anchor" class="h-4 w-4" />
+          Ghé {{ dock.name }}
+        </NuxtLink>
+      </div>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+/* Space is reserved so the headline does not jump when the boat arrives. */
+.helm {
+  min-height: 7.25rem;
+  opacity: 0;
+  transition: opacity 400ms;
+}
+.helm.ready {
+  opacity: 1;
+}
+.control {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  background: rgb(4 10 28 / 0.55);
+  padding: 0 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(241 245 249);
+  transition: background-color 200ms;
+}
+.control:hover {
+  background: rgb(4 10 28 / 0.85);
+}
+.control[aria-pressed='true'] {
+  background: rgb(241 245 249);
+  color: rgb(2 6 23);
+}
+.control[aria-disabled='true'] {
+  opacity: 0.55;
+}
+.dock {
+  background: var(--c);
+  color: rgb(2 6 23);
+}
+.dock:hover {
+  background: color-mix(in oklab, var(--c), white 25%);
+}
+</style>
