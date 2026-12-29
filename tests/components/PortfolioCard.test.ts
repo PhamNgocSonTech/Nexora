@@ -1,37 +1,36 @@
 import { describe, it, expect } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import PortfolioCard from '~/components/portfolio/PortfolioCard.vue'
+import type { PortfolioItem } from '~/utils/portfolio'
+
+const item: PortfolioItem = {
+  id: '1',
+  slug: 'chit-chat',
+  title: 'Chit Chat',
+  description: 'Web chat nhóm',
+  techStack: ['Vue', 'Express'],
+  category: 'webapp',
+  imageUrl: '/img/portfolio/chit-chat.webp',
+  demoUrl: null,
+  repoUrl: null,
+  highlights: [],
+  year: 2023,
+}
 
 describe('PortfolioCard', () => {
-  it('renders title, description, and tech chips', async () => {
-    const wrapper = await mountSuspended(PortfolioCard, {
-      props: {
-        slug: 'nexora',
-        title: 'Nexora',
-        description: 'Personal digital ecosystem',
-        techStack: ['Nuxt 4', 'Drizzle', 'PostgreSQL'],
-        index: 0,
-      },
-    })
+  it('links to the project and shows its details', async () => {
+    const wrapper = await mountSuspended(PortfolioCard, { props: { item } })
 
-    expect(wrapper.text()).toContain('Nexora')
-    expect(wrapper.text()).toContain('Personal digital ecosystem')
-    expect(wrapper.text()).toContain('Nuxt 4')
-    expect(wrapper.text()).toContain('Drizzle')
-    expect(wrapper.html()).toContain('href="/portfolio/nexora"')
+    expect(wrapper.get('a').attributes('href')).toBe('/portfolio/chit-chat')
+    for (const text of ['Chit Chat', 'Web chat nhóm', 'Vue', 'Express', '2023']) expect(wrapper.text()).toContain(text)
   })
 
-  it('hides tech list when techStack is empty', async () => {
-    const wrapper = await mountSuspended(PortfolioCard, {
-      props: {
-        slug: 'empty',
-        title: 'Empty',
-        description: null,
-        techStack: [],
-        index: 0,
-      },
-    })
+  it('stays usable without an image, stack or year', async () => {
+    const bare = { ...item, imageUrl: null, techStack: [], description: null, year: null }
+    const wrapper = await mountSuspended(PortfolioCard, { props: { item: bare } })
 
+    expect(wrapper.find('img').exists()).toBe(false)
     expect(wrapper.find('ul').exists()).toBe(false)
+    expect(wrapper.text()).toContain('Chit Chat')
   })
 })

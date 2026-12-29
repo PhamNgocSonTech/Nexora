@@ -140,11 +140,23 @@ Log tiến trình xuyên session. Mỗi session cập nhật 1 block ngày + che
 - [x] Quần đảo nâng cấp: biển, bờ đảo riêng, thuyền, hải âu, dữ liệu thật (`/api/world`), ngày / hoàng hôn / đêm theo giờ Việt Nam
 - [ ] Quần đảo, để sau: bấm khối ở Playground thì khối đổ; bấm tai nghe thì nắp đóng mở
 - [ ] Đặt `progress` thật cho Playground, Tools, CRM (đang để 0.1)
-- [ ] Portfolio có hình và câu chuyện thật cho từng dự án
-- [ ] Xem lại 2 bài blog mẫu: có câu về kinh nghiệm phỏng vấn, production cần đúng với Sơn
+- [x] Viết lại 2 bài blog cho đúng với Sơn
 - [ ] Lên Node 22: Nuxt 4.6 không còn hỗ trợ Node 20
 
-`feat/blog` (`9ca80c0`) chưa push, chưa có PR.
+Đã merge vào `main` qua PR #3.
+
+## 2026-12-29 — Chuyển portfolio cũ vào Nexora (branch `feat/portfolio-migration`)
+
+Nguồn: https://github.com/PhamNgocSonTech/ngocson_portfolio_dev_v2 (Vue 3, giữ nguyên, vẫn chạy trên Vercel).
+
+- [x] Bảng `portfolio_items` thêm `category`, `demo_url`, `repo_url`, `highlights`, `year`; không xóa cột cũ (`link` không còn dùng)
+- [x] Dữ liệu ở `server/db/portfolio-data.ts`: 12 dự án hiện, 7 nháp. Tính năng và năm lấy từ README và GitHub
+- [x] Ảnh nén WebP trong `public/img/portfolio`, không phụ thuộc ImageKit
+- [x] Trang `/portfolio`: giới thiệu, dự án đang làm, bộ lọc, kỹ năng, liên hệ; trang chi tiết mới
+- [x] Sửa link demo và link code bị đảo ở Real Estate
+- [ ] Mô tả Hubly chưa được Sơn xác nhận
+
+Database đã có dữ liệu thì chạy `pnpm db:push` rồi `pnpm db:seed:portfolio`.
 
 **Chưa làm (backlog):**
 - Push `feat/blog` → PR → merge `main`
