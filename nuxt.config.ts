@@ -26,6 +26,8 @@ export default defineNuxtConfig({
     families: [
       { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700] },
       { name: 'JetBrains Mono', provider: 'google', weights: [400, 500] },
+      { name: 'Outfit', provider: 'google', weights: [600] },
+      { name: 'Oooh Baby', provider: 'google', weights: [400] },
     ],
   },
 
@@ -36,6 +38,7 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#020617' },
       ],
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     },
   },
 })

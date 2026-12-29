@@ -6,6 +6,69 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --accent: 16 185 129;
+    --accent-hi: 52 211 153;
+    --accent-lo: 5 150 105;
+
+    /* Isometric scenes. --amb tints every face, --lit paints windows and lamps. */
+    --amb: #0a1746;
+    --amb-amt: 0%;
+    --lit: #fde68a;
+    --glow: 0;
+    --beam: 0.7;
+  }
+
+  [data-sky='day'] {
+    --sea: #0f7ea3;
+    --sea-far: #0a4869;
+    --shelf: #5fe0dc;
+    --foam: #f0fdff;
+    --wave: #c8f4ff;
+    --amb: #fff1cf;
+    --amb-amt: 5%;
+    --lit: #b9dfeb;
+    --beam: 0;
+    --gull: 1;
+  }
+
+  [data-sky='dusk'] {
+    --sea: #c2605f;
+    --sea-far: #3b2352;
+    --shelf: #ffc08f;
+    --foam: #ffe3cf;
+    --wave: #ffd0a6;
+    --amb: #b5385a;
+    --amb-amt: 17%;
+    --lit: #ffd888;
+    --glow: 0.6;
+    --beam: 0.6;
+    --gull: 0.8;
+  }
+
+  [data-sky='night'] {
+    --sea: #0e3a63;
+    --sea-far: #051026;
+    --shelf: #3aa0c4;
+    --foam: #b7dcf5;
+    --wave: #8fc7f5;
+    --amb: #0b1a52;
+    --amb-amt: 33%;
+    --lit: #ffe08a;
+    --glow: 1;
+    --beam: 0.95;
+    --gull: 0;
+  }
+
+  [data-section='portfolio'] {
+    --accent: 245 158 11;
+    --accent-hi: 251 191 36;
+    --accent-lo: 217 119 6;
+  }
+
+  [data-section='blog'] {
+    --accent: 14 165 233;
+    --accent-hi: 56 189 248;
+    --accent-lo: 2 132 199;
   }
 
   html {
@@ -29,13 +92,13 @@
 
   /* Selection — never leave browser default */
   ::selection {
-    background: rgb(16 185 129 / 0.3);
+    background: rgb(var(--accent) / 0.3);
     color: rgb(240 253 244);
   }
 
   /* Focus ring themed from palette */
   :focus-visible {
-    outline: 2px solid rgb(52 211 153);
+    outline: 2px solid rgb(var(--accent-hi));
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -60,7 +123,7 @@
   /* Caret */
   input,
   textarea {
-    caret-color: rgb(52 211 153);
+    caret-color: rgb(var(--accent-hi));
   }
 
   /* Tabular nums for stats */
@@ -119,7 +182,7 @@
     top: 0.75em;
     width: 6px;
     height: 1px;
-    background: rgb(52 211 153);
+    background: rgb(var(--accent-hi));
   }
   .prose-editorial code:not(pre code) {
     @apply font-mono text-[0.92em] px-1.5 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-200;
@@ -133,7 +196,7 @@
   }
   .prose-editorial blockquote {
     @apply mt-8 pl-5 text-slate-300 italic;
-    border-left: 1px solid rgb(52 211 153);
+    border-left: 1px solid rgb(var(--accent-hi));
     max-width: 60ch;
   }
 }

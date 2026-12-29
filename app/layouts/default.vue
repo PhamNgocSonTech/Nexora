@@ -4,19 +4,20 @@ const nav = [
   { to: '/portfolio', label: 'Portfolio' },
   { to: '/blog', label: 'Blog' },
 ]
+
+const route = useRoute()
+const section = computed(() => route.path.split('/')[1] || 'home')
+const product = computed(() => productOf(section.value))
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col">
+  <div class="min-h-screen flex flex-col" :data-section="section">
     <header class="sticky top-0 z-40 border-b border-slate-900/80 bg-slate-950/70 backdrop-blur">
       <div class="container-page flex h-14 items-center justify-between">
-        <NuxtLink
-          to="/"
-          class="font-mono text-sm font-medium text-slate-100 hover:text-accent-hi transition-colors"
-        >
-          nexora<span class="text-accent">.</span>
+        <NuxtLink to="/" aria-label="Nexora, về trang chủ" class="py-1 text-base text-slate-50 sm:text-lg">
+          <BrandLogo :product="product" />
         </NuxtLink>
-        <nav class="flex items-center gap-6 text-sm">
+        <nav class="flex items-center gap-4 text-sm sm:gap-6">
           <NuxtLink
             v-for="item in nav"
             :key="item.to"
@@ -34,17 +35,37 @@ const nav = [
       <slot />
     </main>
 
-    <footer class="border-t border-slate-900/80 mt-24">
-      <div class="container-page py-8 text-xs text-slate-500 flex items-center justify-between">
-        <span class="font-mono">© 2026 Sơn — self-hosted on VPS</span>
-        <a
-          href="https://github.com/PhamNgocSonTech/Nexora"
-          target="_blank"
-          rel="noopener"
-          class="hover:text-slate-300 transition-colors"
-        >
-          github
-        </a>
+    <footer class="relative mt-28 overflow-hidden bg-[#0d0b2b]">
+      <svg
+        viewBox="0 0 1200 260"
+        preserveAspectRatio="none"
+        class="absolute inset-0 h-full w-full"
+        aria-hidden="true"
+      >
+        <path d="M560 260 C720 120 860 150 980 90 S1140 10 1200 30 V260 Z" fill="#15114a" />
+        <path d="M760 260 C880 170 960 210 1060 140 S1160 70 1200 90 V260 Z" fill="#20186e" />
+        <path d="M980 260 C1050 210 1110 220 1200 150 V260 Z" fill="#33259a" />
+      </svg>
+      <div class="container-page relative flex flex-col gap-10 py-12 md:flex-row md:items-end md:justify-between">
+        <div>
+          <BrandLogo class="text-3xl text-slate-50" />
+          <p class="mt-5 text-lg text-indigo-100">One Ecosystem. Endless Possibilities.</p>
+          <p class="mt-2 text-sm text-indigo-200">© 2026 Sơn</p>
+        </div>
+        <nav aria-label="Cuối trang" class="flex flex-wrap gap-x-7 gap-y-3 text-sm text-indigo-50">
+          <NuxtLink to="/portfolio" class="underline-offset-4 hover:underline">Portfolio</NuxtLink>
+          <NuxtLink to="/blog" class="underline-offset-4 hover:underline">Blog</NuxtLink>
+          <NuxtLink to="/portfolio/buddio" class="underline-offset-4 hover:underline">Buddio</NuxtLink>
+          <NuxtLink to="/brand" class="underline-offset-4 hover:underline">Thương hiệu</NuxtLink>
+          <a
+            href="https://github.com/PhamNgocSonTech"
+            target="_blank"
+            rel="noopener"
+            class="underline-offset-4 hover:underline"
+          >
+            GitHub
+          </a>
+        </nav>
       </div>
     </footer>
   </div>

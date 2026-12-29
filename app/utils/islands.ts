@@ -1,0 +1,472 @@
+import {
+  blob, box, circle, cyl, floor, lamp, lit, loft, palm, pyramid, roundRect, scale, shade, slab, tree, wallL, wallR, worker,
+  type Face, type P2,
+} from './iso'
+
+export type IslandKey = 'core' | 'portfolio' | 'blog' | 'buddio' | 'playground' | 'tools' | 'crm'
+
+export type Island = {
+  key: IslandKey
+  name: string
+  tagline: string
+  state: 'live' | 'beta' | 'building'
+  to?: string
+  color: string
+  ground: string
+  // Height of the ground above the sea.
+  rise: number
+  // Building islands only: 0 to 1, how much of the structure stands.
+  progress?: number
+  x: number
+  y: number
+}
+
+export const CORE: Island = {
+  key: 'core',
+  name: 'Nexora',
+  tagline: '',
+  state: 'live',
+  color: '#34d399',
+  ground: '#1f8f6d',
+  rise: 1.3,
+  x: 0,
+  y: 0,
+}
+
+export const ISLANDS: Island[] = [
+  {
+    key: 'portfolio',
+    name: 'Portfolio',
+    tagline: 'Những dự án tôi đã làm, kể cả cái đã dừng.',
+    state: 'live',
+    to: '/portfolio',
+    color: '#fbbf24',
+    ground: '#c98a2b',
+    rise: 0.9,
+    x: 0,
+    y: -12,
+  },
+  {
+    key: 'blog',
+    name: 'Blog',
+    tagline: 'Ghi chép khi dựng Nexora: chọn gì, đánh đổi gì.',
+    state: 'live',
+    to: '/blog',
+    color: '#38bdf8',
+    ground: '#2b86b8',
+    rise: 1.5,
+    x: 12,
+    y: 0,
+  },
+  {
+    key: 'buddio',
+    name: 'Buddio',
+    tagline: 'App Windows cho tai nghe Sony: pin, chống ồn, điều khiển nhạc.',
+    state: 'beta',
+    to: '/portfolio/buddio',
+    color: '#fb7185',
+    ground: '#c2516a',
+    rise: 0.5,
+    x: 0,
+    y: 12,
+  },
+  {
+    key: 'playground',
+    name: 'Playground',
+    tagline: 'Chỗ thử ý tưởng, hỏng cũng không sao.',
+    state: 'building',
+    color: '#f0abfc',
+    ground: '#a07a58',
+    rise: 0.8,
+    progress: 0.1,
+    x: -12,
+    y: 0,
+  },
+  {
+    key: 'tools',
+    name: 'Tools',
+    tagline: 'Công cụ nhỏ tôi tự dùng hằng ngày.',
+    state: 'building',
+    color: '#a3e635',
+    ground: '#8f98a8',
+    rise: 1.1,
+    progress: 0.1,
+    x: 12,
+    y: 12,
+  },
+  {
+    key: 'crm',
+    name: 'CRM',
+    tagline: 'Quản lý khách hàng, chỉ mình tôi vào được.',
+    state: 'building',
+    color: '#818cf8',
+    ground: '#a07a58',
+    rise: 0.9,
+    progress: 0.1,
+    x: -12,
+    y: -12,
+  },
+]
+
+export const STATE_LABEL: Record<Island['state'], string> = {
+  live: 'Đang chạy',
+  beta: 'Bản beta',
+  building: 'Đang xây',
+}
+
+export type World = {
+  posts: number
+  latestPostAt: string | null
+  commits: { nexora: number | null; buddio: number | null }
+}
+
+export const QUIET_WORLD: World = { posts: 2, latestPostAt: null, commits: { nexora: 4, buddio: null } }
+
+const PHASES = ['Mới dọn đất', 'Đang dựng khung', 'Đang xây tường', 'Sắp xong']
+
+export function islandFact(i: Island, w: World): string {
+  if (i.progress !== undefined) return PHASES[Math.min(3, Math.floor(i.progress * 4))]!
+  if (i.key === 'blog') {
+    const latest = w.latestPostAt
+      ? `, mới nhất ${new Date(w.latestPostAt).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: 'numeric', month: 'numeric' })}`
+      : ''
+    return `${w.posts} bài${latest}`
+  }
+  if (i.key === 'portfolio') return i.tagline
+  const commits = i.key === 'core' ? w.commits.nexora : w.commits.buddio
+  if (commits === null) return i.key === 'core' ? 'Nơi mọi đảo kết nối' : 'App Windows cho tai nghe Sony'
+  return `${commits} commit trong 30 ngày qua`
+}
+
+export type Layer =
+  | { cls?: string; faces: Face[] }
+  | { slot: 'beam' | 'jib' | 'buds'; fast?: boolean }
+  | { glow: [number, number, number][] }
+
+const CREAM = '#f4ede1'
+const STEEL = '#94a3b8'
+const PINE = '#2fae7f'
+const SAND = '#f0d3a2'
+const ROCK = '#6f809c'
+const WOOD = '#a9774f'
+const PATH = '#efe0c4'
+const YELLOW = '#fbbf24'
+
+const post = (x: number, y: number, h: number, c: string, z = 0) => box(x, y, z, 0.16, 0.16, h, c)
+const window = (f: Face): Face => ({ ...f, lit: true })
+
+export const COASTS: Record<IslandKey, P2[]> = {
+  core: roundRect(-4.7, -4.7, 9.4, 9.4, 0.9),
+  portfolio: roundRect(-4.2, -4.1, 8.4, 8.2, 2.7),
+  blog: blob(0, 0, 4.25, [0.035, 0.02]),
+  buddio: circle(0, 0, 4.35, 30),
+  playground: blob(0, 0, 4.2, [-0.04, 0.018]),
+  tools: roundRect(-4, -4, 8, 8, 1.5, 1),
+  crm: roundRect(-4, -3.9, 8, 7.8, 1.9),
+}
+
+function pier(side: 'x+' | 'x-' | 'y+' | 'y-', edge: number, rise: number): Face[] {
+  const z = 0.22 - rise
+  const at = side.endsWith('+') ? edge - 0.3 : -edge - 0.75
+  const deck = side.startsWith('x') ? box(at, -0.55, z, 1.05, 1.1, 0.16, WOOD) : box(-0.55, at, z, 1.1, 1.05, 0.16, WOOD)
+  return deck
+}
+
+function land(i: Island): Face[] {
+  const coast = COASTS[i.key]
+  const h = i.rise
+  const top = (k: number, c: string) => floor(scale(coast, k), 0, c)
+  if (i.key === 'core')
+    return [
+      ...pier('x-', 4.7, h), ...pier('y-', 4.7, h),
+      ...loft(coast, -h, h, '#a3b1c6'),
+      top(0.93, i.ground),
+      floor(roundRect(-4, 0.2, 8, 3.7, 0.4), 0, shade(i.ground, 0.8)),
+      ...pier('x+', 4.7, h), ...pier('y+', 4.7, h),
+    ]
+  if (i.key === 'blog')
+    return [
+      ...pier('x-', 4.1, h),
+      ...loft(coast, -h, h * 0.55, ROCK, 0.97),
+      ...loft(scale(coast, 0.94), -h * 0.45, h * 0.45, shade(ROCK, 1.12), 0.96),
+      top(0.89, i.ground),
+    ]
+  if (i.key === 'buddio')
+    return [
+      ...pier('y-', 4.1, h),
+      ...loft(coast, -h, h, SAND, 0.95),
+      ...cyl(0, 0, 3.45, 0, 0.14, i.ground),
+    ]
+  const rim = i.state === 'building' ? (i.key === 'tools' ? STEEL : '#80603f') : SAND
+  return [
+    ...loft(coast, -h, h, rim, 0.97),
+    top(0.9, i.ground),
+    ...(i.key === 'portfolio' ? pier('y+', 4.1, h) : []),
+  ]
+}
+
+function container(x: number, y: number, z: number, w: number, c: string): Face[] {
+  const ribs = Math.round(w / 0.4)
+  return [
+    ...box(x, y, z, w, 1, 0.95, c),
+    ...Array.from({ length: ribs }, (_, i) => wallL(y + 1, x + 0.12 + i * 0.4, z + 0.12, 0.13, 0.7, shade(c, 0.66))),
+    wallR(x + w, y + 0.48, z + 0.1, 0.05, 0.75, shade(c, 0.36)),
+  ]
+}
+
+function scaffold(x: number, y: number, w: number, d: number, h: number, c: string): Face[] {
+  return [
+    ...post(x, y, h, c),
+    ...post(x + w, y, h, c),
+    ...post(x, y + d, h, c),
+    ...box(x, y, h, w + 0.16, 0.14, 0.14, c),
+    ...box(x, y, h, 0.14, d + 0.16, 0.14, c),
+    ...post(x + w, y + d, h, c),
+    ...box(x, y + d, h / 2, w, 0.12, 0.12, c),
+    ...box(x + w, y, h / 2, 0.12, d, 0.12, c),
+    ...box(x, y + d, h, w + 0.16, 0.14, 0.14, c),
+    ...box(x + w, y, h, 0.14, d + 0.16, 0.14, c),
+  ]
+}
+
+// Concrete shell that grows with progress; windows appear once the walls are high enough.
+function shell(x: number, y: number, w: number, d: number, full: number, progress: number, c: string): Face[] {
+  const h = 0.3 + full * progress
+  return [
+    ...box(x - 0.35, y - 0.35, 0, w + 0.7, d + 0.7, 0.25, STEEL),
+    ...box(x, y, 0.25, w, d, h, c),
+    floor([[x + 0.3, y + 0.3], [x + w - 0.3, y + 0.3], [x + w - 0.3, y + d - 0.3], [x + 0.3, y + d - 0.3]], 0.25 + h, shade(c, 0.72)),
+    ...(h > 1.2 ? [0.5, 1.9].map((o) => window(wallL(y + d, x + o, 0.75, 0.8, 0.6, '#334155'))) : []),
+  ]
+}
+
+const pile = (x: number, y: number, c: string): Face[] => [
+  ...box(x, y, 0, 1.3, 0.3, 0.2, c),
+  ...box(x, y + 0.34, 0, 1.3, 0.3, 0.2, c),
+  ...box(x + 0.05, y + 0.17, 0.2, 1.3, 0.3, 0.2, c),
+]
+
+const CARGO = [YELLOW, '#34d399', '#38bdf8', '#fb7185', '#f4ede1', '#a78bfa']
+// Back to front, bottom to top, so any number of containers stacks correctly.
+const BERTHS: [number, number, number][] = [
+  [-3.7, 0.5, 0], [-1.2, 0.5, 0], [-3.7, 0.5, 0.95], [-1.2, 0.5, 0.95],
+  [-3.7, 1.75, 0], [-1.2, 1.75, 0], [-3.7, 1.75, 0.95],
+  [1.3, 1.75, 0], [1.3, 1.75, 0.95],
+]
+const BERTH_ORDER = [4, 7, 5, 0, 1, 6, 8, 2, 3]
+
+function cargo(commits: number): Face[] {
+  const used = new Set(BERTH_ORDER.slice(0, commits))
+  return BERTHS.flatMap(([x, y, z], i) => (used.has(i) ? container(x, y, z, 2.3, CARGO[i % CARGO.length]!) : []))
+}
+
+function house(x: number, y: number, roof: string, z = 0): Face[] {
+  return [
+    ...box(x, y, z, 1.25, 1.1, 0.8, CREAM),
+    window(wallL(y + 1.1, x + 0.15, z + 0.25, 0.4, 0.36, '#fde68a')),
+    wallL(y + 1.1, x + 0.75, z, 0.32, 0.58, '#5b4632'),
+    window(wallR(x + 1.25, y + 0.35, z + 0.25, 0.4, 0.36, '#fde68a')),
+    ...pyramid(x - 0.14, y - 0.14, z + 0.8, 1.53, 1.38, 0.72, roof),
+  ]
+}
+
+const PLOTS: [number, number, string][] = [
+  [1.55, -1.7, '#f43f5e'], [1.75, 0.3, '#fb923c'], [-3.1, 1.2, '#38bdf8'], [-0.3, 1.75, '#f43f5e'], [-1.75, 1.9, '#a78bfa'],
+]
+const PLOT_ORDER = [3, 1, 0, 2, 4]
+
+const RECENT = 7 * 86_400_000
+
+const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
+  core: ({ color: c }, w) => {
+    const rack = (x: number, y: number, h: number) => [
+      ...box(x, y, 0, 1.7, 1.7, h, '#64748b'),
+      ...Array.from({ length: Math.floor((h - 0.4) / 0.55) }, (_, i) =>
+        wallL(y + 1.7, x + 0.2, 0.3 + i * 0.55, 1.3, 0.34, '#1e293b'),
+      ),
+    ]
+    const leds = (x: number, y: number, h: number, odd: number) =>
+      lit(
+        Array.from({ length: Math.floor((h - 0.4) / 0.55) }, (_, i) => i)
+          .filter((i) => i % 2 === odd)
+          .map((i) => wallL(y + 1.7, x + 0.32 + (i % 3) * 0.3, 0.39 + i * 0.55, 0.3, 0.16, '#6ee7b7')),
+      ).map((f) => ({ ...f, lit: false }))
+    return [
+      { glow: [[-3.6, 3.6, 1.7], [3.7, -3.4, 1.7], [3.7, 3.6, 1.7]] },
+      { faces: [...rack(-3.5, -3.5, 4.8), ...rack(-1.4, -3.5, 3.6), ...lamp(3.8, -3.6)] },
+      { cls: 'blink', faces: [...leds(-3.5, -3.5, 4.8, 0), ...leds(-1.4, -3.5, 3.6, 1)] },
+      { cls: 'blink blink-b', faces: [...leds(-3.5, -3.5, 4.8, 1), ...leds(-1.4, -3.5, 3.6, 0)] },
+      {
+        faces: [
+          ...[0, 1, 2].flatMap((i) => [
+            ...cyl(2.2, -1.7, 1.2, i * 0.9, 0.68, CREAM),
+            ...(i < 2 ? cyl(2.2, -1.7, 1, i * 0.9 + 0.68, 0.22, c) : []),
+          ]),
+          ...cargo(w.commits.nexora ?? 3),
+          ...lamp(-3.7, 3.7),
+          ...lamp(3.8, 3.7),
+        ],
+      },
+    ]
+  },
+
+  portfolio: ({ color: c }) => [
+    { glow: [[-0.75, 1.7, 1.5], [2.9, 0.9, 1.5]] },
+    {
+      faces: [
+        floor([[-1.4, 0.3], [-0.2, 0.3], [0.5, 3.8], [-0.6, 3.8]], 0, PATH),
+        floor(circle(2, 2, 1.25, 20), 0, PATH),
+        ...tree(3.1, -2.6, 1.1, PINE),
+        ...tree(-3.4, -2, 0.9, PINE),
+        ...box(-2.9, -2.9, 0, 5.2, 3.2, 2.7, CREAM),
+        wallL(0.3, -2.6, 0.6, 1.3, 1.6, '#fb7185'),
+        wallL(0.3, -2.4, 0.8, 0.9, 0.7, '#fecdd3'),
+        wallL(0.3, -1, 0, 0.9, 1.8, '#5b4632'),
+        window(wallL(0.3, 0.25, 0.6, 1.7, 1.6, '#fde68a')),
+        wallL(0.3, 1, 0.6, 0.1, 1.6, '#8a6a4a'),
+        window(wallR(2.3, -2.4, 0.7, 0.9, 1.4, '#fde68a')),
+        window(wallR(2.3, -1.1, 0.7, 0.9, 1.4, '#fde68a')),
+        ...box(-3.2, -3.2, 2.7, 5.8, 3.8, 0.4, c),
+        ...lit(box(-2.1, -2.2, 3.1, 1.5, 1.5, 0.4, '#fef3c7')),
+        ...lit(box(0, -2.2, 3.1, 1.5, 1.5, 0.4, '#fef3c7')),
+        ...lamp(2.95, 0.7),
+        ...lamp(-1.5, 1.6),
+        ...tree(-2.9, 2.1, 0.95, PINE),
+        ...tree(-2, 2.8, 0.75, PINE),
+        ...box(1.4, 1.4, 0, 1.2, 1.2, 0.7, CREAM),
+      ],
+    },
+    {
+      cls: 'float',
+      faces: [
+        ...loft(circle(2, 2, 0.68, 4), 1.05, 0.68, '#fb7185', 1, 0),
+        ...loft(circle(2, 2, 0.68, 4), 1.73, 0.68, '#fda4af', 0),
+      ],
+    },
+  ],
+
+  blog: ({ color: c, ground }, w) => {
+    const used = new Set(PLOT_ORDER.slice(0, w.posts))
+    const homes = (from: number, to: number) =>
+      PLOTS.slice(from, to).flatMap(([x, y, roof], i) => (used.has(from + i) ? house(x, y, roof) : []))
+    const fresh = w.latestPostAt !== null && Date.now() - Date.parse(w.latestPostAt) < RECENT
+    const B = 1.1
+    return [
+      { glow: [[1.1, 2.6, 1.6], [-2.3, 0.9, 1.4]] },
+      {
+        faces: [
+          ...loft(blob(-1.1, -1.2, 2.25, [0.03, 0.03], 18), 0, B, ROCK, 0.9),
+          floor(blob(-1.1, -1.2, 1.95, [0.03, 0.03], 18), B, shade(ground, 1.12)),
+          ...cyl(-1.1, -1.2, 1.35, B, 0.25, STEEL),
+          ...cyl(-1.1, -1.2, 1.15, B + 0.25, 1.15, CREAM, 1.05),
+          ...cyl(-1.1, -1.2, 1.05, B + 1.4, 1.05, c, 0.95),
+          ...cyl(-1.1, -1.2, 0.95, B + 2.45, 1.05, CREAM, 0.86),
+          ...cyl(-1.1, -1.2, 0.86, B + 3.5, 0.95, c, 0.78),
+          ...cyl(-1.1, -1.2, 1.12, B + 4.45, 0.2, '#e2e8f0'),
+        ],
+      },
+      { slot: 'beam', fast: fresh },
+      {
+        faces: [
+          ...lit(cyl(-1.1, -1.2, 0.55, B + 4.65, 0.7, '#fef08a')),
+          ...loft(circle(-1.1, -1.2, 0.82), B + 5.35, 0.8, '#f43f5e', 0),
+          ...tree(2.6, -2.2, 0.75, PINE),
+          ...homes(0, 2),
+          ...tree(3.1, 0.1, 0.7, PINE),
+          ...homes(2, 3),
+          ...lamp(-2, 1),
+          ...homes(3, 5),
+          ...lamp(1.3, 2.7),
+          ...tree(2.3, 2.3, 0.85, PINE),
+        ],
+      },
+    ]
+  },
+
+  buddio: ({ color: c }) => [
+    { glow: [[2.6, 1.9, 1.5]] },
+    {
+      faces: [
+        ...palm(-3.2, -1.7, 1.9),
+        ...palm(2.7, -2.7, 2.3),
+        ...loft(roundRect(-2.8, -1.7, 5.6, 4.2, 1.5), 0.14, 0.3, c),
+        ...slab(roundRect(-2.3, 1.55, 4.6, 2.1, 0.9), -1.1, 0.5, CREAM),
+        slab(roundRect(-1.95, 1.85, 3.9, 1.45, 0.6), -0.6, 0, '#6b6470').at(-1)!,
+        ...loft(roundRect(-2.3, -0.6, 4.6, 2.6, 1.2), 0.44, 1.5, CREAM),
+        floor(roundRect(-1.95, -0.3, 3.9, 2, 0.95), 1.94, '#6b6470'),
+        floor(circle(-1, 0.7, 0.6), 1.94, '#2b2833'),
+        floor(circle(1, 0.7, 0.6), 1.94, '#2b2833'),
+      ],
+    },
+    { cls: 'blink', faces: [wallL(2, -0.25, 1.05, 0.5, 0.16, '#34d399')] },
+    { slot: 'buds' },
+    { faces: [...lamp(2.9, 1.9), ...palm(-2.6, 2.6, 1.5)] },
+  ],
+
+  playground: ({ color: c, progress = 0 }) => [
+    { glow: [[2.7, -1.3, 1.6]] },
+    {
+      faces: [
+        floor(blob(-0.4, -0.5, 2.9, [0.03, 0.02], 22), 0, '#7a5b8c'),
+        ...tree(-3.3, -1.1, 0.8, PINE),
+        ...lamp(2.8, -1.5),
+        ...box(-2.4, -2.4, 0, 1.8, 1.8, 1.8, c),
+        ...box(-0.4, -2.4, 0, 1.8, 1.8, 1.8, YELLOW),
+      ],
+    },
+    { cls: 'drop', faces: box(-1.5, -2.3, 1.8, 1.6, 1.6, 1.6, '#34d399') },
+    {
+      faces: [
+        ...box(-2.4, 0.2, 0, 1.5, 1.5, 1.5, '#38bdf8'),
+        ...(progress > 0.4 ? box(-2.3, 0.3, 1.5, 1.3, 1.3, 1.3, '#fb7185') : []),
+        ...cyl(1.2, 0.9, 0.95, 0, 0.8, '#fb7185'),
+        ...cyl(1.2, 0.9, 0.62, 0.8, 0.6, CREAM),
+        ...worker(-0.3, 1.5),
+        ...pile(-0.9, 2.7, WOOD),
+        ...worker(2.6, 2.1),
+      ],
+    },
+  ],
+
+  tools: ({ color: c, progress = 0 }) => [
+    { glow: [[2.9, -2.6, 1.6], [-0.6, 3, 1.5]] },
+    {
+      faces: [
+        ...box(-3.1, -3.1, 0, 1.2, 1.2, 0.35, STEEL),
+        ...box(-2.75, -2.75, 0.35, 0.5, 0.5, 4.3, c),
+        ...Array.from({ length: 6 }, (_, i) => wallL(-2.25, -2.75, 0.6 + i * 0.68, 0.5, 0.2, shade(c, 0.5))),
+        ...lamp(3, -2.8),
+      ],
+    },
+    { slot: 'jib' },
+    {
+      faces: [
+        ...shell(-1, -1.3, 3.4, 2.6, 2.6, progress, CREAM),
+        ...scaffold(-1.3, -1.6, 4, 3.2, 2.7, YELLOW),
+        ...container(-3.4, 0.6, 0, 1.5, c),
+        ...worker(-2.6, 2.4),
+        ...pile(-1.6, 2.6, WOOD),
+        ...lamp(0.4, 3),
+        ...worker(1.7, 2.7),
+      ],
+    },
+  ],
+
+  crm: ({ color: c, progress = 0 }) => [
+    { glow: [[-3, 2.4, 1.6]] },
+    {
+      faces: [
+        ...tree(3.1, -2.7, 0.8, PINE),
+        ...shell(-2.1, -2.2, 4.2, 3.4, 3, progress, CREAM),
+        ...(progress < 0.5 ? box(-1.6, -1.8, 0.58, 1.6, 1.4, 0.9, c) : []),
+        ...scaffold(-2.4, -2.5, 4.8, 4, 3, YELLOW),
+        ...lamp(-3.1, 2.3),
+        ...box(1.5, 2.6, 0, 1.5, 0.22, 0.45, YELLOW),
+        ...pile(-1.9, 2.5, WOOD),
+        ...worker(0.4, 2.6),
+      ],
+    },
+  ],
+}
+
+export const islandLayers = (i: Island, w: World = QUIET_WORLD): Layer[] => [{ faces: land(i) }, ...art[i.key](i, w)]

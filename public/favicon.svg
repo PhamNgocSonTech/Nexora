@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <rect width="96" height="96" rx="22" fill="#0d0b2b"/>
+  <g fill="none" stroke-width="15" transform="translate(8.8 19.5) scale(.89)">
+    <defs><radialGradient id="v" gradientUnits="userSpaceOnUse" cx="44" cy="32" r="36"><stop offset="0.2" stop-color="#fff" stop-opacity="0.22" /><stop offset="1" stop-color="#fff" stop-opacity="0.5" /></radialGradient><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="88" height="64"><rect width="88" height="64" fill="url(#v)" /><path d="M8.5 55.5 V17.5 A9 9 0 0 1 23.98 11.25 L64.02 52.75 A9 9 0 0 0 79.5 46.5 V8.5" stroke="#000" stroke-linecap="round" stroke-width="15" /></mask><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="63"><stop offset="0" stop-color="#cdb6ff" /><stop offset="0.5" stop-color="#8a5cff" /><stop offset="1" stop-color="#5a36f0" /></linearGradient><linearGradient id="l" gradientUnits="userSpaceOnUse" x1="0" y1="32" x2="0" y2="63"><stop offset="0" stop-color="#8a5cff" /><stop offset="0.55" stop-color="#4b5cff" /><stop offset="1" stop-color="#3f7dff" /></linearGradient><linearGradient id="r" gradientUnits="userSpaceOnUse" x1="0" y1="32" x2="0" y2="1"><stop offset="0" stop-color="#8a5cff" /><stop offset="0.45" stop-color="#4a78ff" /><stop offset="1" stop-color="#36cbff" /></linearGradient></defs>
+    <g mask="url(#m)"><path d="M8.5 46.5 A9 9 0 0 0 23.98 52.75 L44 32" stroke="url(#l)"/><path d="M79.5 17.5 A9 9 0 0 0 64.02 11.25 L44 32" stroke="url(#r)"/></g>
+    <path d="M8.5 31 V55.5" stroke="url(#l)" stroke-linecap="round"/>
+    <path d="M79.5 33 V8.5" stroke="url(#r)" stroke-linecap="round"/>
+    <path d="M8.5 32 V17.5 A9 9 0 0 1 23.98 11.25 L64.02 52.75 A9 9 0 0 0 79.5 46.5 V32" stroke="url(#f)"/>
+  </g>
+</svg>

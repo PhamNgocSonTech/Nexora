@@ -1,0 +1,190 @@
+<script setup lang="ts">
+const props = defineProps<{ island: Island; world?: World; water?: boolean }>()
+
+const layers = islandLayers(props.island, props.world)
+const lift = `translate(0 ${-props.island.rise * UNIT})`
+const coast = COASTS[props.island.key]
+const ring = (k: number) => floor(scale(coast, k), 0, '').p
+
+const glowId = useId()
+const bud = (x: number, z: number) => iso(x, 0.75, z)
+const budL = bud(-1.35, 5.1)
+const budR = bud(1.35, 5.1)
+</script>
+
+<template>
+  <svg viewBox="-160 -230 320 370" aria-hidden="true" class="block w-full overflow-visible">
+    <defs>
+      <radialGradient :id="glowId">
+        <stop offset="0" stop-color="#ffd27a" stop-opacity="0.75" />
+        <stop offset="1" stop-color="#ffd27a" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <g v-if="water" class="water">
+      <polygon :points="ring(1.34)" class="shelf" opacity="0.22" />
+      <polygon :points="ring(1.2)" class="shelf" opacity="0.4" />
+      <polygon :points="ring(1.1)" class="foam" />
+      <polygon :points="ring(1.05)" class="foam foam-b" />
+    </g>
+
+    <g :transform="lift">
+      <template v-for="(layer, i) in layers" :key="i">
+        <g v-if="'faces' in layer" :class="layer.cls">
+          <polygon
+            v-for="(f, j) in layer.faces"
+            :key="j"
+            :points="f.p"
+            :class="f.lit ? 'face lit' : 'face'"
+            :style="f.lit ? undefined : `--f:${f.f}`"
+          />
+        </g>
+
+        <g v-else-if="'glow' in layer" class="glow">
+          <g v-for="([x, y, r], n) in layer.glow" :key="n" :transform="planeAt(x, y, 0)">
+            <circle :r="r" :fill="`url(#${glowId})`" />
+          </g>
+        </g>
+
+        <g v-else-if="layer.slot === 'beam'" :transform="planeAt(-1.1, -1.2, 6.1)" class="beam">
+          <defs>
+            <radialGradient id="beam-fade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="10">
+              <stop offset="0" stop-color="#fff3b0" stop-opacity="0.9" />
+              <stop offset="1" stop-color="#fef08a" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g class="sweep" :class="{ fast: layer.fast }">
+            <path d="M0 0 L10 -2 L10 2 Z" fill="url(#beam-fade)" />
+          </g>
+        </g>
+
+        <g v-else-if="layer.slot === 'jib'" :transform="planeAt(-2.5, -2.5, 4.75)">
+          <g class="slew">
+            <rect x="-1.4" y="-0.2" width="5.6" height="0.4" class="face" style="--f:#a3e635" />
+            <rect x="-1.5" y="-0.36" width="0.8" height="0.72" class="face" style="--f:#64748b" />
+            <circle cx="4" cy="0" r="0.26" class="face" style="--f:#fbbf24" />
+          </g>
+        </g>
+
+        <g v-else>
+          <g :transform="planeAt(0, 0.75, 4.5)" fill="none" stroke="#fff1f2" stroke-width="0.12">
+            <circle v-for="n in 3" :key="n" r="3.4" class="ring" :style="{ '--n': n }" />
+          </g>
+          <g v-for="(b, n) in [budL, budR]" :key="n" class="float" :style="{ animationDelay: `${-n * 1.6}s` }">
+            <g :transform="`translate(${b[0]} ${b[1]}) scale(${n ? -1 : 1} 1)`">
+              <ellipse cx="11" cy="13" rx="8.5" ry="7.5" class="face" style="--f:#3f3b49" transform="rotate(38 11 13)" />
+              <ellipse cx="15" cy="17" rx="6" ry="5" class="face" style="--f:#211e29" transform="rotate(38 15 17)" />
+              <circle r="16" class="face" style="--f:#8f8998" />
+              <path d="M-16 0 A16 16 0 0 1 10 -12.5 A19 19 0 0 0 -11 11.6 A16 16 0 0 1 -16 0Z" class="face" style="--f:#d9d4de" />
+              <circle cx="1" cy="0" r="5" class="face" style="--f:#5b5665" />
+            </g>
+          </g>
+        </g>
+      </template>
+    </g>
+  </svg>
+</template>
+
+<style scoped>
+.face {
+  --paint: color-mix(in oklab, var(--f), var(--amb) var(--amb-amt));
+  fill: var(--paint);
+  stroke: var(--paint);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+.slew .face {
+  stroke: none;
+}
+.lit {
+  --paint: var(--lit);
+}
+.water,
+.glow,
+.beam {
+  pointer-events: none;
+}
+.shelf {
+  fill: var(--shelf);
+}
+.foam {
+  fill: none;
+  stroke: var(--foam);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  animation: foam 5s ease-in-out infinite alternate;
+}
+.foam-b {
+  stroke-width: 1.6;
+  animation-delay: -2.5s;
+}
+.glow {
+  opacity: var(--glow);
+}
+.beam {
+  opacity: var(--beam);
+}
+.blink {
+  animation: blink 2.4s steps(1) infinite;
+}
+.blink-b {
+  animation-delay: -1.1s;
+}
+.float {
+  animation: float 3.6s ease-in-out infinite alternate;
+}
+.sweep {
+  animation: spin 11s linear infinite;
+}
+.sweep.fast {
+  animation-duration: 4s;
+}
+.slew {
+  animation: slew 9s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+.ring {
+  animation: ring 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: calc(var(--n) * -1.2s);
+}
+.drop {
+  animation: drop 5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes foam {
+  from { transform: scale(0.985); opacity: 0.85; }
+  to { transform: scale(1.05); opacity: 0.25; }
+}
+@keyframes blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.25; }
+}
+@keyframes float {
+  from { transform: translateY(3px); }
+  to { transform: translateY(-7px); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes slew {
+  from { transform: rotate(-38deg); }
+  to { transform: rotate(22deg); }
+}
+@keyframes ring {
+  from { transform: scale(0.25); opacity: 0.9; }
+  to { transform: scale(1.1); opacity: 0; }
+}
+@keyframes drop {
+  0% { transform: translateY(-34px); opacity: 0; }
+  8% { opacity: 1; }
+  28%, 88% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foam, .blink, .float, .sweep, .slew, .ring, .drop {
+    animation: none;
+  }
+  .sweep { transform: rotate(-20deg); }
+  .ring { transform: scale(calc(var(--n) * 0.3)); opacity: 0.4; }
+}
+</style>
