@@ -7,10 +7,18 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     '@nuxt/fonts',
     '@nuxt/icon',
+    '@nuxtjs/mdc',
     '@pinia/nuxt',
     '@vueuse/nuxt',
     'nuxt-auth-utils',
   ],
+
+  mdc: {
+    highlight: {
+      theme: { default: 'github-dark', dark: 'github-dark' },
+      langs: ['ts', 'js', 'vue', 'bash', 'sql', 'json', 'yaml', 'md'],
+    },
+  },
 
   css: ['~/assets/css/main.css'],
 
@@ -18,6 +26,8 @@ export default defineNuxtConfig({
     families: [
       { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700] },
       { name: 'JetBrains Mono', provider: 'google', weights: [400, 500] },
+      { name: 'Outfit', provider: 'google', weights: [600] },
+      { name: 'Oooh Baby', provider: 'google', weights: [400] },
     ],
   },
 
@@ -28,6 +38,7 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#020617' },
       ],
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     },
   },
 })

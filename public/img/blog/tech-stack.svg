@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#020617"/>
+  <!-- Grid backdrop -->
+  <g stroke="#0f172a" stroke-width="1">
+    <path d="M0 150 H1600 M0 300 H1600 M0 450 H1600 M0 600 H1600 M0 750 H1600"/>
+    <path d="M200 0 V900 M400 0 V900 M600 0 V900 M800 0 V900 M1000 0 V900 M1200 0 V900 M1400 0 V900"/>
+  </g>
+  <!-- Stack blocks -->
+  <g font-family="monospace" font-size="18" fill="#cbd5e1">
+    <g transform="translate(400 180)">
+      <rect width="320" height="76" rx="10" fill="#0f172a" stroke="#334155"/>
+      <text x="24" y="47">Nuxt 4</text>
+      <text x="200" y="47" fill="#475569" font-size="14">framework</text>
+    </g>
+    <g transform="translate(880 180)">
+      <rect width="320" height="76" rx="10" fill="#0f172a" stroke="#334155"/>
+      <text x="24" y="47">Vue 3 + TS</text>
+      <text x="200" y="47" fill="#475569" font-size="14">view</text>
+    </g>
+    <g transform="translate(400 300)">
+      <rect width="320" height="76" rx="10" fill="#0f172a" stroke="#334155"/>
+      <text x="24" y="47">Drizzle ORM</text>
+      <text x="200" y="47" fill="#475569" font-size="14">data</text>
+    </g>
+    <g transform="translate(880 300)">
+      <rect width="320" height="76" rx="10" fill="#0f172a" stroke="#334155"/>
+      <text x="24" y="47">PostgreSQL 16</text>
+      <text x="200" y="47" fill="#475569" font-size="14">store</text>
+    </g>
+    <g transform="translate(400 420)">
+      <rect width="320" height="76" rx="10" fill="#0f172a" stroke="#334155"/>
+      <text x="24" y="47">nuxt-auth-utils</text>
+      <text x="200" y="47" fill="#475569" font-size="14">session</text>
+    </g>
+    <g transform="translate(880 420)">
+      <rect width="320" height="76" rx="10" fill="#0f172a" stroke="#334155"/>
+      <text x="24" y="47">Tailwind 3</text>
+      <text x="200" y="47" fill="#475569" font-size="14">styles</text>
+    </g>
+    <g transform="translate(400 540)">
+      <rect width="320" height="76" rx="10" fill="#064e3b" stroke="#10b981"/>
+      <text x="24" y="47" fill="#a7f3d0">Docker + Nginx</text>
+      <text x="200" y="47" fill="#34d399" font-size="14">deploy</text>
+    </g>
+    <g transform="translate(880 540)">
+      <rect width="320" height="76" rx="10" fill="#064e3b" stroke="#10b981"/>
+      <text x="24" y="47" fill="#a7f3d0">GitHub Actions</text>
+      <text x="200" y="47" fill="#34d399" font-size="14">CI</text>
+    </g>
+  </g>
+  <text x="60" y="820" font-family="monospace" font-size="13" fill="#334155">one codebase · five modules · one VPS</text>
+</svg>

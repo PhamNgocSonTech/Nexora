@@ -8,9 +8,16 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Admin/CRM = `Operate` mode: precision + restraint.
 
 ## Color tokens
-- Accent: **Emerald** (Tailwind `emerald-500` làm chính, `emerald-400` highlight, `emerald-600` press).
+- Accent mặc định: **Emerald** (`emerald-500` làm chính, `emerald-400` highlight, `emerald-600` press).
+- Mỗi khu có accent riêng: Portfolio = amber, Blog = sky. Đặt bằng `--accent*` theo `data-section` trong `main.css`; component chỉ dùng `accent`, `accent-hi`, `accent-lo`, không ghi mã màu.
 - Neutral: Tailwind `slate` scale (bg `slate-950`, surface `slate-900`, border `slate-800`, text `slate-100/300/400`).
 - Semantic: success = emerald, danger = `rose-500`, warning = `amber-500`.
+
+## Thương hiệu
+- Logo mẹ: chữ N đặc, rõ; hai móc mờ nối chân chữ N về giữa để gợi dấu vô cực (sáng tạo không ngừng, không giới hạn, không bỏ cuộc) + NEXORA (font Outfit). Dùng `<BrandLogo>`, chỉ chữ N thì `<BrandMark>`.
+- Sản phẩm con: `<BrandLogo :product="...">`, chữ N giữ nguyên, tên viết tay (font Oooh Baby), màu và nét gạch riêng. Dữ liệu ở `app/utils/brand.ts`; màu lấy từ đảo trong `islands.ts`.
+- Nền sáng thì thêm `on-light`, một màu thì `mono`. Cỡ logo theo `font-size`.
+- Trang mẫu và cách dùng: `/brand`.
 
 ## Typography
 - Sans: **Inter** (qua `@nuxt/fonts`).
@@ -26,11 +33,22 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Max-width container: 1200px (desktop), padding responsive.
 - Shell: `app/layouts/default.vue` — header + main + footer; mọi page dùng layout này trừ khi có lý do rõ.
 
+## Trang chủ: quần đảo isometric
+- Mỗi module là một đảo. Thêm module: thêm vào `ISLANDS` và hình vào `art` trong `app/utils/islands.ts`; làm xong thì đổi `state` và thêm `to`.
+- Hình dựng bằng SVG từ các khối trong `app/utils/iso.ts` (`box`, `cyl`, `loft`, `slab`…). Vẽ từ sau ra trước. Sáng từ phía dưới bên trái.
+- Mỗi đảo có bờ riêng (`COASTS`) và độ cao riêng (`rise`). Đảo ghé được thì có cầu tàu, đảo đang xây thì có giàn giáo.
+- Dữ liệu thật từ `/api/world`: mỗi bài blog là một ngôi nhà (tối đa 5), mỗi commit Nexora trong 30 ngày là một container (tối đa 9), bài dưới 7 ngày thì hải đăng quay nhanh. GitHub lỗi thì không hiện số.
+- Đảo đang xây: chỉnh `progress` (0 đến 1) trong `islands.ts`, công trình cao dần theo số này.
+- Giờ Việt Nam (`useSky`): ngày 6h–17h, hoàng hôn 17h–18h30 và bình minh 5h–6h, còn lại là đêm. Màu ở `[data-sky]` trong `main.css`. Xem trước bằng `/?sky=day|dusk|night`.
+- Mặt nào là kính hoặc đèn thì đánh dấu `lit`, còn lại tự nhuộm theo trời. Đừng ghi màu ban đêm vào hình.
+- Chuyển động phải kể gì đó về đảo (hải đăng = blog, thuyền chở hàng = các đảo nối với Nexora). Mọi vòng lặp có bản `prefers-reduced-motion` và dừng khi cuộn khỏi màn hình.
+- Chỉ trang chủ có cảnh này. Trang đọc giữ yên tĩnh.
+
 ## Components
 - Base: **shadcn-vue** primitive (chưa cài — sẽ cài ở `feat/portfolio-ui`).
 - Icons: Lucide qua `@nuxt/icon`.
 
 ## Rule vàng
-- Không loè loẹt. Emerald là accent duy nhất.
+- Không loè loẹt. Ngoài trang chủ, mỗi trang chỉ một accent.
 - Dark-first, light có cũng phải sang như dark.
 - Mọi edit UI: chạy `impeccable context` đầu session, đọc `reference/craft-floor.md` trước khi edit.

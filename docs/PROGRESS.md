@@ -49,8 +49,105 @@ Log tiến trình xuyên session. Mỗi session cập nhật 1 block ngày + che
 
 **Next:** Auth (nuxt-auth-utils) + admin CRUD portfolio.
 
+---
+
+## 2026-12-01 — Session: Blog module (branch `feat/blog`)
+
+### Backend
+- [x] Schema `posts` + enum `post_status` (draft|published)
+- [x] Seed 2 bài markdown chất (self-host vs Vercel, tech stack Nexora)
+- [x] API `GET /api/blog`, `GET /api/blog/:slug` — parse markdown qua `@nuxtjs/mdc`
+- [x] RSS feed `/blog/rss.xml` — nitro route, 2 item, pubDate chuẩn RFC 822
+
+### UI — Editorial mode
+- [x] `@nuxtjs/mdc` wire trong `nuxt.config.ts` + Shiki `github-dark` theme
+- [x] Nav thêm "Blog" trong `app/layouts/default.vue`
+- [x] `/blog` — divider list, mono eyebrow (date + reading time), big title hover accent
+- [x] `/blog/[slug]` — reading progress bar sticky top, display heading, prose-editorial typography
+- [x] CSS tokens `prose-editorial` trong `main.css`: 17px body line-height 1.75, max 65ch, custom bullet accent, inline code chips, code block rounded, blockquote border-l 1px emerald
+
+### Scripts & verification
+- [x] `db:seed:portfolio` + `db:seed:blog` + `db:seed` chạy cả 2
+- [x] Local verify: 3 trang + RSS XML render OK
+- [x] Tests pass 2/2, typecheck pass, impeccable detect zero finding
+
+**Next:** Projects module (case study) — reuse pattern từ blog.
+
+---
+
+## 2026-12-01 — Session cont: Blog authors + tags + cover + share (branch `feat/blog`)
+
+### Schema
+- [x] `users`: thêm `displayName`, `avatarUrl`, `bio`
+- [x] `posts`: thêm `authorId` FK → users, `coverImageUrl`
+- [x] Bảng mới `tags` + `post_tags` (M2M, cascade delete)
+- [x] Relations trong Drizzle (one-to-many author, many-to-many tags)
+
+### Seed & API
+- [x] Seed 1 user "Sơn" + 6 tags, wire vào 2 bài có sẵn
+- [x] `/api/blog?tag=xxx` filter theo tag (subquery innerJoin)
+- [x] `/api/blog/:slug` return author + tags
+- [x] `/api/blog/:slug/related` — thuật toán **shared-tag score** (groupBy, count distinct tag), order theo score desc rồi publishedAt
+
+### UI
+- [x] Cover image hero trên detail + preview card trên list (aspect-[16/10], object-cover)
+- [x] 2 cover SVG abstract (server rack + stack blocks) — theme emerald + slate
+- [x] Byline: avatar (SVG init "S"), displayName, bio ngắn
+- [x] Tag chips clickable → filter, filter banner có nút xoá
+- [x] `BlogShareBar` — share X + copy link (clipboard API, "copied" feedback)
+- [x] "Đọc tiếp" section cuối bài — 3-column grid related posts
+
+### Static assets (local, approach B theo quyết định)
+- [x] `public/img/blog/self-host.svg`
+- [x] `public/img/blog/tech-stack.svg`
+- [x] `public/img/author/son.svg`
+
+### Verify
+- [x] Tag filter: `/blog?tag=devops` lọc đúng
+- [x] Related: 1 bài hiện khi share tag
+- [x] Share bar: X intent URL, clipboard copy, "copied" state
+- [x] Typecheck pass, tests 2/2 pass, impeccable detect 0 finding
+
+### Chưa làm — backlog (chờ auth)
+- Like/comment → cần session auth, tránh spam
+- Upload image thật qua UI → cần storage (VPS disk hoặc R2)
+- View count → nghĩ sau (có thể dùng umami/plausible self-host thay vì tự đếm)
+
+**Next:** Auth + admin CRUD.
+
+---
+
+## 2026-12-15 — Quyết định: tách `mdr-companion` ra repo riêng
+
+- App Windows cho tai nghe Sony (Tauri + Rust, bắt đầu với LinkBuds S), tên hiển thị **Buddio**.
+- Repo: https://github.com/PhamNgocSonTech/mdr-companion — local `D:\Workspace\Rust_Project\mdr-companion`
+- Lý do tách: toolchain, CI và nhịp release khác hẳn web; sẽ mở rộng sang dòng WF/WH. Nexora vẫn là 1 app Nuxt, không thành monorepo.
+- Tiến trình của app ghi ở `docs/PROGRESS.md` bên repo đó, không ghi lại ở đây.
+- [ ] Giới thiệu app trên Nexora: card ở `/projects` (khi có module) + bài blog về giao thức MDR
+
+---
+
+## 2026-12-29 — Trang chủ quần đảo isometric (branch `feat/home-isometric`, tách từ `feat/blog`)
+
+- [x] Trang chủ mới: 7 đảo SVG, cáp nối, hải đăng, cần cẩu, tai nghe Buddio; bấm vào đảo thì phóng tới rồi mở trang
+- [x] Accent riêng cho Portfolio (amber) và Blog (sky)
+- [x] Portfolio: thêm Buddio, ẩn "Demo Analytics Dashboard" (dữ liệu mẫu)
+- [x] Bỏ các câu nói đã chạy trên VPS vì chưa deploy
+- [x] Sửa lỗi hydration ở `/blog` (link lồng trong link)
+- [x] Thương hiệu: logo mẹ Nexora + 7 logo con (nét chữ, màu, nét gạch riêng), trang `/brand`, favicon, header và footer mới
+- [x] Trang chủ thêm: bộ sản phẩm, Buddio với popup mô phỏng, bốn lớp công nghệ, bài mới. Hero và danh sách trạng thái giữ nguyên
+- [x] **Chốt logo (2026-12-29):** chữ N đặc, hai móc mờ gợi dấu vô cực. Ý nghĩa: sáng tạo không ngừng, không giới hạn, không bỏ cuộc. Không vẽ lại nếu Sơn không yêu cầu
+- [x] Quần đảo nâng cấp: biển, bờ đảo riêng, thuyền, hải âu, dữ liệu thật (`/api/world`), ngày / hoàng hôn / đêm theo giờ Việt Nam
+- [ ] Quần đảo, để sau: bấm khối ở Playground thì khối đổ; bấm tai nghe thì nắp đóng mở
+- [ ] Đặt `progress` thật cho Playground, Tools, CRM (đang để 0.1)
+- [ ] Portfolio có hình và câu chuyện thật cho từng dự án
+- [ ] Xem lại 2 bài blog mẫu: có câu về kinh nghiệm phỏng vấn, production cần đúng với Sơn
+- [ ] Lên Node 22: Nuxt 4.6 không còn hỗ trợ Node 20
+
+`feat/blog` (`9ca80c0`) chưa push, chưa có PR.
+
 **Chưa làm (backlog):**
+- Push `feat/blog` → PR → merge `main`
 - Auth (nuxt-auth-utils) + trang `/admin` CRUD portfolio
-- Blog module
 - Projects module
 - Deploy VPS + Nginx + GitHub Actions

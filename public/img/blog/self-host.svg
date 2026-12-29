@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#020617"/>
+  <g stroke="#1e293b" stroke-width="1">
+    <path d="M0 150 H1600 M0 300 H1600 M0 450 H1600 M0 600 H1600 M0 750 H1600"/>
+    <path d="M200 0 V900 M400 0 V900 M600 0 V900 M800 0 V900 M1000 0 V900 M1200 0 V900 M1400 0 V900"/>
+  </g>
+  <!-- Abstract server rack -->
+  <g transform="translate(540 220)">
+    <rect x="0" y="0" width="520" height="460" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <g fill="#1e293b" stroke="#475569" stroke-width="1">
+      <rect x="20" y="30" width="480" height="60" rx="6"/>
+      <rect x="20" y="110" width="480" height="60" rx="6"/>
+      <rect x="20" y="190" width="480" height="60" rx="6"/>
+      <rect x="20" y="270" width="480" height="60" rx="6"/>
+      <rect x="20" y="350" width="480" height="60" rx="6"/>
+    </g>
+    <!-- Status LEDs, only emerald, varying -->
+    <circle cx="470" cy="60" r="5" fill="#10b981"/>
+    <circle cx="470" cy="140" r="5" fill="#10b981"/>
+    <circle cx="470" cy="220" r="5" fill="#10b981" opacity="0.4"/>
+    <circle cx="470" cy="300" r="5" fill="#10b981"/>
+    <circle cx="470" cy="380" r="5" fill="#10b981" opacity="0.4"/>
+    <!-- Mono text lines -->
+    <g font-family="monospace" font-size="14" fill="#64748b">
+      <text x="40" y="65">nexora-web</text>
+      <text x="40" y="145">postgres-16</text>
+      <text x="40" y="225">nginx</text>
+      <text x="40" y="305">drizzle-studio</text>
+      <text x="40" y="385">certbot</text>
+    </g>
+  </g>
+  <!-- Corner label -->
+  <text x="60" y="820" font-family="monospace" font-size="13" fill="#334155">self-hosted · one VPS · zero BaaS</text>
+</svg>

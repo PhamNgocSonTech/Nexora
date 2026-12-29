@@ -14,9 +14,9 @@ export default <Partial<Config>>{
       },
       colors: {
         accent: {
-          DEFAULT: 'rgb(16 185 129)', // emerald-500
-          hi: 'rgb(52 211 153)', // emerald-400
-          lo: 'rgb(5 150 105)', // emerald-600
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          hi: 'rgb(var(--accent-hi) / <alpha-value>)',
+          lo: 'rgb(var(--accent-lo) / <alpha-value>)',
         },
       },
       letterSpacing: {
