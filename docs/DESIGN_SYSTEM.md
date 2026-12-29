@@ -40,6 +40,8 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Dữ liệu thật từ `/api/world`: mỗi bài blog là một ngôi nhà (tối đa 5), mỗi commit Nexora trong 30 ngày là một container (tối đa 9), bài dưới 7 ngày thì hải đăng quay nhanh. GitHub lỗi thì không hiện số.
 - Đảo đang xây: chỉnh `progress` (0 đến 1) trong `islands.ts`, công trình cao dần theo số này.
 - Giờ Việt Nam (`useSky`): ngày 6h–17h, hoàng hôn 17h–18h30 và bình minh 5h–6h, còn lại là đêm. Màu ở `[data-sky]` trong `main.css`. Xem trước bằng `/?sky=day|dusk|night`.
+- Mỗi khách là một thuyền buồm (`Sailboat`), khác với thuyền chở hàng của cảnh (`Boat`). Không bao giờ giả thuyền có người lái.
+- Dời hay đổi cỡ đảo thì sửa cả bản đồ biển trong `shared/utils/harbor.ts`.
 - Mặt nào là kính hoặc đèn thì đánh dấu `lit`, còn lại tự nhuộm theo trời. Đừng ghi màu ban đêm vào hình.
 - Chuyển động phải kể gì đó về đảo (hải đăng = blog, thuyền chở hàng = các đảo nối với Nexora). Mọi vòng lặp có bản `prefers-reduced-motion` và dừng khi cuộn khỏi màn hình.
 - Chỉ trang chủ có cảnh này. Trang đọc giữ yên tĩnh.

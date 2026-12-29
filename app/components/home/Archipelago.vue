@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { NuxtLink } from '#components'
 
-const props = defineProps<{ world?: World }>()
+const props = defineProps<{ world?: World; harbor?: HarborControls }>()
 const world = props.world ?? QUIET_WORLD
 
 const VIEW = { x: -410, y: -440, w: 820, h: 880 }
 // Labels above the island, where the one in front would cover them below. Value: their lower edge.
 const TAG_ABOVE: Partial<Record<IslandKey, string>> = { core: '10%', crm: '17%', portfolio: '14%', playground: '18%' }
 const pct = (n: number, of: number) => `${(n / of) * 100}%`
+
+// Things further down the screen are nearer. Visitors' boats use the same scale.
+const depth = (sum: number) => 500 + Math.round(sum * 10)
 
 const all = [CORE, ...ISLANDS]
   .map((island) => {
@@ -21,6 +24,7 @@ const all = [CORE, ...ISLANDS]
         left: pct(cx - 160 - VIEW.x, VIEW.w),
         top: pct(cy - 230 - VIEW.y, VIEW.h),
         width: pct(320, VIEW.w),
+        zIndex: depth(island.x + island.y),
         '--delay': `${Math.hypot(island.x, island.y) * 18}ms`,
       },
     }
@@ -29,9 +33,9 @@ const all = [CORE, ...ISLANDS]
 
 // Painter's order: the far lanes run behind the harbour, the near ones in front of it.
 const rows = [
-  { isles: all.filter((i) => i.x + i.y < 0), sides: [0, 3] as const },
-  { isles: all.filter((i) => i.x + i.y === 0), sides: [1, 2] as const },
-  { isles: all.filter((i) => i.x + i.y > 0), sides: [] as const },
+  { isles: all.filter((i) => i.x + i.y < 0), sides: [0, 3] as const, lane: depth(-6.2) },
+  { isles: all.filter((i) => i.x + i.y === 0), sides: [1, 2] as const, lane: depth(6.2) },
+  { isles: all.filter((i) => i.x + i.y > 0), sides: [] as const, lane: 0 },
 ]
 const BOATS = ['#fb7185', '#fbbf24', '#38bdf8']
 
@@ -49,6 +53,24 @@ const tilt = (e: PointerEvent) => {
   el.style.setProperty('--mx', String((e.clientX - r.left) / r.width - 0.5))
   el.style.setProperty('--my', String((e.clientY - r.top) / r.height - 0.5))
 }
+
+const waters = useTemplateRef<HTMLElement>('waters')
+function sail(e: MouseEvent) {
+  const el = waters.value
+  if (!props.harbor || !el || (e.target as Element).closest('.link')) return
+  const r = el.getBoundingClientRect()
+  const sx = ((e.clientX - r.left) / r.width) * VIEW.w + VIEW.x
+  const sy = ((e.clientY - r.top) / r.height) * VIEW.h + VIEW.y
+  const across = sx / (UNIT * 0.866)
+  const down = sy / (UNIT * 0.5)
+  props.harbor.sailTo([(down + across) / 2, (down - across) / 2])
+}
+const buoy = computed(() => {
+  const at = props.harbor?.target.value
+  if (!at) return undefined
+  const [x, y] = iso(...at)
+  return { left: pct(x - VIEW.x, VIEW.w), top: pct(y - VIEW.y, VIEW.h), zIndex: depth(at[0] + at[1]) - 1 }
+})
 
 const flight = ref<{ key: IslandKey; origin: string } | null>(null)
 async function fly(e: MouseEvent, island: (typeof all)[number]) {
@@ -72,8 +94,9 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
     :class="{ paused: !visible, flying: flight }"
     :style="{ aspectRatio: `${VIEW.w} / ${VIEW.h}`, transformOrigin: flight?.origin }"
     @pointermove="tilt"
+    @click="sail"
   >
-    <div class="world absolute inset-0">
+    <div ref="waters" class="world absolute inset-0" :class="{ navigable: harbor?.me.value }">
       <template v-for="(row, n) in rows" :key="n">
         <component
           :is="i.to ? NuxtLink : 'div'"
@@ -108,8 +131,14 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
             :offset="b / BOATS.length"
             :cargo="cargo"
             :class="{ 'max-sm:hidden': b === 2 }"
+            :style="{ zIndex: row.lane }"
           />
         </template>
+      </template>
+
+      <template v-if="harbor">
+        <span v-if="buoy" class="buoy" :style="buoy" />
+        <HomeSailboat v-for="b in harbor.boats" :key="b.id" :boat="b" :mine="b === harbor.me.value" />
       </template>
 
       <svg v-for="n in 2" :key="n" viewBox="-10 -8 20 12" class="gull absolute" :class="`gull-${n}`" aria-hidden="true">
@@ -134,6 +163,24 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
 .world {
   transform: translate(calc(var(--mx) * -18px), calc(var(--my) * -12px));
   transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Sizes boats in cqw, so moving one is a transform and never a layout. */
+.world {
+  container-type: inline-size;
+}
+.navigable {
+  cursor: crosshair;
+}
+.buoy {
+  position: absolute;
+  width: 3.4%;
+  aspect-ratio: 2;
+  margin: -0.85% 0 0 -1.7%;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: buoy 1.1s ease-out infinite;
 }
 
 .isle {
@@ -213,6 +260,7 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
 
 .gull {
   width: 3.4%;
+  z-index: 2000;
   opacity: var(--gull);
   pointer-events: none;
   animation: glide 34s linear infinite;
@@ -243,6 +291,10 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
     opacity: 0;
   }
 }
+@keyframes buoy {
+  from { transform: scale(0.4); opacity: 1; }
+  to { transform: scale(1.5); opacity: 0; }
+}
 @keyframes glide {
   to { transform: translate(4600%, -900%); }
 }
@@ -252,7 +304,7 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise, .gull, .gull path {
+  .rise, .buoy, .gull, .gull path {
     animation: none;
   }
   .gull {
