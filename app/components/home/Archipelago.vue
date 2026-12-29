@@ -1,8 +1,18 @@
 <script setup lang="ts">
 import { NuxtLink } from '#components'
 
-const props = defineProps<{ world?: World; harbor?: HarborControls }>()
-const world = props.world ?? QUIET_WORLD
+const props = defineProps<{ world?: World; harbor?: HarborControls; eras?: Era[]; step?: number }>()
+
+// Where the time machine stands. Without one, everything is as it is today.
+const era = computed(() => props.eras?.[props.step ?? props.eras.length - 1])
+const reached = (slug: string) => {
+  const at = props.eras?.findIndex((e) => e.slug === slug) ?? -1
+  return at < 0 || (props.step ?? Infinity) >= at
+}
+const modern = computed(() => reached('nexora'))
+const stands = (key: IslandKey) => key === 'core' || (key === 'buddio' ? reached('buddio') : modern.value)
+const rank = computed<Rank>(() => (era.value ? rankOf(era.value.level) : 4))
+const world = computed<World>(() => ({ ...(props.world ?? QUIET_WORLD), rank: rank.value }))
 
 const VIEW = { x: -410, y: -440, w: 820, h: 880 }
 // Labels above the island, where the one in front would cover them below. Value: their lower edge.
@@ -17,7 +27,6 @@ const all = [CORE, ...ISLANDS]
     const [cx, cy] = iso(island.x, island.y)
     return {
       ...island,
-      fact: islandFact(island, world),
       cx,
       cy,
       style: {
@@ -39,6 +48,31 @@ const rows = [
 ]
 const BOATS = ['#fb7185', '#fbbf24', '#38bdf8']
 
+const past = computed(() =>
+  PAST.flatMap((p) => {
+    const e = props.eras?.find((x) => x.slug === p.slug)
+    if (!e) return []
+    const [sx, sy] = iso(...p.slot)
+    const [rx, ry] = iso(...p.rest)
+    return [
+      {
+        ...p,
+        title: e.title,
+        year: e.year,
+        far: depth(p.slot[0] + p.slot[1]),
+        near: depth(p.rest[0] + p.rest[1]),
+        dx: `${((rx - sx) / VIEW.w) * 100}cqw`,
+        dy: `${((ry - sy) / VIEW.w) * 100}cqw`,
+        style: {
+          left: pct(sx - 160 - VIEW.x, VIEW.w),
+          top: pct(sy - 230 - VIEW.y, VIEW.h),
+          width: pct(320, VIEW.w),
+        },
+      },
+    ]
+  }),
+)
+
 const scene = useTemplateRef<HTMLElement>('scene')
 const visible = ref(true)
 useIntersectionObserver(scene, ([entry]) => {
@@ -57,7 +91,7 @@ const tilt = (e: PointerEvent) => {
 const waters = useTemplateRef<HTMLElement>('waters')
 function sail(e: MouseEvent) {
   const el = waters.value
-  if (!props.harbor || !el || (e.target as Element).closest('.link')) return
+  if (!props.harbor || !modern.value || !el || (e.target as Element).closest('.link')) return
   const r = el.getBoundingClientRect()
   const sx = ((e.clientX - r.left) / r.width) * VIEW.w + VIEW.x
   const sy = ((e.clientY - r.top) / r.height) * VIEW.h + VIEW.y
@@ -104,12 +138,15 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
           :key="i.key"
           :to="i.to"
           class="isle absolute"
-          :class="{ link: i.to }"
+          :class="{ link: i.to, sunk: !stands(i.key) }"
+          :inert="!stands(i.key)"
           :style="i.style"
           @click="fly($event, i)"
         >
           <span class="rise block">
-            <HomeIslandArt :island="i" :world="world" water class="art" />
+            <Transition name="grow" mode="out-in">
+              <HomeIslandArt :key="i.key === 'core' ? rank : i.key" :island="i" :world="world" water class="art" />
+            </Transition>
           </span>
           <span
             class="tag"
@@ -117,13 +154,13 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
             :style="{ '--c': i.color, '--edge': TAG_ABOVE[i.key] }"
           >
             <span class="block">
-              {{ i.name }}
+              {{ i.key === 'core' ? (modern ? `Nexora, cấp ${era?.level ?? 100}` : `Cấp ${era!.level}`) : i.name }}
               <span v-if="i.state === 'building'" class="hidden font-normal text-slate-300 sm:inline">đang xây</span>
             </span>
-            <span class="fact">{{ i.fact }}</span>
+            <span class="fact">{{ i.key === 'core' && !modern ? RANKS[rank] : islandFact(i, world) }}</span>
           </span>
         </component>
-        <template v-for="side in row.sides" :key="side">
+        <template v-for="side in modern ? row.sides : []" :key="side">
           <HomeBoat
             v-for="(cargo, b) in BOATS"
             :key="b"
@@ -136,7 +173,26 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
         </template>
       </template>
 
-      <template v-if="harbor">
+      <NuxtLink
+        v-for="p in past"
+        :key="p.slug"
+        :to="p.to"
+        class="isle past link absolute"
+        :class="{ sunk: !reached(p.slug), resting: modern }"
+        :inert="!reached(p.slug)"
+        :style="{ zIndex: modern ? p.near : p.far, '--dx': p.dx, '--dy': p.dy, ...p.style }"
+      >
+        <span class="shrink block"><HomeIslandArt :past="p" water class="art" /></span>
+        <span class="tag" :class="{ above: !modern && p.slot[0] + p.slot[1] < 0 }" :style="{ '--c': p.color, '--edge': '30%' }">
+          <span class="block">{{ p.title }}</span>
+          <span class="fact">{{ p.year }}</span>
+        </span>
+      </NuxtLink>
+
+      <span v-if="eras" :key="rank" class="levelup" aria-hidden="true" />
+      <ClientOnly><HomeBottles v-if="harbor && modern" :boat="harbor.me.value" /></ClientOnly>
+
+      <template v-if="harbor && modern">
         <span v-if="buoy" class="buoy" :style="buoy" />
         <HomeSailboat v-for="b in harbor.boats" :key="b.id" :boat="b" :mine="b === harbor.me.value" />
       </template>
@@ -193,6 +249,62 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
 .link {
   cursor: pointer;
   outline: none;
+}
+
+.isle {
+  transition: opacity 500ms, translate 800ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+}
+.sunk {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 6cqw;
+  transition: opacity 350ms, translate 500ms cubic-bezier(0.5, 0, 0.75, 0), visibility 0s 500ms;
+}
+/* Old islands sail out to the rim once today's take their places. */
+.past {
+  transition: opacity 500ms, translate 1100ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+}
+.shrink {
+  transform-origin: 50% 62.2%;
+  transition: scale 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.resting {
+  translate: var(--dx) var(--dy);
+}
+.resting .shrink {
+  scale: 0.42;
+}
+.resting .tag {
+  top: 72%;
+  opacity: 0;
+}
+.grow-enter-active {
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1), opacity 250ms;
+}
+.grow-leave-active {
+  transition: transform 180ms, opacity 180ms;
+}
+.grow-enter-from {
+  transform: translateY(9%) scale(0.8);
+  opacity: 0;
+}
+.grow-leave-to {
+  transform: scale(1.04);
+  opacity: 0;
+}
+.levelup {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1400;
+  width: 34%;
+  aspect-ratio: 1.75;
+  margin: -9.7% 0 0 -17%;
+  border: 4px solid #fde68a;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: levelup 1.1s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .rise {
@@ -291,6 +403,10 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
     opacity: 0;
   }
 }
+@keyframes levelup {
+  from { transform: scale(0.35); opacity: 1; }
+  to { transform: scale(1.9); opacity: 0; }
+}
 @keyframes buoy {
   from { transform: scale(0.4); opacity: 1; }
   to { transform: scale(1.5); opacity: 0; }
@@ -304,13 +420,13 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise, .buoy, .gull, .gull path {
+  .rise, .levelup, .buoy, .gull, .gull path {
     animation: none;
   }
   .gull {
     display: none;
   }
-  .world, .art, .scene {
+  .world, .art, .scene, .isle, .sunk, .past, .shrink {
     transition: none;
   }
 }

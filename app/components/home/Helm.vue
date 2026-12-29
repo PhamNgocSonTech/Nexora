@@ -1,12 +1,12 @@
 <script setup lang="ts">
-const props = defineProps<{ harbor: HarborControls }>()
+const props = defineProps<{ harbor: HarborControls; away?: boolean }>()
 const { me, count, dock, steering, hornReady, honk, release } = props.harbor
 
 const crowd = computed(() => (count.value > 1 ? `${count.value} thuyền đang ở đây` : 'Chỉ có bạn trên biển lúc này'))
 </script>
 
 <template>
-  <div class="helm" :class="{ ready: me }">
+  <div class="helm" :class="{ ready: me && !away }" :inert="away">
     <template v-if="me">
       <p class="text-slate-100">
         Bạn là thuyền <strong class="font-semibold" :style="{ color: me.color }">{{ me.name }}</strong>.

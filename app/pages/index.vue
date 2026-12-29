@@ -6,7 +6,22 @@ type LatestPost = { id: string; slug: string; title: string; excerpt: string | n
 const sky = useSky()
 const harbor = useHarbor()
 const { data: world } = await useFetch<World>('/api/world')
+const { data: eras } = await useFetch<Era[]>('/api/timeline')
+const { data: sensor } = await useFetch<{ weather: Weather | null }>('/api/weather')
 const { data: blog } = await useFetch<{ items: LatestPost[] }>('/api/blog')
+const step = ref(Math.max(0, (eras.value?.length ?? 1) - 1))
+
+const present = computed(() => step.value >= (eras.value?.findIndex((e) => e.slug === 'nexora') ?? 0))
+
+const route = useRoute()
+// `?weather=rain` previews another sky.
+const weather = computed<Weather | null>(() => {
+  const forced = route.query.weather
+  const now = sensor.value?.weather ?? null
+  return typeof forced === 'string' && forced in WEATHER_TEXT
+    ? { temperature: now?.temperature ?? 27, windy: false, kind: forced as Weather['kind'] }
+    : now
+})
 const latest = computed(() => blog.value?.items.slice(0, 3) ?? [])
 const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '')
 
@@ -25,10 +40,11 @@ useHead({
   <div class="overflow-x-clip">
     <div class="sea relative overflow-hidden" :data-sky="sky">
       <div class="waves" aria-hidden="true" />
+      <HomeSkyWeather v-if="weather" :kind="weather.kind" />
       <section
-        class="container-page relative z-10 grid items-center gap-10 py-12 lg:min-h-[calc(100svh-3.5rem)] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-4 lg:py-6"
+        class="container-page relative grid items-center gap-10 py-12 lg:min-h-[calc(100svh-3.5rem)] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-4 lg:py-6"
       >
-        <div class="relative z-10">
+        <div class="relative z-[12]">
           <h1 class="text-5xl font-semibold leading-[1.08] tracking-display text-slate-50 xl:text-6xl">
             Nexora là quần đảo tôi tự tay dựng.
           </h1>
@@ -54,10 +70,12 @@ useHead({
               Mã nguồn
             </a>
           </div>
-          <HomeHelm :harbor="harbor" class="mt-8" />
+          <HomeHelm :harbor="harbor" :away="!present" class="mt-8" />
         </div>
 
-        <HomeArchipelago :world="world" :harbor="harbor" class="lg:max-w-[calc((100svh-6.5rem)*0.93)]" />
+        <HomeArchipelago :world="world" :harbor="harbor" :eras="eras" :step="step" class="z-10 lg:max-w-[calc((100svh-13rem)*0.93)]" />
+        <div id="letter" class="pointer-events-none absolute inset-x-5 bottom-52 z-30 flex justify-center lg:bottom-36 lg:left-[42%] lg:right-8" />
+        <HomeTimeMachine v-if="eras && eras.length > 1" v-model="step" :eras="eras" :weather="weather" class="relative z-20 lg:col-span-2" />
       </section>
     </div>
 

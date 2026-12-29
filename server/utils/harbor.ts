@@ -7,7 +7,7 @@ const NAMES = [
 ]
 const COLORS = ['#f472b6', '#facc15', '#4ade80', '#fb923c', '#c084fc', '#f87171', '#22d3ee', '#e2e8f0']
 // Open water that no building hides, so newcomers can spot their boat.
-const BERTHS: Point[] = [[5, 21], [21, 5], [-4, -20], [-20, -4], [17, -2], [-2, 17], [2, -17], [-17, 2]]
+const BERTHS: Point[] = [[8, 17.5], [17.5, 8], [13.5, -5.5], [-5.5, 13.5]]
 
 export const CAPACITY = 40
 export const SILENCE_LIMIT = 70_000
@@ -48,7 +48,7 @@ export class Harbor {
     const base = free.length ? free : NAMES.map((n) => `${n} ${this.boats.size + 1}`)
     const choose = <T>(from: T[]) => from[Math.floor(pick() * from.length)]!
     const [bx, by] = choose(BERTHS)
-    const [x, y] = nearestWater([bx + (pick() - 0.5) * 2, by + (pick() - 0.5) * 2])
+    const [x, y] = nearestWater([bx + (pick() - 0.5) * 1.2, by + (pick() - 0.5) * 1.2])
     const boat: Sailor = {
       id, name: choose(base), color: choose(COLORS), x: round(x), y: round(y), h: round(pick() * Math.PI * 2),
       movedAt: now, heardAt: now, hornAt: 0, windowAt: now, count: 0,

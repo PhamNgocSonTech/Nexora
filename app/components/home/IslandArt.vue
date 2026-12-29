@@ -1,11 +1,12 @@
 <script setup lang="ts">
-const props = defineProps<{ island: Island; world?: World; water?: boolean }>()
+const props = defineProps<{ island?: Island; past?: PastIsland; world?: World; water?: boolean }>()
 
-const layers = islandLayers(props.island, props.world)
-const lift = `translate(0 ${-props.island.rise * UNIT})`
-const coast = COASTS[props.island.key]
-const ring = (k: number) => floor(scale(coast, k), 0, '').p
+const layers = computed(() => (props.past ? pastLayers(props.past) : islandLayers(props.island!, props.world)))
+const coast = computed(() => (props.past ? PAST_COAST : coastOf(props.island!, props.world)))
+const lift = computed(() => `translate(0 ${-(props.past ? PAST_RISE : riseOf(props.island!, props.world)) * UNIT})`)
+const ring = (k: number) => floor(scale(coast.value, k), 0, '').p
 
+const SPARKS = [[-54, -160], [50, -176], [-38, -222], [64, -118], [-68, -98], [30, -228]]
 const glowId = useId()
 const bud = (x: number, z: number) => iso(x, 0.75, z)
 const budL = bud(-1.35, 5.1)
@@ -64,6 +65,32 @@ const budR = bud(1.35, 5.1)
             <rect x="-1.5" y="-0.36" width="0.8" height="0.72" class="face" style="--f:#64748b" />
             <circle cx="4" cy="0" r="0.26" class="face" style="--f:#fbbf24" />
           </g>
+        </g>
+
+        <g v-else-if="layer.slot === 'crest'" :transform="`translate(${iso(-1.2, -2.5, 0).join(' ')})`">
+          <g class="rays">
+            <path d="M-8 -150 L-40 -262 L-16 -262 Z M8 -150 L40 -262 L16 -262 Z" fill="url(#crest-ray)" />
+          </g>
+          <g :transform="planeAt(0, 0, 8.1)" fill="none" stroke="#fcd34d">
+            <circle r="1.7" stroke-width="0.11" stroke-dasharray="1.9 0.75" class="halo" />
+            <circle r="2.25" stroke-width="0.06" stroke-dasharray="0.5 0.9" class="halo back" />
+          </g>
+          <g class="float">
+            <circle cy="-186" r="42" fill="url(#crest-glow)" />
+            <BrandMark x="-29" y="-207" width="58" height="42" />
+          </g>
+          <path v-for="([x, y], n) in SPARKS" :key="n" :transform="`translate(${x} ${y})`" d="M0 -6 Q0.8 -0.8 6 0 Q0.8 0.8 0 6 Q-0.8 0.8 -6 0 Q-0.8 -0.8 0 -6Z" fill="#fff7d6" class="spark" :style="{ '--n': n }" />
+          <defs>
+            <radialGradient id="crest-glow">
+              <stop offset="0" stop-color="#fffbeb" stop-opacity="0.95" />
+              <stop offset="0.45" stop-color="#fde68a" stop-opacity="0.5" />
+              <stop offset="1" stop-color="#fbbf24" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="crest-ray" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#fde68a" stop-opacity="0.55" />
+              <stop offset="1" stop-color="#c4b5fd" stop-opacity="0" />
+            </linearGradient>
+          </defs>
         </g>
 
         <g v-else>
@@ -133,6 +160,23 @@ const budR = bud(1.35, 5.1)
 .float {
   animation: float 3.6s ease-in-out infinite alternate;
 }
+.late {
+  animation-delay: -1.8s;
+}
+.halo {
+  animation: spin 14s linear infinite;
+}
+.halo.back {
+  animation-direction: reverse;
+  animation-duration: 20s;
+}
+.rays {
+  animation: rays 4s ease-in-out infinite alternate;
+}
+.spark {
+  animation: spark 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--n) * -0.43s);
+}
 .sweep {
   animation: spin 11s linear infinite;
 }
@@ -165,6 +209,14 @@ const budR = bud(1.35, 5.1)
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+@keyframes rays {
+  from { opacity: 0.45; }
+  to { opacity: 0.95; }
+}
+@keyframes spark {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
 @keyframes slew {
   from { transform: rotate(-38deg); }
   to { transform: rotate(22deg); }
@@ -181,7 +233,7 @@ const budR = bud(1.35, 5.1)
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .foam, .blink, .float, .sweep, .slew, .ring, .drop {
+  .foam, .blink, .float, .halo, .rays, .spark, .sweep, .slew, .ring, .drop {
     animation: none;
   }
   .sweep { transform: rotate(-20deg); }
