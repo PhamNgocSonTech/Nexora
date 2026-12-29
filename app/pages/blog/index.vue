@@ -91,10 +91,7 @@ useHead({
       </div>
       <ul v-else class="divide-y divide-slate-900">
         <li v-for="post in data.items" :key="post.id">
-          <NuxtLink
-            :to="`/blog/${post.slug}`"
-            class="group block py-8 transition-colors hover:bg-slate-900/30 -mx-5 px-5 rounded-lg"
-          >
+          <div class="group relative py-8 transition-colors hover:bg-slate-900/30 -mx-5 px-5 rounded-lg">
             <article class="grid gap-6 sm:grid-cols-[1fr_200px] items-start">
               <div>
                 <div class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-slate-500">
@@ -105,7 +102,12 @@ useHead({
                 <h2
                   class="mt-3 text-2xl sm:text-3xl font-semibold tracking-display text-slate-100 group-hover:text-accent-hi transition-colors max-w-[22ch]"
                 >
-                  {{ post.title }}
+                  <NuxtLink
+                    :to="`/blog/${post.slug}`"
+                    class="after:absolute after:inset-0 after:rounded-lg"
+                  >
+                    {{ post.title }}
+                  </NuxtLink>
                 </h2>
                 <p
                   v-if="post.excerpt"
@@ -126,13 +128,12 @@ useHead({
                     />
                     <span>{{ post.author.displayName }}</span>
                   </div>
-                  <div class="flex items-center gap-1.5 flex-wrap">
+                  <div class="relative z-10 flex items-center gap-1.5 flex-wrap">
                     <NuxtLink
                       v-for="t in post.tags"
                       :key="t.slug"
                       :to="`/blog?tag=${t.slug}`"
                       class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-accent-hi hover:border-slate-700 transition-colors"
-                      @click.stop
                     >
                       #{{ t.slug }}
                     </NuxtLink>
@@ -145,12 +146,12 @@ useHead({
               >
                 <img
                   :src="post.coverImageUrl"
-                  :alt="post.title"
+                  alt=""
                   class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
             </article>
-          </NuxtLink>
+          </div>
         </li>
       </ul>
     </section>

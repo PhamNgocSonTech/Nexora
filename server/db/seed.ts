@@ -19,21 +19,31 @@ const items: (typeof portfolioItems.$inferInsert)[] = [
     order: 1,
   },
   {
+    slug: 'buddio',
+    title: 'Buddio',
+    description:
+      'App Windows cho tai nghe Sony, bắt đầu từ LinkBuds S: xem pin từng bên tai và hộp sạc, chỉnh chống ồn, điều khiển nhạc ngay từ khay hệ thống. Phần giao thức dựa trên dự án mã nguồn mở open-headphones-connect.',
+    techStack: ['Rust', 'Tauri 2', 'Vue 3', 'TypeScript', 'Bluetooth RFCOMM'],
+    link: 'https://github.com/PhamNgocSonTech/mdr-companion',
+    status: 'published',
+    order: 2,
+  },
+  {
     slug: 'hubly-legacy',
     title: 'Hubly (Legacy)',
     description:
       'Dự án SaaS CRM đời đầu — đã ngừng phát triển (Nov 2026) để dồn lực vào Nexora. Giữ làm reference về kiến trúc multi-tenant.',
     techStack: ['Next.js', 'Prisma', 'PostgreSQL', 'tRPC'],
     status: 'published',
-    order: 2,
+    order: 3,
   },
   {
     slug: 'demo-dashboard',
     title: 'Demo Analytics Dashboard',
     description: 'Dashboard mẫu với realtime chart, filter đa chiều. Demo cho kỹ năng data viz + Nuxt SSR.',
     techStack: ['Nuxt', 'D3.js', 'WebSocket'],
-    status: 'published',
-    order: 3,
+    status: 'draft',
+    order: 98,
   },
   {
     slug: 'playground-wip',

@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 type PortfolioItem = {
   id: string
   slug: string
@@ -12,7 +12,7 @@ const { data, pending, error } = await useFetch<{ items: PortfolioItem[] }>('/ap
 
 useHead({
   title: 'Portfolio — Nexora',
-  meta: [{ name: 'description', content: 'Dự án của Sơn — full-stack, self-hosted, không BaaS.' }],
+  meta: [{ name: 'description', content: 'Dự án của Sơn: web full-stack và app Windows cho tai nghe Sony.' }],
 })
 </script>
 
@@ -20,12 +20,10 @@ useHead({
   <div class="container-page py-20">
     <header class="max-w-[48rem]">
       <h1 class="text-4xl sm:text-5xl font-semibold tracking-display text-slate-50">
-        Dự án tôi đã làm
-        <span class="text-accent">.</span>
+        Dự án tôi đã làm<span class="text-accent">.</span>
       </h1>
       <p class="mt-5 text-base leading-relaxed text-slate-400 max-w-[65ch]">
-        Full-stack solo, chạy thật trên VPS. Không Vercel, không Supabase — tự host từ Docker, Nginx,
-        CI/CD.
+        Web, app Windows và những thứ tôi làm một mình, từ database tới giao diện.
       </p>
     </header>
 
