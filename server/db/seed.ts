@@ -13,7 +13,7 @@ const items: (typeof portfolioItems.$inferInsert)[] = [
     title: 'Nexora — Personal Digital Ecosystem',
     description:
       'Hệ sinh thái sản phẩm cá nhân của Sơn: portfolio, blog, projects, playground, tools, CRM. Modular monolith trên Nuxt 4 + PostgreSQL self-hosted.',
-    techStack: ['Nuxt 4', 'Vue 3', 'TypeScript', 'Drizzle ORM', 'PostgreSQL', 'Tailwind CSS 4', 'Docker'],
+    techStack: ['Nuxt 4', 'Vue 3', 'TypeScript', 'Drizzle ORM', 'PostgreSQL', 'Tailwind CSS', 'Docker'],
     link: 'https://github.com/PhamNgocSonTech/Nexora',
     status: 'published',
     order: 1,

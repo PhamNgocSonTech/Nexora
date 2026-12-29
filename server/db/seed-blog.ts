@@ -9,57 +9,50 @@ import { users } from './schema/users'
 const client = postgres(process.env.DATABASE_URL!)
 const db = drizzle(client, { schema })
 
-const WHY_SELF_HOST = `Vercel đẹp, deploy 1 click, miễn phí tier hobby. Dừng dùng Vercel là một quyết định ngược dòng. Vậy tại sao tôi vẫn làm?
+const WHY_SELF_HOST = `Các project trước của tôi đều nằm trên Vercel, Netlify hoặc GitHub Pages. Đẩy code lên là có link gửi cho người khác xem, tiện và miễn phí. Với Nexora, tôi muốn thử con đường khó hơn: tự dựng server.
+
+Lúc viết bài này, Nexora vẫn chạy trên máy tôi. Đây là lý do và kế hoạch, chưa phải bài tổng kết.
 
 ## Ba lý do
 
-**1. Hiểu hạ tầng, không tô son nó.** Khi bạn "deploy" bằng cách push lên Vercel, bạn không hiểu edge function đi đâu, cache sống ở tầng nào, log tra ở đâu khi 500. Tôi muốn tự chịu trách nhiệm: Nginx, systemd, journalctl, Postgres restore — nằm trong tay.
+**1. Tôi muốn hiểu phần phía sau.** Dùng Vercel, tôi biết cách deploy nhưng không biết request đi qua đâu, log nằm ở chỗ nào, hay phải làm gì khi database hỏng. Tự dựng thì buộc phải biết.
 
-**2. CV booster thật sự.** 90% ứng viên full-stack tôi phỏng vấn (và chính tôi lúc trước) đều "biết Docker" ở mức \`docker-compose up\`. Rất ít người tự dựng VPS, cấu hình reverse proxy, tự renew TLS. Chứng minh được điều đó = tách khỏi đám đông.
+**2. Tôi đang đi tìm việc.** Nhiều tin tuyển full-stack có nhắc tới Docker, CI/CD, Linux. Ghi mấy từ đó vào CV thì dễ. Tôi muốn có một thứ đang chạy thật để mở ra và giải thích được từng phần.
 
-**3. Chi phí dài hạn.** Một VPS 6$/tháng chạy được cả Nexora + 3-4 side project khác. Vercel Pro 20$/tháng chỉ để host **1** project có nhiều traffic nhẹ.
+**3. Một chỗ cho nhiều project.** Tôi có vài project nhỏ, mỗi cái nằm một nơi. Một VPS nhỏ có thể gom hết về, kèm luôn database.
 
-## Trade-off tôi chấp nhận
+## Những gì phải đánh đổi
 
-- **Lạnh tay hơn:** mất 2-3 tiếng dựng Nginx + Let's Encrypt lần đầu.
-- **Phải tự monitor:** không có dashboard built-in như Vercel.
-- **Downtime khi reboot:** so với Vercel's 99.99%.
+- **Mất thời gian hơn:** Nginx, chứng chỉ HTTPS, backup đều phải tự làm.
+- **Phải tự theo dõi:** server sập thì tôi là người phải biết đầu tiên.
+- **Dễ sai hơn:** không ai cấu hình bảo mật sẵn cho mình.
 
-Nhưng cái tôi được: kiểm soát toàn phần, học thật, chi phí thấp.
+Nếu cần đưa một trang lên mạng ngay tối nay, tôi vẫn chọn Vercel. Nexora là chỗ để học nên tôi chấp nhận đi chậm.
 
-## Stack tôi chọn
+## Kế hoạch
 
-- **VPS:** Hetzner CX22 (4$/tháng, 4GB RAM, EU)
-- **Reverse proxy:** Nginx (quen hơn Caddy, cấu hình chi tiết hơn)
-- **TLS:** certbot auto-renew
-- **Container:** Docker Compose (chưa cần K8s)
-- **Deploy:** GitHub Actions SSH vào VPS, \`git pull\` + \`docker compose up -d --build\`
+- **Reverse proxy:** Nginx
+- **HTTPS:** Let's Encrypt, tự gia hạn bằng certbot
+- **Container:** Docker Compose, chưa cần Kubernetes
+- **Deploy:** GitHub Actions kiểm tra code trước, qua hết mới đưa lên server
 
-Đơn giản, chạy được, debug được — ba tiêu chí tôi theo.`
+Phần kiểm tra code bằng GitHub Actions đã chạy. Khi server lên thật, tôi sẽ viết tiếp, kể cả những chỗ làm hỏng.`
 
-const TECH_STACK = `Nexora là modular monolith chạy tất cả module (portfolio, blog, projects, playground, tools, admin) trong **1 codebase Nuxt duy nhất**. Dưới đây là lý do tôi chọn từng mảnh.
+const TECH_STACK = `Nexora gom portfolio, blog và các công cụ tôi tự làm vào **một codebase Nuxt duy nhất**. Hiện portfolio và blog đã chạy, các phần khác còn đang xây. Dưới đây là lý do tôi chọn từng mảnh.
 
-## Nuxt 4 thay vì Next.js
+## Nuxt, vì tôi quen Vue
 
-Tôi dùng cả hai production. Chọn Nuxt vì:
+Phần lớn project cũ của tôi viết bằng Vue. Tôi có làm React trong Onstagrams, một project nhóm, nhưng Vue vẫn là thứ tôi viết nhanh và chắc tay nhất. Nuxt cho tôi thêm ba thứ mà Vue thuần không có sẵn:
 
-- **File-based routing minh bạch hơn.** Thư mục \`pages/\` là route — không có \`app/\` vs \`pages/\` nhập nhằng như Next 13+.
-- **Vue 3 Composition API ergonomic hơn React hooks** cho side project. \`useFetch\` + \`useState\` cùng kiểu, không cần nhớ \`useSWR\` vs \`useQuery\` vs server component.
-- **Auto-import khỏi \`import\` dài dòng.**
+- **Trang được dựng trên server**, nên Google đọc được nội dung và người xem không phải nhìn trang trắng.
+- **Thư mục \`pages/\` chính là đường dẫn**, không phải tự khai báo router.
+- **API nằm cùng project**, không cần dựng riêng một server Express như trước.
 
-## Postgres + Drizzle, không Prisma
+## PostgreSQL và Drizzle
 
-Prisma mạnh nhưng:
+Trước đây tôi hay dùng MongoDB. Lần này dữ liệu có nhiều quan hệ: bài viết có tác giả, có nhiều tag, tag lại thuộc nhiều bài. Database quan hệ hợp hơn.
 
-- Schema syntax riêng (\`.prisma\` file) — phải học thêm.
-- Query engine binary 20MB — chậm deploy.
-- Migration khó tùy chỉnh khi cần raw SQL.
-
-Drizzle:
-
-- Schema **là TypeScript**. Đọc là hiểu.
-- Query giống SQL, không giấu gì.
-- Migration \`.sql\` thẳng, review PR dễ.
+Tôi chọn Drizzle vì schema viết bằng TypeScript, còn câu query đọc gần như SQL:
 
 \`\`\`ts
 const rows = await db
@@ -69,26 +62,19 @@ const rows = await db
   .orderBy(desc(posts.publishedAt))
 \`\`\`
 
-## nuxt-auth-utils thay vì Lucia/Auth.js
+Vừa làm vừa học SQL, thay vì để thư viện giấu mất.
 
-Auth.js ôm quá nhiều provider — tôi chỉ cần 1 admin login. nuxt-auth-utils:
+## nuxt-auth-utils cho phần đăng nhập
 
-- Session cookie \`httpOnly\` + \`sameSite\`.
-- Hash password bằng \`scrypt\` built-in.
-- API \`setUserSession\` / \`getUserSession\` 2 dòng là xong.
+Phần này chưa làm. Nexora chỉ cần một tài khoản admin, nên một thư viện nhỏ quản lý session là đủ, chưa cần bộ đăng nhập nhiều nhà cung cấp.
 
-## Tailwind 3 không phải 4
+## Tailwind 3, chưa lên 4
 
-Tailwind 4 engine mới nhanh hơn nhưng:
+Module Tailwind cho Nuxt mà tôi dùng đang chạy bản 3. Nâng lên bản 4 phải đổi cách cấu hình, mà lúc này tôi chưa cần gì ở bản mới.
 
-- Chưa stable với \`@nuxtjs/tailwindcss\` v6 tại thời điểm start.
-- Breaking change config syntax.
+## Chưa dùng shadcn-vue
 
-Đợi hệ sinh thái ổn mới upgrade.
-
-## Không dùng shadcn-vue (chưa)
-
-Dùng tokens Tailwind + CSS vars tự quản lý đủ cho giai đoạn này. shadcn-vue thêm vào khi cần Dialog/Combobox phức tạp.`
+Trang hiện tại chưa có form hay hộp thoại phức tạp, tự viết component là đủ. Tới lúc làm trang admin thì tôi sẽ cân nhắc lại.`
 
 const TAG_SEEDS = [
   { slug: 'self-hosting', name: 'Self-hosting' },
@@ -105,31 +91,31 @@ const AUTHOR = {
   name: 'son',
   displayName: 'Sơn',
   avatarUrl: '/img/author/son.svg',
-  bio: 'Solo full-stack. Viết Nexora buổi tối. Thích tự dựng hạ tầng hơn là bật switch.',
+  bio: 'Lập trình viên full-stack, quen tay nhất với Vue. Làm Nexora vào buổi tối và cuối tuần.',
   role: 'admin',
 }
 
 const POST_SEEDS = [
   {
     slug: 'vi-sao-self-host-thay-vi-vercel',
-    title: 'Vì sao tôi tự host Nexora thay vì dùng Vercel',
+    title: 'Vì sao tôi muốn tự host Nexora thay vì dùng Vercel',
     excerpt:
-      'Vercel đẹp, deploy 1-click, free tier xài khỏe. Nhưng tôi vẫn tự dựng VPS. Ba lý do, một trade-off.',
+      'Project cũ của tôi đều nằm trên Vercel và Netlify. Lần này tôi muốn tự dựng server. Ba lý do, và những gì phải đánh đổi.',
     body: WHY_SELF_HOST,
     coverImageUrl: '/img/blog/self-host.svg',
-    readingTime: 4,
+    readingTime: 2,
     status: 'published' as const,
     publishedAt: new Date('2026-11-28T10:00:00Z'),
     tags: ['self-hosting', 'devops', 'retrospective'],
   },
   {
     slug: 'tech-stack-cua-nexora',
-    title: 'Tech stack của Nexora — vì sao chọn từng mảnh',
+    title: 'Tech stack của Nexora: vì sao chọn từng mảnh',
     excerpt:
-      'Nuxt 4, Drizzle, nuxt-auth-utils, Tailwind. Không Prisma, không shadcn-vue (chưa). Lý do từng cái.',
+      'Nuxt, PostgreSQL, Drizzle, Tailwind. Tôi chọn từng thứ vì lý do gì, và thứ gì tôi cố tình chưa dùng.',
     body: TECH_STACK,
     coverImageUrl: '/img/blog/tech-stack.svg',
-    readingTime: 5,
+    readingTime: 3,
     status: 'published' as const,
     publishedAt: new Date('2026-11-30T14:30:00Z'),
     tags: ['nuxt', 'drizzle', 'typescript', 'devops'],

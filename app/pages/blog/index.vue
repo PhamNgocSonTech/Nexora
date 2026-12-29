@@ -25,6 +25,7 @@ const { data, pending, error } = await useFetch<{ items: PostCard[]; filter: str
 const fmt = (iso: string | null) => {
   if (!iso) return ''
   return new Date(iso).toLocaleDateString('vi-VN', {
+    timeZone: 'Asia/Ho_Chi_Minh',
     year: 'numeric',
     month: 'short',
     day: 'numeric',

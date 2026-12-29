@@ -1,10 +1,8 @@
 <script setup lang="ts">
 const props = defineProps<{ title: string; slug: string }>()
 
-const url = computed(() => {
-  if (import.meta.server) return `/blog/${props.slug}`
-  return `${window.location.origin}/blog/${props.slug}`
-})
+const { origin } = useRequestURL()
+const url = computed(() => `${origin}/blog/${props.slug}`)
 
 const shareX = computed(() => {
   const u = encodeURIComponent(url.value)

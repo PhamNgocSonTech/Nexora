@@ -38,6 +38,7 @@ const { data: related } = await useFetch<{ items: RelatedItem[] }>(
 const fmt = (iso: string | null) => {
   if (!iso) return ''
   return new Date(iso).toLocaleDateString('vi-VN', {
+    timeZone: 'Asia/Ho_Chi_Minh',
     year: 'numeric',
     month: 'long',
     day: 'numeric',
