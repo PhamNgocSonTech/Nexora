@@ -115,8 +115,24 @@ Log tiến trình xuyên session. Mỗi session cập nhật 1 block ngày + che
 
 **Next:** Auth + admin CRUD.
 
+---
+
+## 2026-12-15 — Quyết định: tách `mdr-companion` ra repo riêng
+
+- App Windows cho tai nghe Sony (Tauri + Rust, bắt đầu với LinkBuds S), tên hiển thị **Buddio**.
+- Repo: https://github.com/PhamNgocSonTech/mdr-companion — local `D:\Workspace\Rust_Project\mdr-companion`
+- Lý do tách: toolchain, CI và nhịp release khác hẳn web; sẽ mở rộng sang dòng WF/WH. Nexora vẫn là 1 app Nuxt, không thành monorepo.
+- Tiến trình của app ghi ở `docs/PROGRESS.md` bên repo đó, không ghi lại ở đây.
+- [ ] Giới thiệu app trên Nexora: card ở `/projects` (khi có module) + bài blog về giao thức MDR
+
+---
+
+## Hiện trạng (2026-12-29)
+
+- Nexora không có code mới từ sau blog. Nhánh `feat/blog` đã commit (`9ca80c0`), chưa push, chưa có PR.
+
 **Chưa làm (backlog):**
+- Push `feat/blog` → PR → merge `main`
 - Auth (nuxt-auth-utils) + trang `/admin` CRUD portfolio
-- Blog module
 - Projects module
 - Deploy VPS + Nginx + GitHub Actions
