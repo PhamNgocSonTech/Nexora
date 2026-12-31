@@ -48,7 +48,16 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Dời hay đổi cỡ đảo thì sửa cả bản đồ biển trong `shared/utils/harbor.ts`.
 - Mặt nào là kính hoặc đèn thì đánh dấu `lit`, còn lại tự nhuộm theo trời. Đừng ghi màu ban đêm vào hình.
 - Chuyển động phải kể gì đó về đảo (hải đăng = blog, thuyền chở hàng = các đảo nối với Nexora). Mọi vòng lặp có bản `prefers-reduced-motion` và dừng khi cuộn khỏi màn hình.
-- Chỉ trang chủ có cảnh này. Trang đọc giữ yên tĩnh.
+- Chỉ trang chủ và phòng tranh có cảnh isometric. Trang đọc giữ yên tĩnh.
+
+## Phòng tranh (`/portfolio`)
+- Tranh treo ở đâu, chữ của từng góc: sửa `CORNERS` trong `app/utils/gallery.ts`. Tên, năm và ảnh lấy từ database; dự án chưa đăng thì tự bỏ trống chỗ đó.
+- Góc có dây vàng (`thread`) chỉ dành cho hai lần giải cùng một bài toán: cũ bên trái, mới bên phải. Không ghép gượng; không hợp thì treo ở góc luyện tay.
+- Dự án mới có ảnh phải có chỗ treo, test sẽ báo nếu thiếu.
+- Khung xám là việc cũ, khung vàng là việc năm nay. Chỉ tranh hiện tại chuyển động, và chỉ khi đang đứng ở góc đó.
+- Cỡ phòng tính bằng `em` (1em = 100 đơn vị của `iso()`), nên đổi `font-size` của `.stage` là đổi cả phòng.
+- Trang nào muốn chuyển cảnh liền mạch thì đặt `viewTransition` trong `definePageMeta` và `view-transition-name: painting` cho hình chính.
+- Biến CSS đổi trên cả cảnh thì khai báo `@property` với `inherits: false`, nếu không trình duyệt tính lại màu mọi mặt vẽ.
 
 ## Components
 - Base: **shadcn-vue** primitive (chưa cài — sẽ cài ở `feat/portfolio-ui`).

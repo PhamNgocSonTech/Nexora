@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{ harbor: HarborControls; away?: boolean }>()
+const emit = defineEmits<{ dock: [IslandKey] }>()
 const { me, count, dock, steering, hornReady, honk, release } = props.harbor
 
 const crowd = computed(() => (count.value > 1 ? `${count.value} thuyền đang ở đây` : 'Chỉ có bạn trên biển lúc này'))
@@ -28,10 +29,10 @@ const crowd = computed(() => (count.value > 1 ? `${count.value} thuyền đang �
           <Icon name="lucide:megaphone" class="h-4 w-4" />
           Bóp còi
         </button>
-        <NuxtLink v-if="dock" :to="dock.to" class="control dock" :style="{ '--c': dock.color }">
+        <a v-if="dock" :href="dock.to" class="control dock" :style="{ '--c': dock.color }" @click.exact.prevent="emit('dock', dock.key)">
           <Icon name="lucide:anchor" class="h-4 w-4" />
           Ghé {{ dock.name }}
-        </NuxtLink>
+        </a>
       </div>
     </template>
   </div>

@@ -13,6 +13,9 @@ const step = ref(Math.max(0, (eras.value?.length ?? 1) - 1))
 
 const present = computed(() => step.value >= (eras.value?.findIndex((e) => e.slug === 'nexora') ?? 0))
 
+const islands = useTemplateRef<{ visit: (key: IslandKey) => void }>('islands')
+const departing = ref(false)
+
 const route = useRoute()
 // `?weather=rain` previews another sky.
 const weather = computed<Weather | null>(() => {
@@ -44,7 +47,7 @@ useHead({
       <section
         class="container-page relative grid items-center gap-10 py-12 lg:min-h-[calc(100svh-3.5rem)] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-4 lg:py-6"
       >
-        <div class="relative z-[12]">
+        <div class="relative z-[12] transition-opacity duration-300" :class="{ 'opacity-0': departing }">
           <h1 class="text-5xl font-semibold leading-[1.08] tracking-display text-slate-50 xl:text-6xl">
             Nexora là quần đảo tôi tự tay dựng.
           </h1>
@@ -70,12 +73,12 @@ useHead({
               Mã nguồn
             </a>
           </div>
-          <HomeHelm :harbor="harbor" :away="!present" class="mt-8" />
+          <HomeHelm :harbor="harbor" :away="!present" class="mt-8" @dock="islands?.visit($event)" />
         </div>
 
-        <HomeArchipelago :world="world" :harbor="harbor" :eras="eras" :step="step" class="z-10 lg:max-w-[calc((100svh-13rem)*0.93)]" />
+        <HomeArchipelago ref="islands" :world="world" :harbor="harbor" :eras="eras" :step="step" class="z-10 lg:max-w-[calc((100svh-13rem)*0.93)]" @depart="departing = true" />
         <div id="letter" class="pointer-events-none absolute inset-x-5 bottom-52 z-30 flex justify-center lg:bottom-36 lg:left-[42%] lg:right-8" />
-        <HomeTimeMachine v-if="eras && eras.length > 1" v-model="step" :eras="eras" :weather="weather" class="relative z-20 lg:col-span-2" />
+        <HomeTimeMachine v-if="eras && eras.length > 1" v-model="step" :eras="eras" :weather="weather" class="relative z-20 transition-opacity duration-300 lg:col-span-2" :class="{ 'opacity-0': departing }" />
       </section>
     </div>
 
@@ -206,22 +209,5 @@ useHead({
   height: 9rem;
   background: linear-gradient(transparent, rgb(2 6 23));
   pointer-events: none;
-}
-/* One tile larger than the sea, so sliding by exactly one tile loops without a seam. */
-.waves {
-  position: absolute;
-  inset: 0 0 0 -208px;
-  background: var(--wave);
-  opacity: 0.24;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='208' height='120' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 26q9-7 18 0t18 0M118 62q8-6 16 0t16 0M44 98q7-5 14 0M168 16q7-5 14 0'/%3E%3C/svg%3E") 0 0 / 208px 120px;
-  animation: drift 16s linear infinite;
-}
-@keyframes drift {
-  to { transform: translateX(208px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .waves {
-    animation: none;
-  }
 }
 </style>

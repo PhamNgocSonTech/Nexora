@@ -18,6 +18,7 @@ export type PortfolioItem = {
 
 export const FILTERS = [
   { value: 'all', label: 'Tất cả' },
+  { value: 'product', label: 'Đang làm' },
   { value: 'webapp', label: 'Web app' },
   { value: 'landing', label: 'Landing' },
 ] as const

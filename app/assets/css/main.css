@@ -200,3 +200,48 @@
     max-width: 60ch;
   }
 }
+
+/* Open sea behind the isometric scenes. */
+/* One tile larger than the sea, so sliding by exactly one tile loops without a seam. */
+.waves {
+  position: absolute;
+  inset: 0 0 0 -208px;
+  background: var(--wave);
+  opacity: 0.24;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='208' height='120' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 26q9-7 18 0t18 0M118 62q8-6 16 0t16 0M44 98q7-5 14 0M168 16q7-5 14 0'/%3E%3C/svg%3E") 0 0 / 208px 120px;
+  animation: sea-drift 16s linear infinite;
+}
+@keyframes sea-drift {
+  to { transform: translateX(208px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .waves {
+    animation: none;
+  }
+}
+
+/* A painting leaves the wall and becomes the picture at the top of its project, and back. */
+::view-transition-group(painting) {
+  z-index: 1;
+  animation-duration: 620ms;
+  animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+::view-transition-old(painting),
+::view-transition-new(painting) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Not inherited: otherwise setting them restyles every face of every island. */
+@property --fly-x {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fly-y {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}

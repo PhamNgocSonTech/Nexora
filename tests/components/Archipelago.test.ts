@@ -16,4 +16,13 @@ describe('Archipelago', () => {
 
     expect(building).toHaveLength(3)
   })
+
+  it('opens the roof before going into the portfolio', async () => {
+    const wrapper = await mountSuspended(Archipelago)
+    await wrapper.get('a.isle[href="/portfolio"]').trigger('click')
+
+    expect(wrapper.get('.scene').classes()).toContain('entering')
+    expect(wrapper.findAll('svg.open')).toHaveLength(1)
+    expect(wrapper.emitted('depart')).toHaveLength(1)
+  })
 })
