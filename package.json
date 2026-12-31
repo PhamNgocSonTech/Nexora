@@ -20,6 +20,7 @@
     "db:seed": "node --import=tsx server/db/seed.ts && node --import=tsx server/db/seed-blog.ts",
     "db:seed:portfolio": "node --import=tsx server/db/seed.ts",
     "db:seed:blog": "node --import=tsx server/db/seed-blog.ts",
+    "cv:check": "node --import=tsx scripts/cv-check.ts",
     "db:studio": "drizzle-kit studio",
     "dev:up": "pnpm db:up && pnpm db:wait && pnpm db:push && pnpm db:seed && pnpm dev",
     "dev:down": "pnpm db:down",

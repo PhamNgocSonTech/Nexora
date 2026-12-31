@@ -144,7 +144,7 @@ export const PAST: PastIsland[] = [
     color: '#93c5fd',
     ground: '#5a86a8',
     slot: [12, 12],
-    rest: [9.75, -9.75],
+    rest: [17.4, -6],
     art: () => [
       {
         faces: [

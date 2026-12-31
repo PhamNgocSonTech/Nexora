@@ -7,6 +7,9 @@ export const UNIT = 22
 const KX = UNIT * 0.866
 const KY = UNIT * 0.5
 
+// The part of the sea on screen, in the units of iso().
+export const VIEW = { x: -410, y: -440, w: 910, h: 880 }
+
 const r1 = (n: number) => Math.round(n * 10) / 10
 
 export function iso(x: number, y: number, z = 0): P2 {

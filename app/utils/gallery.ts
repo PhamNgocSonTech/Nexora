@@ -1,4 +1,4 @@
-import { box, floor, iso, lamp, loft, palm, shade, tree, UNIT, wallL, wallR, type Face, type P2, type P3 } from './iso'
+import { box, floor, iso, lamp, lit, loft, palm, shade, tree, UNIT, wallL, wallR, type Face, type P2, type P3 } from './iso'
 
 // The room inside the Portfolio island: one folded wall, each fold a corner. The camera sees both
 // walls of every corner, so nothing ever hangs out of sight.
@@ -99,6 +99,21 @@ export const CORNERS: Corner[] = [
 // Stands on the plinth in the last corner: an app for Windows has no page to hang.
 export const PLINTH = { slug: 'buddio', to: '/portfolio/buddio', note: 'App Windows cho tai nghe Sony, viết bằng Rust.' }
 
+// Stands where the visitor comes in: a table with the CV on it.
+export const DESK = { key: 'cv', to: '/cv' }
+export const deskSheet = () => {
+  const [x, y] = iso(4.1, 4.15, 0.95 + 1.9)
+  return { left: units(x - STAGE.x), top: units(y - STAGE.y), width: units(1.4 * UNIT), height: units(1.9 * UNIT), transform: 'matrix(0.866, 0.5, 0, 1, 0, 0)' }
+}
+const deskFaces = (): Face[] => [
+  ...box(3.3, 3.5, 0, 0.35, 1.5, 0.8, '#5b4636'),
+  ...box(5.75, 3.5, 0, 0.35, 1.5, 0.8, '#5b4636'),
+  ...box(3.1, 3.4, 0.8, 3.2, 1.7, 0.15, '#a9774f'),
+  ...box(3.35, 4.0, 0.95, 0.42, 0.42, 0.08, '#475569'),
+  ...box(3.52, 4.17, 1.03, 0.08, 0.08, 0.85, '#475569'),
+  ...lit(box(3.36, 4.01, 1.88, 0.4, 0.4, 0.24, '#fef3c7')),
+]
+
 // What the stage shows, in the units of iso(). Everything placed on it is measured in hundredths of
 // an em, so its font size alone decides how big the room is drawn.
 export const STAGE = { x: -140, y: -132, w: 2 * WALL * KX * (CORNERS.length - 1) + 280, h: 350 }
@@ -193,7 +208,8 @@ export function roomFaces(): Face[] {
     ...loft(shore(), -RISE, RISE, '#f0d3a2', 1),
     floor(shore(-0.5), 0, '#c98a2b'),
     ...CORNERS.flatMap((c, n) => cornerFaces(n, c.wall)),
-    ...CORNERS.slice(0, last).flatMap((_, n) => bench(n)),
+    ...deskFaces(),
+    ...CORNERS.slice(1, last).flatMap((_, n) => bench(n + 1)),
     ...box(PLINTH_AT[0] - 1.15, PLINTH_AT[1] - 1.15, 0, 2.3, 2.3, PLINTH_TOP, TRIM),
     ...palm(...along(8.4, -WALL - 1.1), 2.2),
     ...tree(...along(8.6, outer + 1.2), 1.1, '#2fae7f'),
@@ -205,5 +221,6 @@ export const lampGlows = () => CORNERS.slice(1).map((_, i) => along(12.6, 2 * WA
 
 export const cornerOf = (slug: string | null | undefined) => {
   if (!slug) return -1
+  if (slug === DESK.key) return 0
   return slug === PLINTH.slug ? CORNERS.length - 1 : CORNERS.findIndex((c) => c.hangings.some((h) => h.slug === slug))
 }

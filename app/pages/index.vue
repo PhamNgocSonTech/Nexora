@@ -63,6 +63,10 @@ useHead({
               Xem portfolio
               <Icon name="lucide:arrow-right" class="h-4 w-4" />
             </NuxtLink>
+            <NuxtLink to="/cv" class="inline-flex items-center gap-2 py-3 text-sm text-slate-300 transition-colors hover:text-slate-50">
+              <Icon name="lucide:file-text" class="h-4 w-4" />
+              Xem CV
+            </NuxtLink>
             <a
               href="https://github.com/PhamNgocSonTech/Nexora"
               target="_blank"
@@ -76,7 +80,7 @@ useHead({
           <HomeHelm :harbor="harbor" :away="!present" class="mt-8" @dock="islands?.visit($event)" />
         </div>
 
-        <HomeArchipelago ref="islands" :world="world" :harbor="harbor" :eras="eras" :step="step" class="z-10 lg:max-w-[calc((100svh-13rem)*0.93)]" @depart="departing = true" />
+        <HomeArchipelago ref="islands" :world="world" :harbor="harbor" :eras="eras" :step="step" class="z-10 lg:max-w-[calc((100svh-13rem)*1.034)] min-[1440px]:w-[111%]" @depart="departing = true" />
         <div id="letter" class="pointer-events-none absolute inset-x-5 bottom-52 z-30 flex justify-center lg:bottom-36 lg:left-[42%] lg:right-8" />
         <HomeTimeMachine v-if="eras && eras.length > 1" v-model="step" :eras="eras" :weather="weather" class="relative z-20 transition-opacity duration-300 lg:col-span-2" :class="{ 'opacity-0': departing }" />
       </section>
@@ -85,7 +89,7 @@ useHead({
     <section class="container-page pt-16">
       <h2 class="text-3xl font-semibold tracking-display text-slate-50">Trên mỗi đảo có gì</h2>
       <ul class="mt-8 divide-y divide-slate-800/80 border-y border-slate-800/80">
-        <li v-for="i in ISLANDS" :key="i.key">
+        <li v-for="i in [CORE, ...ISLANDS]" :key="i.key">
           <component
             :is="i.to ? NuxtLink : 'div'"
             :to="i.to"
@@ -159,6 +163,10 @@ useHead({
         Các đảo web đều đứng trên bốn lớp này. Riêng Buddio là app Windows nên có repo riêng.
       </p>
       <HomeStackLayers class="mt-10" />
+      <NuxtLink to="/how-it-works" class="mt-8 inline-flex items-center gap-2 py-2 font-medium text-accent-hi transition-colors hover:text-slate-50">
+        Xem một request đi qua những đâu
+        <Icon name="lucide:arrow-right" class="h-4 w-4" />
+      </NuxtLink>
     </section>
 
     <section v-if="latest.length" class="container-page pt-32">

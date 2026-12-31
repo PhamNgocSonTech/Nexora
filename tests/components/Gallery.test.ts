@@ -34,8 +34,9 @@ describe('gallery', () => {
     const wrapper = await mountSuspended(Gallery, { props: { items } })
     const links = wrapper.findAll('a')
 
-    expect(links).toHaveLength(hung.length + 1)
-    for (const a of links) expect(a.attributes('aria-label'), a.attributes('href')).toMatch(/\d{4}\. .+\.$/)
+    expect(links).toHaveLength(hung.length + 2)
+    expect(wrapper.get('a[href="/cv"]').attributes('aria-label')).toContain('CV')
+    for (const a of links.filter((a) => a.attributes('href') !== '/cv')) expect(a.attributes('aria-label'), a.attributes('href')).toMatch(/\d{4}\. .+\.$/)
   })
 
   it('leaves the wall empty where a project is not published', async () => {

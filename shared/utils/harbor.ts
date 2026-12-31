@@ -8,13 +8,16 @@ export const SEND_EVERY = 100
 
 const OUTER: Point[] = [[0, -12], [12, 0], [0, 12], [-12, 0], [12, 12], [-12, -12]]
 const OUTER_RADIUS = 5.1
+// The school is smaller, which leaves a way past it on both sides.
+const SCHOOL: Point = [10.4, -10.4]
+const SCHOOL_RADIUS = 4.4
 // Islets of earlier projects, at the edge of the scene.
-const ISLETS: Point[] = [[-19.5, -2], [-2, -19.5], [19.5, 2], [2, 19.5], [9.75, -9.75], [-9.75, 9.75]]
+const ISLETS: Point[] = [[-19.5, -2], [-2, -19.5], [19.5, 2], [2, 19.5], [17.4, -6], [-9.75, 9.75]]
 const ISLET_RADIUS = 2
 const HARBOR_HALF = 5.3
 
 // Scene edges on screen: x runs along (x - y), y along (x + y).
-const inView = (x: number, y: number) => Math.abs(x - y) <= 20 && x + y >= -34 && x + y <= 36
+const inView = (x: number, y: number) => x - y >= -20 && x - y <= 25 && x + y >= -34 && x + y <= 36
 
 export const isWater = (x: number, y: number) =>
   Number.isFinite(x) &&
@@ -22,6 +25,7 @@ export const isWater = (x: number, y: number) =>
   inView(x, y) &&
   !(Math.abs(x) < HARBOR_HALF && Math.abs(y) < HARBOR_HALF) &&
   OUTER.every(([ox, oy]) => Math.hypot(x - ox, y - oy) >= OUTER_RADIUS) &&
+  Math.hypot(x - SCHOOL[0], y - SCHOOL[1]) >= SCHOOL_RADIUS &&
   ISLETS.every(([ox, oy]) => Math.hypot(x - ox, y - oy) >= ISLET_RADIUS)
 
 const CELL = 0.6

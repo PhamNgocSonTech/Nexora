@@ -15,9 +15,9 @@ const [axis, dir] = HEADINGS[props.side]
 const faces = barge(axis, dir, props.cargo)
 
 const style = {
-  left: `${((from[0] - SPRITE / 2 + 410) / 820) * 100}%`,
-  top: `${((from[1] - SPRITE / 2 + 440) / 880) * 100}%`,
-  width: `${(SPRITE / 820) * 100}%`,
+  left: `${((from[0] - SPRITE / 2 - VIEW.x) / VIEW.w) * 100}%`,
+  top: `${((from[1] - SPRITE / 2 - VIEW.y) / VIEW.h) * 100}%`,
+  width: `${(SPRITE / VIEW.w) * 100}%`,
   '--dx': `${((to[0] - from[0]) / SPRITE) * 100}%`,
   '--dy': `${((to[1] - from[1]) / SPRITE) * 100}%`,
   animationDuration: `${LOOP}s`,

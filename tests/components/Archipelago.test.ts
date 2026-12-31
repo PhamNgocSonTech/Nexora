@@ -7,14 +7,23 @@ describe('Archipelago', () => {
     const wrapper = await mountSuspended(Archipelago)
     const hrefs = wrapper.findAll('a.isle').map((a) => a.attributes('href'))
 
-    expect(hrefs.sort()).toEqual(['/blog', '/portfolio', '/portfolio/buddio'])
+    expect(hrefs.sort()).toEqual(['/blog', '/how-it-works', '/learn', '/portfolio', '/portfolio/buddio'])
   })
 
   it('marks unfinished islands as under construction', async () => {
     const wrapper = await mountSuspended(Archipelago)
-    const building = wrapper.findAll('div.isle').filter((d) => d.text().includes('đang xây'))
+    const building = wrapper.findAll('.isle:not(a)').filter((d) => d.text().includes('đang xây'))
 
     expect(building).toHaveLength(3)
+  })
+
+  it('lets visitors knock the blocks over and stand them up again', async () => {
+    const wrapper = await mountSuspended(Archipelago)
+    const site = wrapper.get('button.isle')
+    await site.trigger('click')
+    expect(wrapper.findAll('svg.toppled')).toHaveLength(1)
+    await site.trigger('click')
+    expect(wrapper.findAll('svg.toppled')).toHaveLength(0)
   })
 
   it('opens the roof before going into the portfolio', async () => {

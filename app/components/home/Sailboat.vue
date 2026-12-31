@@ -2,13 +2,13 @@
 const props = defineProps<{ boat: SeaBoat; mine?: boolean }>()
 
 const SPRITE = 90
-const SIZE = `${((SPRITE * 1.2) / 820) * 100}cqw`
+const SIZE = `${((SPRITE * 1.2) / VIEW.w) * 100}cqw`
 // Redrawing for every tiny change of heading is wasted work; 16 directions look continuous.
 const bearing = computed(() => (Math.round((props.boat.h / Math.PI) * 8) * Math.PI) / 8)
 const faces = computed(() => sailboat(bearing.value, props.boat.color))
 const place = computed(() => {
   const [x, y] = iso(props.boat.x, props.boat.y)
-  return `translate(${(((x + 410) / 820) * 100).toFixed(3)}cqw, ${(((y + 440) / 820) * 100).toFixed(3)}cqw)`
+  return `translate(${(((x - VIEW.x) / VIEW.w) * 100).toFixed(3)}cqw, ${(((y - VIEW.y) / VIEW.w) * 100).toFixed(3)}cqw)`
 })
 const depth = computed(() => 500 + Math.round((props.boat.x + props.boat.y) * 10))
 </script>

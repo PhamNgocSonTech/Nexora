@@ -5,8 +5,9 @@ const tiles = ISLANDS.map((island) => ({ island, product: productOf(island.key)!
 </script>
 
 <template>
-  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    <li v-for="{ island, product } in tiles" :key="island.key">
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <!-- Seven tiles: the first takes two places, so no row ends short. -->
+    <li v-for="{ island, product } in tiles" :key="island.key" class="sm:first:col-span-2">
       <component
         :is="island.to ? NuxtLink : 'div'"
         :to="island.to"
@@ -59,7 +60,7 @@ a.tile:hover {
   position: absolute;
   right: -7%;
   bottom: -13%;
-  width: 66%;
+  width: min(66%, 17rem);
   transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 /* Tiles rest still and wake up under the pointer, so only the hero moves on its own. */

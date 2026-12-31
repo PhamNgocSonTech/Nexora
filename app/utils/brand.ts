@@ -33,6 +33,14 @@ export const PRODUCTS: Product[] = [
     stroke: 'M36 10 C62 4 92 3 117 4',
   },
   {
+    key: 'learn',
+    name: 'Học',
+    motto: 'Learn · Practice · Build',
+    color: colorOf('learn'),
+    ink: '#c2410c',
+    stroke: 'M10 9 C40 5 62 12 116 4',
+  },
+  {
     key: 'buddio',
     name: 'Buddio',
     motto: 'Listen · Glance · Go',

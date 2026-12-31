@@ -183,6 +183,18 @@ const label = (h: { name: string; date?: number | null; note: string }) => `${h.
                 {{ h.name }}<template v-if="h.date">, {{ h.date }}</template>
               </span>
             </li>
+            <li v-if="c.n === 0">
+              <NuxtLink
+                :to="DESK.to"
+                aria-label="Xem CV của Sơn"
+                class="sheet"
+                :style="{ ...deskSheet(), viewTransitionName: opened === DESK.key ? 'painting' : undefined }"
+                @click="open($event, DESK.key)"
+              >
+                <span aria-hidden="true">CV</span>
+              </NuxtLink>
+              <span class="tag" :style="{ left: deskSheet().left, top: deskSheet().top, '--drop': '0px' }" aria-hidden="true">Xem CV của tôi</span>
+            </li>
             <li v-if="c.n === LAST && buddio">
               <NuxtLink
                 :to="PLINTH.to"
@@ -376,9 +388,35 @@ const label = (h: { name: string; date?: number | null; note: string }) => `${h.
   background: #fde68a;
 }
 .painting:focus-visible,
+.sheet:focus-visible,
 .model:focus-visible {
   outline: 0.03em solid #fff;
   outline-offset: 0.02em;
+}
+/* The CV, standing on the desk: a page with a heading and lines of text. */
+.sheet {
+  position: absolute;
+  transform-origin: 0 0;
+  border-radius: 0.01em;
+  background:
+    linear-gradient(#047857, #047857) 0.035em 0.17em / 0.13em 0.014em no-repeat,
+    repeating-linear-gradient(#cbd5e1 0 0.01em, transparent 0.01em 0.03em) 0.035em 0.21em / 0.235em 0.17em no-repeat,
+    #fff;
+  box-shadow: 0.015em 0.02em 0.05em rgb(4 6 20 / 0.4);
+  transition: background-color 200ms;
+}
+.sheet span {
+  position: absolute;
+  left: 0.25em;
+  top: 0.1em;
+  font-size: 0.13em;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #047857;
+}
+.sheet:hover {
+  background-color: #fef3c7;
 }
 .model {
   position: absolute;

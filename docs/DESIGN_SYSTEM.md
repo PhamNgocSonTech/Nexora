@@ -9,7 +9,7 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 
 ## Color tokens
 - Accent mặc định: **Emerald** (`emerald-500` làm chính, `emerald-400` highlight, `emerald-600` press).
-- Mỗi khu có accent riêng: Portfolio = amber, Blog = sky. Đặt bằng `--accent*` theo `data-section` trong `main.css`; component chỉ dùng `accent`, `accent-hi`, `accent-lo`, không ghi mã màu.
+- Mỗi khu có accent riêng: Portfolio = amber, Blog = sky, Học = orange. Đặt bằng `--accent*` theo `data-section` trong `main.css`; component chỉ dùng `accent`, `accent-hi`, `accent-lo`, không ghi mã màu.
 - Neutral: Tailwind `slate` scale (bg `slate-950`, surface `slate-900`, border `slate-800`, text `slate-100/300/400`).
 - Semantic: success = emerald, danger = `rose-500`, warning = `amber-500`.
 
@@ -45,7 +45,8 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Thời tiết thật từ Open-Meteo, đổi nơi ở `WEATHER_PLACE` trong `shared/utils/weather.ts`. Xem trước bằng `/?weather=clear|cloud|drizzle|rain|storm`.
 - Danh ngôn trong chai (`app/utils/quotes.ts`) phải nguyên văn và có nguồn rõ ràng.
 - Mỗi khách là một thuyền buồm (`Sailboat`), khác với thuyền chở hàng của cảnh (`Boat`). Không bao giờ giả thuyền có người lái.
-- Dời hay đổi cỡ đảo thì sửa cả bản đồ biển trong `shared/utils/harbor.ts`.
+- Dời hay đổi cỡ đảo thì sửa cả bản đồ biển trong `shared/utils/harbor.ts`. Khung nhìn là `VIEW` trong `iso.ts`; Nexora nằm lệch trái vì đảo Học chiếm phía phải.
+- Đảo giữa (Nexora) mở `/how-it-works`.
 - Mặt nào là kính hoặc đèn thì đánh dấu `lit`, còn lại tự nhuộm theo trời. Đừng ghi màu ban đêm vào hình.
 - Chuyển động phải kể gì đó về đảo (hải đăng = blog, thuyền chở hàng = các đảo nối với Nexora). Mọi vòng lặp có bản `prefers-reduced-motion` và dừng khi cuộn khỏi màn hình.
 - Chỉ trang chủ và phòng tranh có cảnh isometric. Trang đọc giữ yên tĩnh.
@@ -58,6 +59,21 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Cỡ phòng tính bằng `em` (1em = 100 đơn vị của `iso()`), nên đổi `font-size` của `.stage` là đổi cả phòng.
 - Trang nào muốn chuyển cảnh liền mạch thì đặt `viewTransition` trong `definePageMeta` và `view-transition-name: painting` cho hình chính.
 - Biến CSS đổi trên cả cảnh thì khai báo `@property` với `inherits: false`, nếu không trình duyệt tính lại màu mọi mặt vẽ.
+
+## CV và kinh nghiệm
+- Nơi làm, học vấn, chức danh: chỉ sửa trên FlowCV, trang tự cập nhật sau khoảng 1 phút. Kỹ năng mới trên FlowCV được thêm vào nhóm tương ứng.
+- `shared/utils/cv.ts` giữ phần FlowCV không có: bản tiếng Việt, dự án cá nhân, dẫn chứng kỹ năng, và bản dự phòng khi FlowCV lỗi. Câu tiếng Anh ở đó phải giống hệt FlowCV thì bản dịch mới khớp; câu chưa dịch thì hiện tiếng Anh.
+- Việc ở công ty chỉ kể thứ đã công khai trên web, không nêu tính năng chưa ra mắt, đối tác hay chi tiết nội bộ.
+- Không đưa số điện thoại, ngày sinh, địa chỉ nhà lên trang hay repo.
+- `/cv` là tờ giấy trắng, chữ thật, một cột, để máy lọc hồ sơ đọc được. Không thêm hình trang trí.
+
+## Lộ trình Vue và Nuxt (`/learn`)
+- Nội dung ở `server/learn/roadmap.ts`. Mỗi câu khẳng định phải có trong tài liệu chính thức ở `sources`; sửa nội dung thì đọc lại nguồn và đổi `CHECKED_ON`.
+- Chỉ lấy thứ tự chủ đề từ lộ trình của F8 và ghi rõ nguồn trên trang. Không chép lời của khóa học.
+- `nexora` chỉ điền khi trang này thật sự dùng, và trỏ tới file có trên nhánh `main`.
+
+## Nexora chạy thế nào (`/how-it-works`)
+- Các chặng trong `RequestTrace.vue` phải khớp code của API đó; đổi thời gian nhớ đệm thì sửa cả ở đây. Số mili giây đo thật, không ghi sẵn.
 
 ## Components
 - Base: **shadcn-vue** primitive (chưa cài — sẽ cài ở `feat/portfolio-ui`).
