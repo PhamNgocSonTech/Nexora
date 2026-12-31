@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const nav = [
-  { to: '/', label: 'Home' },
   { to: '/portfolio', label: 'Portfolio' },
   { to: '/blog', label: 'Blog' },
+  { to: '/learn', label: 'Học' },
 ]
 
 const route = useRoute()
@@ -12,7 +12,7 @@ const product = computed(() => productOf(section.value))
 
 <template>
   <div class="min-h-screen flex flex-col" :data-section="section">
-    <header class="sticky top-0 z-40 border-b border-slate-900/80 bg-slate-950/70 backdrop-blur">
+    <header class="print:hidden sticky top-0 z-40 border-b border-slate-900/80 bg-slate-950/70 backdrop-blur">
       <div class="container-page flex h-14 items-center justify-between">
         <NuxtLink to="/" aria-label="Nexora, về trang chủ" class="py-1 text-base text-slate-50 sm:text-lg">
           <BrandLogo :product="product" />
@@ -35,7 +35,7 @@ const product = computed(() => productOf(section.value))
       <slot />
     </main>
 
-    <footer class="relative mt-28 overflow-hidden bg-[#0d0b2b]">
+    <footer class="print:hidden relative mt-28 overflow-hidden bg-[#0d0b2b]">
       <svg
         viewBox="0 0 1200 260"
         preserveAspectRatio="none"
@@ -54,7 +54,10 @@ const product = computed(() => productOf(section.value))
         </div>
         <nav aria-label="Cuối trang" class="flex flex-wrap gap-x-7 gap-y-3 text-sm text-indigo-50">
           <NuxtLink to="/portfolio" class="underline-offset-4 hover:underline">Portfolio</NuxtLink>
+          <NuxtLink to="/cv" class="underline-offset-4 hover:underline">CV</NuxtLink>
           <NuxtLink to="/blog" class="underline-offset-4 hover:underline">Blog</NuxtLink>
+          <NuxtLink to="/learn" class="underline-offset-4 hover:underline">Học Vue và Nuxt</NuxtLink>
+          <NuxtLink to="/how-it-works" class="underline-offset-4 hover:underline">Nexora chạy thế nào</NuxtLink>
           <NuxtLink to="/portfolio/buddio" class="underline-offset-4 hover:underline">Buddio</NuxtLink>
           <NuxtLink to="/brand" class="underline-offset-4 hover:underline">Thương hiệu</NuxtLink>
           <a

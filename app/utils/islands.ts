@@ -1,10 +1,10 @@
 import { type Rank } from '#shared/utils/timeline'
 import {
-  blob, box, circle, cyl, floor, lamp, lit, loft, palm, pyramid, roundRect, scale, shade, slab, tree, wallL, wallR, worker,
+  blob, box, circle, cyl, floor, lamp, lit, loft, palm, poly, pyramid, roundRect, scale, shade, slab, tree, wallL, wallR, worker,
   type Face, type P2,
 } from './iso'
 
-export type IslandKey = 'core' | 'portfolio' | 'blog' | 'buddio' | 'playground' | 'tools' | 'crm'
+export type IslandKey = 'core' | 'portfolio' | 'blog' | 'learn' | 'buddio' | 'playground' | 'tools' | 'crm'
 
 export type Island = {
   key: IslandKey
@@ -25,8 +25,9 @@ export type Island = {
 export const CORE: Island = {
   key: 'core',
   name: 'Nexora',
-  tagline: '',
+  tagline: 'Bến cảng nối mọi đảo. Vào xem trang này chạy thế nào.',
   state: 'live',
+  to: '/how-it-works',
   color: '#34d399',
   ground: '#1f8f6d',
   rise: 1.3,
@@ -58,6 +59,18 @@ export const ISLANDS: Island[] = [
     rise: 1.5,
     x: 12,
     y: 0,
+  },
+  {
+    key: 'learn',
+    name: 'Học',
+    tagline: 'Lộ trình Vue và Nuxt, 19 chương dẫn về tài liệu chính thức.',
+    state: 'live',
+    to: '/learn',
+    color: '#fb923c',
+    ground: '#5f9e6e',
+    rise: 0.7,
+    x: 10.4,
+    y: -10.4,
   },
   {
     key: 'buddio',
@@ -136,6 +149,7 @@ export function islandFact(i: Island, w: World): string {
     return `${w.posts} bài${latest}`
   }
   if (i.key === 'portfolio') return i.tagline
+  if (i.key === 'learn') return '19 chương, từ JavaScript tới Nuxt'
   const commits = i.key === 'core' ? w.commits.nexora : w.commits.buddio
   if (commits === null) return i.key === 'core' ? 'Nơi mọi đảo kết nối' : 'App Windows cho tai nghe Sony'
   return `${commits} commit trong 30 ngày qua`
@@ -162,6 +176,7 @@ export const COASTS: Record<IslandKey, P2[]> = {
   core: roundRect(-4.7, -4.7, 9.4, 9.4, 0.9),
   portfolio: roundRect(-4.2, -4.1, 8.4, 8.2, 2.7),
   blog: blob(0, 0, 4.25, [0.035, 0.02]),
+  learn: blob(0, 0, 3.6, [0.03, 0.025]),
   buddio: circle(0, 0, 4.35, 30),
   playground: blob(0, 0, 4.2, [-0.04, 0.018]),
   tools: roundRect(-4, -4, 8, 8, 1.5, 1),
@@ -210,6 +225,7 @@ function land(i: Island): Face[] {
     ...loft(coast, -h, h, rim, 0.97),
     top(0.9, i.ground),
     ...(i.key === 'portfolio' ? pier('y+', 4.1, h) : []),
+    ...(i.key === 'learn' ? pier('y+', 3.45, h) : []),
   ]
 }
 
@@ -541,6 +557,41 @@ const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
     ]
   },
 
+  learn: ({ color: c }) => {
+    // One page of the open book: low at the spine, high at the outer edge.
+    const page = (side: 1 | -1): Face[] => {
+      const at = (k: number, y: number, up = 0): [number, number, number] => [0.15 + side * 1.25 * k, y, 0.62 + 0.38 * k + up]
+      return [
+        poly([at(0, 2.35), at(1, 2.35), at(1, 2.35, -0.14), at(0, 2.35, -0.14)], shade(c, 0.8)),
+        poly([at(0, 0.75), at(1, 0.75), at(1, 2.35), at(0, 2.35)], side < 0 ? '#ffffff' : '#ece5d8'),
+        ...[1.05, 1.4, 1.75].map((y) => poly([at(0.2, y), at(0.82, y), at(0.82, y + 0.12), at(0.2, y + 0.12)], '#94a3b8')),
+      ]
+    }
+    return [
+      { glow: [[2.3, 1.5, 1.4]] },
+      {
+        faces: [
+          ...tree(-2.7, -1.6, 0.8, PINE),
+          ...tree(2.5, -1.8, 0.8, PINE),
+          ...box(-2.1, -2.2, 0, 4.2, 1.9, 1.5, CREAM),
+          ...pyramid(-2.3, -2.4, 1.5, 4.6, 2.3, 1.15, c),
+          ...[-1.8, 1].map((x) => window(wallL(-0.3, x, 0.55, 0.75, 0.6, '#fde68a'))),
+          window(wallR(2.1, -1.6, 0.55, 0.75, 0.6, '#fde68a')),
+          // The bell tower, with the door at its foot.
+          ...box(-0.6, -0.9, 0, 1.2, 1, 2.7, shade(CREAM, 1.3)),
+          wallL(0.1, -0.3, 0, 0.6, 0.95, '#7a4a2b'),
+          ...lit([wallL(0.1, -0.24, 1.85, 0.48, 0.55, '#fef3c7')]),
+          ...pyramid(-0.75, -1.05, 2.7, 1.5, 1.3, 1.1, c),
+          ...lamp(2.3, 1.1),
+          ...box(-0.95, 0.85, 0, 2.2, 1.4, 0.46, STEEL),
+          ...page(1),
+          ...page(-1),
+          ...tree(-2.3, 1.5, 0.65, PINE),
+        ],
+      },
+    ]
+  },
+
   buddio: ({ color: c }) => [
     { glow: [[2.6, 1.9, 1.5]] },
     {
@@ -548,8 +599,17 @@ const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
         ...palm(-3.2, -1.7, 1.9),
         ...palm(2.7, -2.7, 2.3),
         ...loft(roundRect(-2.8, -1.7, 5.6, 4.2, 1.5), 0.14, 0.3, c),
+      ],
+    },
+    {
+      cls: 'lid-up',
+      faces: [
         ...slab(roundRect(-2.3, 1.55, 4.6, 2.1, 0.9), -1.1, 0.5, CREAM),
         slab(roundRect(-1.95, 1.85, 3.9, 1.45, 0.6), -0.6, 0, '#6b6470').at(-1)!,
+      ],
+    },
+    {
+      faces: [
         ...loft(roundRect(-2.3, -0.6, 4.6, 2.6, 1.2), 0.44, 1.5, CREAM),
         floor(roundRect(-1.95, -0.3, 3.9, 2, 0.95), 1.94, '#6b6470'),
         floor(circle(-1, 0.7, 0.6), 1.94, '#2b2833'),
@@ -558,6 +618,7 @@ const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
     },
     { cls: 'blink', faces: [wallL(2, -0.25, 1.05, 0.5, 0.16, '#34d399')] },
     { slot: 'buds' },
+    { cls: 'lid-down', faces: loft(roundRect(-2.3, -0.6, 4.6, 2.6, 1.2), 1.94, 0.8, shade(CREAM, 1.2), 0.9) },
     { faces: [...lamp(2.9, 1.9), ...palm(-2.6, 2.6, 1.5)] },
   ],
 
@@ -572,8 +633,8 @@ const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
         ...box(-0.4, -2.4, 0, 1.8, 1.8, 1.8, YELLOW),
       ],
     },
-    { cls: 'drop', faces: box(-1.5, -2.3, 1.8, 1.6, 1.6, 1.6, '#34d399') },
     {
+      cls: 'site',
       faces: [
         ...box(-2.4, 0.2, 0, 1.5, 1.5, 1.5, '#38bdf8'),
         ...(progress > 0.4 ? box(-2.3, 0.3, 1.5, 1.3, 1.3, 1.3, '#fb7185') : []),
@@ -584,6 +645,8 @@ const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
         ...worker(2.6, 2.1),
       ],
     },
+    // Last, because it may come down in front of everything else.
+    { cls: 'drop', faces: box(-1.5, -2.3, 1.8, 1.6, 1.6, 1.6, '#34d399') },
   ],
 
   tools: ({ color: c, progress = 0 }) => [

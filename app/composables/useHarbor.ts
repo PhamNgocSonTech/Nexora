@@ -42,7 +42,7 @@ export function useHarbor() {
   const dock = computed(() => {
     const b = me.value
     if (!b) return undefined
-    return ISLANDS.filter((i) => i.to)
+    return [CORE, ...ISLANDS].filter((i) => i.to)
       .map((i) => ({ island: i, d: Math.hypot(b.x - i.x, b.y - i.y) }))
       .filter((i) => i.d < DOCK_REACH)
       .sort((p, q) => p.d - q.d)[0]?.island

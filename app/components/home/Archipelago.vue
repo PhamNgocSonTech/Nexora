@@ -14,9 +14,8 @@ const stands = (key: IslandKey) => key === 'core' || (key === 'buddio' ? reached
 const rank = computed<Rank>(() => (era.value ? rankOf(era.value.level) : 4))
 const world = computed<World>(() => ({ ...(props.world ?? QUIET_WORLD), rank: rank.value }))
 
-const VIEW = { x: -410, y: -440, w: 820, h: 880 }
 // Labels above the island, where the one in front would cover them below. Value: their lower edge.
-const TAG_ABOVE: Partial<Record<IslandKey, string>> = { core: '10%', crm: '17%', portfolio: '14%', playground: '18%' }
+const TAG_ABOVE: Partial<Record<IslandKey, string>> = { core: '10%', crm: '17%', portfolio: '14%', playground: '18%', learn: '30%' }
 const pct = (n: number, of: number) => `${(n / of) * 100}%`
 
 // Things further down the screen are nearer. Visitors' boats use the same scale.
@@ -91,7 +90,7 @@ const tilt = (e: PointerEvent) => {
 const waters = useTemplateRef<HTMLElement>('waters')
 function sail(e: MouseEvent) {
   const el = waters.value
-  if (!props.harbor || !modern.value || !el || (e.target as Element).closest('.link')) return
+  if (!props.harbor || !modern.value || !el || (e.target as Element).closest('.link, .toy')) return
   const r = el.getBoundingClientRect()
   const sx = ((e.clientX - r.left) / r.width) * VIEW.w + VIEW.x
   const sy = ((e.clientY - r.top) / r.height) * VIEW.h + VIEW.y
@@ -152,6 +151,15 @@ async function visit(key: IslandKey) {
 }
 defineExpose({ visit })
 
+// The blocks on the building site fall over, and the workers put them back.
+const toppled = ref(false)
+const { start: rebuild, stop: wait } = useTimeoutFn(() => (toppled.value = false), 3200, { immediate: false })
+function topple() {
+  toppled.value = !toppled.value
+  if (toppled.value) rebuild()
+  else wait()
+}
+
 // Listens on capture: the link itself would otherwise navigate first.
 function fly(e: MouseEvent, island: (typeof all)[number]) {
   if (!island.to || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
@@ -172,31 +180,33 @@ function fly(e: MouseEvent, island: (typeof all)[number]) {
     <div ref="waters" class="world absolute inset-0" :class="{ navigable: harbor?.me.value }">
       <template v-for="(row, n) in rows" :key="n">
         <component
-          :is="i.to ? NuxtLink : 'div'"
+          :is="i.to ? NuxtLink : i.key === 'playground' ? 'button' : 'div'"
           v-for="i in row.isles"
           :key="i.key"
           :to="i.to"
+          :type="i.key === 'playground' ? 'button' : undefined"
           class="isle absolute"
-          :class="{ link: i.to, sunk: !stands(i.key) }"
+          :class="{ link: i.to, toy: i.key === 'playground', sunk: !stands(i.key) }"
           :inert="!stands(i.key)"
           :style="i.style"
-          @click.capture="fly($event, i)"
+          @click.capture="i.key === 'playground' ? topple() : fly($event, i)"
         >
           <span class="rise block">
             <Transition name="grow" mode="out-in">
-              <HomeIslandArt :key="i.key === 'core' ? rank : i.key" :island="i" :world="world" :open="flight?.entering && i.key === 'portfolio'" water class="art" />
+              <HomeIslandArt :key="i.key === 'core' ? rank : i.key" :island="i" :world="world" :open="flight?.entering && i.key === 'portfolio'" :toppled="toppled && i.key === 'playground'" water class="art" />
             </Transition>
           </span>
           <span
             class="tag"
-            :class="{ above: TAG_ABOVE[i.key], quiet: i.key === 'core' }"
+            :class="{ above: TAG_ABOVE[i.key], quiet: i.key === 'core' && !modern }"
             :style="{ '--c': i.color, '--edge': TAG_ABOVE[i.key] }"
           >
             <span class="block">
-              {{ i.key === 'core' ? (modern ? `Nexora, cấp ${era?.level ?? 100}` : `Cấp ${era!.level}`) : i.name }}
+              {{ i.key === 'core' ? (modern ? 'Nexora' : `Cấp ${era!.level}`) : i.name }}
               <span v-if="i.state === 'building'" class="hidden font-normal text-slate-300 sm:inline">đang xây</span>
             </span>
-            <span class="fact">{{ i.key === 'core' && !modern ? RANKS[rank] : islandFact(i, world) }}</span>
+            <span class="fact">{{ i.key === 'core' && !modern ? RANKS[rank] : islandFact(i, world) }}{{ i.key === 'playground' ? ', bấm để làm đổ khối' : '' }}</span>
+            <span v-if="i.key === 'core' && modern" class="fact">Xem trang này chạy thế nào</span>
           </span>
         </component>
         <template v-for="side in modern ? row.sides : []" :key="side">
@@ -300,7 +310,8 @@ function fly(e: MouseEvent, island: (typeof all)[number]) {
 .tag {
   pointer-events: auto;
 }
-.link {
+.link,
+.toy {
   cursor: pointer;
   outline: none;
 }
@@ -353,12 +364,13 @@ function fly(e: MouseEvent, island: (typeof all)[number]) {
 }
 .levelup {
   position: absolute;
-  left: 50%;
+  /* Over the harbour, which is left of the middle. */
+  left: 45.05%;
   top: 50%;
   z-index: 1400;
-  width: 34%;
+  width: 30.6%;
   aspect-ratio: 1.75;
-  margin: -9.7% 0 0 -17%;
+  margin: -8.7% 0 0 -15.3%;
   border: 4px solid #fde68a;
   border-radius: 50%;
   opacity: 0;
@@ -407,10 +419,12 @@ function fly(e: MouseEvent, island: (typeof all)[number]) {
   opacity: 0;
 }
 .isle:hover .tag,
+.toy:focus-visible .tag,
 .link:focus-visible .tag {
   background: rgb(4 10 28 / 0.94);
   opacity: 1;
 }
+.toy:focus-visible .tag,
 .link:focus-visible .tag {
   outline: 2px solid var(--c);
   outline-offset: 3px;
@@ -423,6 +437,7 @@ function fly(e: MouseEvent, island: (typeof all)[number]) {
   transition: opacity 200ms;
 }
 .isle:hover .fact,
+.toy:focus-visible .fact,
 .link:focus-visible .fact {
   position: static;
   display: block;

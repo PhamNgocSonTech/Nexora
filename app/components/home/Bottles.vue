@@ -60,7 +60,7 @@ watch(
 )
 const place = (i: number) => {
   const [x, y] = iso(...SPOTS[i]!)
-  return { left: `${((x + 410) / 820) * 100}%`, top: `${((y + 440) / 880) * 100}%`, zIndex: 500 + Math.round((SPOTS[i]![0] + SPOTS[i]![1]) * 10) }
+  return { left: `${((x - VIEW.x) / VIEW.w) * 100}%`, top: `${((y - VIEW.y) / VIEW.h) * 100}%`, zIndex: 500 + Math.round((SPOTS[i]![0] + SPOTS[i]![1]) * 10) }
 }
 </script>
 

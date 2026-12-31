@@ -62,6 +62,9 @@ useHead({
       Ghi chép về cách mình tự build Nexora: tại sao chọn stack này, trade-off gì, và những
       thứ học được khi tự host.
     </p>
+    <NuxtLink to="/learn" class="mt-4 inline-block py-2 text-sm font-medium text-slate-100 underline decoration-accent underline-offset-[6px] transition-colors hover:text-accent-hi">
+      Đang học Vue hoặc Nuxt? Xem lộ trình
+    </NuxtLink>
 
     <!-- Active filter banner -->
     <div

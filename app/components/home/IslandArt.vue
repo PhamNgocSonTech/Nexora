@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{ island?: Island; past?: PastIsland; world?: World; water?: boolean; open?: boolean }>()
+const props = defineProps<{ island?: Island; past?: PastIsland; world?: World; water?: boolean; open?: boolean; toppled?: boolean; shut?: boolean }>()
 
 const layers = computed(() => (props.past ? pastLayers(props.past) : islandLayers(props.island!, props.world)))
 const coast = computed(() => (props.past ? PAST_COAST : coastOf(props.island!, props.world)))
@@ -14,7 +14,7 @@ const budR = bud(1.35, 5.1)
 </script>
 
 <template>
-  <svg viewBox="-160 -230 320 370" aria-hidden="true" class="block w-full overflow-visible" :class="{ open }">
+  <svg viewBox="-160 -230 320 370" aria-hidden="true" class="block w-full overflow-visible" :class="{ open, toppled, shut }">
     <defs>
       <radialGradient :id="glowId">
         <stop offset="0" stop-color="#ffd27a" stop-opacity="0.75" />
@@ -93,7 +93,7 @@ const budR = bud(1.35, 5.1)
           </defs>
         </g>
 
-        <g v-else>
+        <g v-else class="buds">
           <g :transform="planeAt(0, 0.75, 4.5)" fill="none" stroke="#fff1f2" stroke-width="0.12">
             <circle v-for="n in 3" :key="n" r="3.4" class="ring" :style="{ '--n': n }" />
           </g>
@@ -163,6 +163,46 @@ const budR = bud(1.35, 5.1)
 }
 .open .roof-r {
   transform: translate(64px, 14px);
+}
+/* The earbuds sink into the case, then the lid comes down over them; opening runs it backwards. */
+.buds {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1) 260ms, opacity 160ms 260ms;
+}
+.lid-up {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1) 120ms, opacity 1ms 120ms;
+}
+.lid-down {
+  opacity: 0;
+  transform: translateY(-26px);
+  transition: transform 200ms, opacity 120ms;
+}
+.shut .buds {
+  opacity: 0;
+  transform: translateY(64px);
+  transition: transform 320ms cubic-bezier(0.5, 0, 0.75, 0), opacity 120ms 220ms;
+}
+.shut .lid-up {
+  opacity: 0;
+  transform: scaleY(0.1);
+  transition: transform 220ms cubic-bezier(0.5, 0, 0.75, 0) 260ms, opacity 1ms 470ms;
+}
+.shut .lid-down {
+  opacity: 1;
+  transform: none;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1) 440ms, opacity 80ms 440ms;
+}
+/* A cube seen this way looks like a cube again after every third of a turn, so it can roll flat. */
+.drop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.toppled .drop {
+  animation: topple 900ms forwards;
+}
+.toppled .site {
+  animation: jolt 420ms 560ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .blink {
   animation: blink 2.4s steps(1) infinite;
@@ -238,6 +278,16 @@ const budR = bud(1.35, 5.1)
   from { transform: scale(0.25); opacity: 0.9; }
   to { transform: scale(1.1); opacity: 0; }
 }
+@keyframes topple {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.3, 0, 0.7, 0.6); }
+  25% { transform: translate(-12px, -10px) rotate(-40deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.7); }
+  68% { transform: translate(-42px, 105.6px) rotate(-210deg); animation-timing-function: ease-out; }
+  84% { transform: translate(-46px, 94px) rotate(-228deg); animation-timing-function: ease-in; }
+  100% { transform: translate(-49.5px, 105.6px) rotate(-240deg); }
+}
+@keyframes jolt {
+  30% { transform: translateY(-7px); }
+}
 @keyframes drop {
   0% { transform: translateY(-34px); opacity: 0; }
   8% { opacity: 1; }
@@ -249,6 +299,11 @@ const budR = bud(1.35, 5.1)
   .foam, .blink, .float, .halo, .rays, .spark, .sweep, .slew, .ring, .drop {
     animation: none;
   }
+  .buds, .lid-up, .lid-down, .shut .buds, .shut .lid-up, .shut .lid-down {
+    transition: none;
+  }
+  .toppled .drop, .toppled .site { animation: none; }
+  .toppled .drop { transform: translate(-49.5px, 105.6px) rotate(-240deg); }
   .sweep { transform: rotate(-20deg); }
   .ring { transform: scale(calc(var(--n) * 0.3)); opacity: 0.4; }
 }

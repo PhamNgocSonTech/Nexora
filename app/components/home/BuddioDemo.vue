@@ -19,7 +19,16 @@ const root = useTemplateRef<HTMLElement>('root')
 const { pause, resume } = useIntervalFn(() => (step.value = (step.value + 1) % POPUPS.length), 3800, {
   immediate: false,
 })
-useIntersectionObserver(root, ([entry]) => (entry?.isIntersecting ? resume() : pause()))
+const seen = ref(false)
+useIntersectionObserver(root, ([entry]) => (seen.value = entry?.isIntersecting ?? false))
+
+// With the lid down the earbuds are off, so there is nothing to announce.
+const shut = ref(false)
+watch([seen, shut], () => (seen.value && !shut.value ? resume() : pause()))
+function flip() {
+  shut.value = !shut.value
+  step.value = 0
+}
 </script>
 
 <template>
@@ -28,10 +37,10 @@ useIntersectionObserver(root, ([entry]) => (entry?.isIntersecting ? resume() : p
       <span class="sun" />
       <span class="wave wave-a" />
       <span class="wave wave-b" />
-      <HomeIslandArt :island="buddio" class="island" />
+      <HomeIslandArt :island="buddio" :shut="shut" class="island" @click="flip" />
 
       <Transition name="pop" mode="out-in">
-        <div :key="step" class="popup">
+        <div v-if="!shut" :key="step" class="popup">
           <svg viewBox="0 0 64 44" class="w-14 flex-none">
             <g v-for="n in 2" :key="n" :transform="n === 1 ? 'translate(16 19)' : 'translate(48 19) scale(-1 1)'">
               <g :opacity="n === 1 && step === 1 ? 0.3 : 1">
@@ -61,7 +70,12 @@ useIntersectionObserver(root, ([entry]) => (entry?.isIntersecting ? resume() : p
         <span class="tabular">17:30</span>
       </div>
     </div>
-    <figcaption class="mt-3 text-sm text-slate-400">Popup dựng lại từ app. Số pin là ví dụ.</figcaption>
+    <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm text-slate-400">
+      Popup dựng lại từ app. Số pin là ví dụ.
+      <button type="button" class="py-2 font-medium text-rose-300 transition-colors hover:text-rose-200" @click="flip">
+        {{ shut ? 'Mở nắp hộp' : 'Đóng nắp hộp' }}
+      </button>
+    </figcaption>
   </figure>
 </template>
 
@@ -104,6 +118,9 @@ useIntersectionObserver(root, ([entry]) => (entry?.isIntersecting ? resume() : p
   left: 7%;
   top: 2%;
   width: 50%;
+}
+.island :deep(.face) {
+  cursor: pointer;
 }
 .popup {
   position: absolute;

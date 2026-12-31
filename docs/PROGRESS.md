@@ -190,10 +190,28 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 - [x] Sửa lỗi cũ: bấm đảo thì link chuyển trang ngay nên hiệu ứng bay chưa từng chạy
 - [ ] Lần đầu mở trên Chrome mới cài, đoạn bay có thể khựng khoảng nửa giây (card đồ họa chuẩn bị); những lần sau mượt
 
-**Tồn đọng, đã duyệt nhưng để sau:**
-- [ ] Đua thuyền: vòng đua quanh đảo, bóng ma kỷ lục, bảng xếp hạng do server tính giờ
-- [ ] Bấm khối ở Playground thì đổ, bấm tai nghe thì nắp đóng mở
-- [ ] "Xem cách trang này chạy" bản gọn cho trang chủ
+## 2026-12-31 — CV và kinh nghiệm (branch `feat/cv`)
+
+- [x] `/portfolio`: khối "Tôi đang tìm việc frontend" và timeline "Đường đã đi" (Long Vân từ 11/2025, 2 lần thực tập, đại học, dự án cá nhân bên cạnh)
+- [x] Trang `/cv` tiếng Việt và tiếng Anh, in hoặc lưu PDF từ trình duyệt (vừa một trang); nút Xem CV ở trang chủ, portfolio, phần liên hệ và footer
+- [x] Bàn đón khách trong phòng tranh: bấm tờ CV trên bàn thì tờ giấy phóng thành trang `/cv`
+- [x] Chỉ sửa một nơi: CV trên FlowCV. Server đọc lại tối đa mỗi phút (`/api/cv`), nơi làm, học vấn, chức danh và kỹ năng mới tự lên trang
+- [x] `pnpm cv:check` (không bắt buộc): báo link hỏng và câu chưa có bản tiếng Việt
+- [ ] Thêm Long Vân vào FlowCV, rồi bỏ `ahead: true` trong `shared/utils/cv.ts`
+- [ ] Chức danh ở Long Vân đang ghi "Lập trình viên web", chờ Sơn xác nhận
+- [ ] Chưa có hình thức làm việc và thời điểm bắt đầu trong khối tìm việc (`LOOKING_FOR`)
+
+## 2026-12-31 — Lộ trình Vue/Nuxt và cách trang chạy (đang nằm chung branch `feat/cv`)
+
+- [x] `/learn`: 8 chặng, 19 chương, code mẫu, link tài liệu chính thức, 2 phần chạy thử (computed, hydration)
+- [x] `/how-it-works`: 4 request thật đo ngay trên máy khách, và 4 lựa chọn kỹ thuật kèm cái giá
+- [x] Bấm Playground thì khối đổ rồi được xếp lại; nắp hộp Buddio ở trang chủ đóng mở được
+- [x] Đảo Học (trường học) bên phải mở `/learn`; đảo Nexora ở giữa mở `/how-it-works`; menu bỏ Home, thêm Học
+- [x] Sửa khoảng cách giữa các đoạn văn, blog cũng bị
+- [ ] `.env.example` còn ghi `NUXT_SESSION_PASSWORD`; nuxt-auth-utils 0.6.2 đã đổi sang `NUXT_APP_SECRET`
+
+**Tồn đọng:**
+- [ ] Đua thuyền: Sơn không ưu tiên, thấy giống tính năng phụ thêm
 - [ ] Mang tính năng của Dream Diary sang blog (viết bài trên web, bài xem nhiều), cần đăng nhập trước
 - [ ] VPS: chỉ làm khi Sơn thấy trang đủ wow
 
