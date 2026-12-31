@@ -1,7 +1,13 @@
 <script setup lang="ts">
+definePageMeta({ viewTransition: { enabled: true } })
+
 const route = useRoute()
 const { data, error } = await useFetch<PortfolioItem>(`/api/portfolio/${route.params.slug}`)
 const { data: list } = await useFetch<{ items: PortfolioItem[] }>('/api/portfolio')
+
+// Going back to the room returns this project to the place it hangs.
+const { opened } = useGalleryDoor()
+opened.value = String(route.params.slug)
 
 const event = useRequestEvent()
 if (event && error.value) setResponseStatus(event, error.value.statusCode ?? 500)
@@ -22,11 +28,11 @@ useHead({
 <template>
   <div class="container-page py-14 sm:py-20">
     <NuxtLink
-      to="/portfolio#du-an"
+      to="/portfolio"
       class="inline-flex items-center gap-2 py-2 text-sm text-slate-400 transition-colors hover:text-accent-hi"
     >
       <Icon name="lucide:arrow-left" class="h-4 w-4" />
-      Tất cả dự án
+      Về phòng tranh
     </NuxtLink>
 
     <div v-if="error" class="mt-10">
@@ -68,14 +74,14 @@ useHead({
         </div>
       </div>
 
-      <div v-if="island" class="stage mt-12" :style="{ '--c': island.color }">
+      <div v-if="island" class="stage painting mt-12" :style="{ '--c': island.color }">
         <HomeIslandArt :island="island" class="mx-auto max-w-[30rem]" />
       </div>
       <img
         v-else-if="data.imageUrl"
         :src="data.imageUrl"
         :alt="`Ảnh chụp màn hình ${data.title}`"
-        class="mt-12 w-full rounded-2xl"
+        class="painting mt-12 w-full rounded-2xl"
       />
 
       <div class="mt-14 grid gap-x-16 gap-y-12 lg:grid-cols-[7fr_5fr]">
@@ -122,6 +128,10 @@ useHead({
 </template>
 
 <style scoped>
+/* The picture that hung on the wall. */
+.painting {
+  view-transition-name: painting;
+}
 .stage {
   overflow: hidden;
   border-radius: 1.25rem;

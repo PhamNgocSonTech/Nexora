@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{ island?: Island; past?: PastIsland; world?: World; water?: boolean }>()
+const props = defineProps<{ island?: Island; past?: PastIsland; world?: World; water?: boolean; open?: boolean }>()
 
 const layers = computed(() => (props.past ? pastLayers(props.past) : islandLayers(props.island!, props.world)))
 const coast = computed(() => (props.past ? PAST_COAST : coastOf(props.island!, props.world)))
@@ -14,7 +14,7 @@ const budR = bud(1.35, 5.1)
 </script>
 
 <template>
-  <svg viewBox="-160 -230 320 370" aria-hidden="true" class="block w-full overflow-visible">
+  <svg viewBox="-160 -230 320 370" aria-hidden="true" class="block w-full overflow-visible" :class="{ open }">
     <defs>
       <radialGradient :id="glowId">
         <stop offset="0" stop-color="#ffd27a" stop-opacity="0.75" />
@@ -150,6 +150,19 @@ const budR = bud(1.35, 5.1)
 }
 .beam {
   opacity: var(--beam);
+}
+/* Each half slides along the building's length, as the ground plane draws it. */
+.roof {
+  transition: transform 620ms cubic-bezier(0.5, 0, 0.2, 1), opacity 260ms 360ms;
+}
+.open .roof {
+  opacity: 0;
+}
+.open .roof-l {
+  transform: translate(-60px, -58px);
+}
+.open .roof-r {
+  transform: translate(64px, 14px);
 }
 .blink {
   animation: blink 2.4s steps(1) infinite;

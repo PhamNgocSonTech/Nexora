@@ -106,18 +106,57 @@ const buoy = computed(() => {
   return { left: pct(x - VIEW.x, VIEW.w), top: pct(y - VIEW.y, VIEW.h), zIndex: depth(at[0] + at[1]) - 1 }
 })
 
-const flight = ref<{ key: IslandKey; origin: string } | null>(null)
-async function fly(e: MouseEvent, island: (typeof all)[number]) {
+const route = useRoute()
+const emit = defineEmits<{ depart: [] }>()
+const { arriving, opened } = useGalleryDoor()
+const flight = ref<{ key: IslandKey; origin: string; entering: boolean; dx: string; dy: string } | null>(null)
+
+// Resolves early when the visitor would rather not watch.
+const watching = (ms: number) =>
+  new Promise<void>((done) => {
+    const stop = () => {
+      clearTimeout(timer)
+      removeEventListener('pointerdown', stop, true)
+      removeEventListener('keydown', stop, true)
+      done()
+    }
+    const timer = setTimeout(stop, ms)
+    addEventListener('pointerdown', stop, true)
+    addEventListener('keydown', stop, true)
+  })
+
+async function visit(key: IslandKey) {
+  const island = all.find((i) => i.key === key)
+  if (!island?.to || flight.value) return
+  const entering = key === 'portfolio'
+  if (entering) opened.value = null
+  if (calm.value !== 'reduce') {
+    const across = (island.cx - VIEW.x) / VIEW.w
+    const down = (island.cy - (entering ? 62 : 40) - VIEW.y) / VIEW.h
+    const r = scene.value!.getBoundingClientRect()
+    flight.value = {
+      key,
+      origin: `${across * 100}% ${down * 100}%`,
+      entering,
+      // Brings the open roof to the middle of the screen.
+      dx: `${innerWidth / 2 - r.left - across * r.width}px`,
+      dy: `${innerHeight / 2 - r.top - down * r.height}px`,
+    }
+    emit('depart')
+    preloadRouteComponents(island.to)
+    await watching(entering ? 1000 : 420)
+    arriving.value = entering
+  }
+  // Keeps a previewed sky (`?sky=`) on the way in.
+  await navigateTo({ path: island.to, query: route.query.sky ? { sky: route.query.sky } : undefined })
+}
+defineExpose({ visit })
+
+// Listens on capture: the link itself would otherwise navigate first.
+function fly(e: MouseEvent, island: (typeof all)[number]) {
   if (!island.to || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
   e.preventDefault()
-  if (calm.value !== 'reduce') {
-    flight.value = {
-      key: island.key,
-      origin: `${pct(island.cx - VIEW.x, VIEW.w)} ${pct(island.cy - 40 - VIEW.y, VIEW.h)}`,
-    }
-    await new Promise((r) => setTimeout(r, 420))
-  }
-  await navigateTo(island.to)
+  visit(island.key)
 }
 </script>
 
@@ -125,8 +164,8 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
   <div
     ref="scene"
     class="scene relative mx-auto w-full"
-    :class="{ paused: !visible, flying: flight }"
-    :style="{ aspectRatio: `${VIEW.w} / ${VIEW.h}`, transformOrigin: flight?.origin }"
+    :class="{ paused: !visible, flying: flight && !flight.entering, entering: flight?.entering }"
+    :style="{ aspectRatio: `${VIEW.w} / ${VIEW.h}`, transformOrigin: flight?.origin, '--fly-x': flight?.dx, '--fly-y': flight?.dy }"
     @pointermove="tilt"
     @click="sail"
   >
@@ -141,11 +180,11 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
           :class="{ link: i.to, sunk: !stands(i.key) }"
           :inert="!stands(i.key)"
           :style="i.style"
-          @click="fly($event, i)"
+          @click.capture="fly($event, i)"
         >
           <span class="rise block">
             <Transition name="grow" mode="out-in">
-              <HomeIslandArt :key="i.key === 'core' ? rank : i.key" :island="i" :world="world" water class="art" />
+              <HomeIslandArt :key="i.key === 'core' ? rank : i.key" :island="i" :world="world" :open="flight?.entering && i.key === 'portfolio'" water class="art" />
             </Transition>
           </span>
           <span
@@ -215,6 +254,21 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
 .flying {
   transform: scale(2.8);
   opacity: 0;
+}
+/* Over the roof, wait for it to open, then down through it. */
+.entering {
+  animation: enter 1000ms forwards;
+}
+/* Everything else holds still. Pausing is not enough: a paused animation keeps a layer of its own,
+   and each would be drawn again at every size. */
+.entering :deep(*) {
+  animation: none !important;
+  will-change: auto !important;
+}
+.entering .tag,
+.entering .gull,
+.entering :deep(.boat) {
+  display: none;
 }
 .world {
   transform: translate(calc(var(--mx) * -18px), calc(var(--my) * -12px));
@@ -402,6 +456,12 @@ async function fly(e: MouseEvent, island: (typeof all)[number]) {
   animation-play-state: paused !important;
 }
 
+@keyframes enter {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  52% { transform: translate(var(--fly-x), var(--fly-y)) scale(2.6); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  78% { opacity: 1; }
+  100% { transform: translate(var(--fly-x), var(--fly-y)) scale(5); opacity: 0; }
+}
 @keyframes rise {
   from {
     transform: translateY(18%);

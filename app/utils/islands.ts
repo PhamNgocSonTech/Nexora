@@ -213,6 +213,22 @@ function land(i: Island): Face[] {
   ]
 }
 
+// What shows through the open roof: two walls with paintings and a lit floor.
+const hall = (): Face[] => [
+  floor([[-2.9, -2.9], [2.3, -2.9], [2.3, 0.3], [-2.9, 0.3]], 0.9, '#d9a86c'),
+  wallR(-2.72, -2.72, 0.9, 2.84, 1.8, '#2f6d6a'),
+  wallL(-2.72, -2.72, 0.9, 4.84, 1.8, '#7a5273'),
+  wallR(-2.72, -2, 1.5, 1.4, 0.9, '#f8fafc'),
+  wallL(-2.72, -2.1, 1.5, 1.3, 0.9, '#7dd3fc'),
+  wallL(-2.72, 0.2, 1.5, 1.3, 0.9, '#fda4af'),
+]
+const rim = (x: number, y: number, w: number, d: number, t: number, z: number, c: string): Face[] => [
+  floor([[x, y], [x + w, y], [x + w, y + t], [x, y + t]], z, c),
+  floor([[x, y], [x + t, y], [x + t, y + d], [x, y + d]], z, c),
+  floor([[x + w - t, y], [x + w, y], [x + w, y + d], [x + w - t, y + d]], z, c),
+  floor([[x, y + d - t], [x + w, y + d - t], [x + w, y + d], [x, y + d]], z, c),
+]
+
 const GOLD = '#fbbf24'
 const MARBLE = '#f3effc'
 
@@ -453,7 +469,10 @@ const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
         floor(circle(2, 2, 1.25, 20), 0, PATH),
         ...tree(3.1, -2.6, 1.1, PINE),
         ...tree(-3.4, -2, 0.9, PINE),
-        ...box(-2.9, -2.9, 0, 5.2, 3.2, 2.7, CREAM),
+        ...hall(),
+        // All of the building but its flat top, which would close the hall.
+        ...box(-2.9, -2.9, 0, 5.2, 3.2, 2.7, CREAM).slice(0, -1),
+        ...rim(-2.9, -2.9, 5.2, 3.2, 0.18, 2.7, CREAM),
         wallL(0.3, -2.6, 0.6, 1.3, 1.6, '#fb7185'),
         wallL(0.3, -2.4, 0.8, 0.9, 0.7, '#fecdd3'),
         wallL(0.3, -1, 0, 0.9, 1.8, '#5b4632'),
@@ -461,9 +480,13 @@ const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
         wallL(0.3, 1, 0.6, 0.1, 1.6, '#8a6a4a'),
         window(wallR(2.3, -2.4, 0.7, 0.9, 1.4, '#fde68a')),
         window(wallR(2.3, -1.1, 0.7, 0.9, 1.4, '#fde68a')),
-        ...box(-3.2, -3.2, 2.7, 5.8, 3.8, 0.4, c),
-        ...lit(box(-2.1, -2.2, 3.1, 1.5, 1.5, 0.4, '#fef3c7')),
-        ...lit(box(0, -2.2, 3.1, 1.5, 1.5, 0.4, '#fef3c7')),
+      ],
+    },
+    // Two halves, so the roof can slide open when someone comes in.
+    { cls: 'roof roof-l', faces: [...box(-3.2, -3.2, 2.7, 2.9, 3.8, 0.4, c), ...lit(box(-2.1, -2.2, 3.1, 1.5, 1.5, 0.4, '#fef3c7'))] },
+    { cls: 'roof roof-r', faces: [...box(-0.3, -3.2, 2.7, 2.9, 3.8, 0.4, c), ...lit(box(0, -2.2, 3.1, 1.5, 1.5, 0.4, '#fef3c7'))] },
+    {
+      faces: [
         ...lamp(2.95, 0.7),
         ...lamp(-1.5, 1.6),
         ...tree(-2.9, 2.1, 0.95, PINE),

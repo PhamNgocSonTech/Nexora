@@ -178,7 +178,17 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 - [x] Chai thư trôi trên biển: danh ngôn tiếng Anh nguyên văn kèm bản dịch và nguồn
 - [x] Chai vàng: câu của ngày, ai cũng thấy cùng một câu, đổi lúc 0h giờ Việt Nam; 31 câu, một tháng mới lặp
 
-**Tiếp theo:** phòng tranh bên trong đảo Portfolio, treo theo dòng tiến hóa của từng bài toán.
+---
+
+## 2026-12-31 — Phòng tranh trong đảo Portfolio (branch `feat/gallery`)
+
+- [x] Bấm đảo Portfolio hoặc nút "Ghé Portfolio" khi cập bến: camera lại gần, mái mở, hạ xuống thành phòng tranh; bấm hoặc nhấn phím để bỏ qua
+- [x] Phòng 4 góc: ba góc là ba bài toán (bản cũ bên trái, bản bây giờ bên phải, nối bằng dây vàng), góc cuối là bài luyện tay và Buddio trên bệ
+- [x] Bấm tranh thì tranh phóng thành ảnh đầu trang dự án, quay lại thì về đúng chỗ (View Transitions, chỉ bật ở `/portfolio`)
+- [x] Bàn phím: Tab tới tranh nào camera theo tới đó, mũi tên đổi góc, Esc về toàn cảnh. Điện thoại: vuốt từng góc
+- [x] `/portfolio`: danh sách gọn đủ 12 dự án thay lưới card, có bộ lọc; ảnh và phần giới thiệu dời xuống dưới
+- [x] Sửa lỗi cũ: bấm đảo thì link chuyển trang ngay nên hiệu ứng bay chưa từng chạy
+- [ ] Lần đầu mở trên Chrome mới cài, đoạn bay có thể khựng khoảng nửa giây (card đồ họa chuẩn bị); những lần sau mượt
 
 **Tồn đọng, đã duyệt nhưng để sau:**
 - [ ] Đua thuyền: vòng đua quanh đảo, bóng ma kỷ lục, bảng xếp hạng do server tính giờ

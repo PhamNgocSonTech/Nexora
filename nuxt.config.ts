@@ -35,7 +35,11 @@ export default defineNuxtConfig({
     ],
   },
 
+  // Only the pages that ask for it (`viewTransition` in definePageMeta) move into one another.
+  experimental: { viewTransition: true },
+
   app: {
+    viewTransition: { enabled: false },
     head: {
       htmlAttrs: { lang: 'vi', class: 'dark' },
       meta: [
