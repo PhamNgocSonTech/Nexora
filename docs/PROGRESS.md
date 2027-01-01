@@ -242,6 +242,7 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 
 ## 2027-01-01 — Bảng có gì mới và báo bản mới (branch `feat/whats-new`)
 
+- [x] Version theo semver, bắt đầu từ `0.1.0`, hiện là `0.10.0`; `1.0.0` là ngày lên mạng thật. Merge vào `main` thì GitHub tự có tag và Release
 - [x] Bảng hai tab: 12 bản đã ra và những gì sắp có; README lấy chung nguồn
 - [x] Tab đang mở biết khi server có bản mới (mỗi phút, và ngay khi quay lại tab), nói luôn bản mới có gì
 

@@ -31,21 +31,21 @@ const TABS = [
 ] as const
 
 // Entries after this one are marked as unread. A first visit has nothing to catch up on.
-const seen = ref(CURRENT.n)
-const unread = computed(() => seen.value < CURRENT.n)
-const marked = ref(CURRENT.n)
+const seen = ref(CURRENT.version)
+const unread = computed(() => releasesSince(seen.value))
+const marked = ref(0)
 onMounted(() => {
-  const saved = Number(localStorage.getItem(SEEN))
+  const saved = localStorage.getItem(SEEN)
   if (saved) seen.value = saved
-  else localStorage.setItem(SEEN, String(CURRENT.n))
-  marked.value = seen.value
+  else localStorage.setItem(SEEN, CURRENT.version)
+  marked.value = unread.value
 })
 function onToggle(e: Event) {
   if ((e as ToggleEvent).newState !== 'open') return
-  marked.value = seen.value
+  marked.value = unread.value
   picked.value = CURRENT
-  seen.value = CURRENT.n
-  localStorage.setItem(SEEN, String(CURRENT.n))
+  seen.value = CURRENT.version
+  localStorage.setItem(SEEN, CURRENT.version)
   void $checkRelease?.()
 }
 
@@ -76,7 +76,7 @@ function swap() {
   void nextTick(() => tabs.value?.querySelector<HTMLElement>('[aria-selected=true]')?.focus())
 }
 
-const isNext = computed(() => (incoming.value?.n ?? 0) > CURRENT.n)
+const isNext = computed(() => incoming.value && !RELEASES.some((r) => r.version === incoming.value!.version))
 const clock = computed(() => checkedAt.value && new Date(checkedAt.value).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }))
 const reload = () => location.reload()
 </script>
@@ -84,22 +84,22 @@ const reload = () => location.reload()
 <template>
   <div class="print:hidden">
     <!-- In the margin where there is one. On narrower screens it steps aside while scrolling down. -->
-    <button type="button" popovertarget="whats-new" class="edge" :class="{ hello, away }" :aria-label="`Có gì mới, Nexora bản ${CURRENT.n}`" @focus="away = false">
+    <button type="button" popovertarget="whats-new" class="edge" :class="{ hello, away }" :aria-label="`Có gì mới, Nexora v${CURRENT.version}`" @focus="away = false">
       <Icon name="lucide:sparkles" class="h-5 w-5 shrink-0 text-accent-hi" />
       <span class="edge-text"><span>Có gì mới</span></span>
-      <span v-if="unread" class="tabular absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-semibold text-slate-950">{{ CURRENT.n - seen }}</span>
+      <span v-if="unread" class="tabular absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-semibold text-slate-950">{{ unread }}</span>
     </button>
 
     <section id="whats-new" ref="panel" popover="auto" aria-label="Nexora có gì mới" class="panel" @toggle="onToggle">
       <header class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 px-5 pt-5 sm:px-7 sm:pt-6">
         <div class="min-w-0 flex-1">
           <h2 class="text-2xl font-semibold text-slate-50">Nexora có gì mới</h2>
-          <p v-if="incoming" class="mt-1 text-sm font-medium text-amber-300">Bạn đang ở bản {{ CURRENT.n }}, server đã có bản mới hơn.</p>
-          <p v-else-if="checkedAt" class="mt-1 flex items-center gap-1.5 text-sm text-slate-300"><Icon name="lucide:check" class="h-4 w-4 shrink-0 text-emerald-400" />Bản {{ CURRENT.n }} là mới nhất, kiểm tra lúc {{ clock }}</p>
-          <p v-else class="mt-1 text-sm text-slate-300">Bạn đang ở bản {{ CURRENT.n }}</p>
+          <p v-if="incoming" class="mt-1 text-sm font-medium text-amber-300">Bạn đang ở v{{ CURRENT.version }}, đã có phiên bản mới hơn.</p>
+          <p v-else-if="checkedAt" class="mt-1 flex items-center gap-1.5 text-sm text-slate-300"><Icon name="lucide:check" class="h-4 w-4 shrink-0 text-emerald-400" />v{{ CURRENT.version }} là phiên bản mới nhất, kiểm tra lúc {{ clock }}</p>
+          <p v-else class="mt-1 text-sm text-slate-300">Phiên bản v{{ CURRENT.version }}</p>
         </div>
         <button type="button" popovertarget="whats-new" popovertargetaction="hide" aria-label="Đóng" class="-mr-2 rounded-md p-2 text-slate-300 transition-colors hover:text-slate-50"><Icon name="lucide:x" class="block h-5 w-5" /></button>
-        <button v-if="incoming" type="button" class="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi" @click="reload">Tải lại để lấy bản mới</button>
+        <button v-if="incoming" type="button" class="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi" @click="reload">Tải lại để cập nhật</button>
       </header>
       <div ref="tabs" role="tablist" aria-label="Xem" class="mt-3 flex gap-6 border-b border-slate-800 px-5 sm:px-7">
         <button
@@ -110,15 +110,15 @@ const reload = () => location.reload()
       </div>
 
       <div class="body" :class="{ split: tab === 'new' }">
-        <nav v-if="tab === 'new'" aria-label="Các bản" class="rail">
+        <nav v-if="tab === 'new'" aria-label="Các phiên bản" class="rail">
           <div v-for="m in months" :key="m.name" class="month">
             <p class="month-name">{{ m.name }}</p>
             <ul class="contents sm:block">
-              <li v-for="r in m.releases" :key="r.n">
-                <button type="button" :data-release="r.n" :aria-current="r.n === picked.n" class="pick" @click="pick(r)">
-                  <span class="tabular w-5 shrink-0 font-semibold">{{ r.n }}</span>
+              <li v-for="r in m.releases" :key="r.version">
+                <button type="button" :data-release="r.version" :aria-current="r.version === picked.version" class="pick" @click="pick(r)">
+                  <span class="tabular min-w-11 shrink-0 font-semibold">{{ r.version }}</span>
                   <span class="name">{{ r.title }}</span>
-                  <span v-if="r.n > marked" class="ml-auto h-2 w-2 shrink-0 rounded-full bg-accent"><span class="sr-only">chưa xem</span></span>
+                  <span v-if="releasesSince(r.version) < marked" class="ml-auto h-2 w-2 shrink-0 rounded-full bg-accent"><span class="sr-only">chưa xem</span></span>
                 </button>
               </li>
             </ul>
@@ -129,10 +129,10 @@ const reload = () => location.reload()
           <article v-if="tab === 'new'">
             <div class="sea">
               <div class="relative z-10 max-w-[60%]">
-                <p class="tabular text-sm text-cyan-100">Bản {{ picked.n }}, {{ releaseDate(picked) }}</p>
+                <p class="tabular text-sm text-cyan-100">v{{ picked.version }}, {{ releaseDate(picked) }}</p>
                 <h3 class="mt-1 text-xl font-semibold leading-snug text-white sm:text-2xl">{{ picked.title }}</h3>
               </div>
-              <div :key="picked.n" class="art" :class="{ tall: island.key === 'core' }"><HomeIslandArt :island="island" water /></div>
+              <div :key="picked.version" class="art" :class="{ tall: island.key === 'core' }"><HomeIslandArt :island="island" water /></div>
             </div>
             <div class="space-y-7 px-5 py-6 sm:px-7">
               <section v-for="g in groups" :key="g.key" class="group-row" :class="g.key">
@@ -157,8 +157,8 @@ const reload = () => location.reload()
 
     <div role="status">
       <div v-if="incoming && !dismissed" class="notice">
-        <p class="font-semibold text-slate-50">{{ isNext ? `Nexora vừa có bản ${incoming.n}` : 'Nexora vừa được sửa vài chỗ nhỏ' }}</p>
-        <p class="mt-1 text-sm leading-relaxed text-slate-300">{{ isNext ? incoming.title : 'Tải lại để dùng bản mới nhất.' }}</p>
+        <p class="font-semibold text-slate-50">{{ isNext ? `Đã có Nexora v${incoming.version}` : 'Nexora vừa được cập nhật' }}</p>
+        <p class="mt-1 text-sm leading-relaxed text-slate-300">{{ isNext ? incoming.title : 'Tải lại để dùng phiên bản mới nhất.' }}</p>
         <div class="mt-3 flex gap-3">
           <button type="button" class="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi" @click="reload">Tải lại</button>
           <button type="button" class="rounded-lg px-3 py-2.5 text-sm text-slate-200 transition-colors hover:text-slate-50" @click="dismissed = true">Để sau</button>

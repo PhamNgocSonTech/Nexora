@@ -11,7 +11,7 @@ useSeoMeta({
   <div class="container-page pb-10 pt-16 sm:pt-20">
     <h1 class="max-w-[20ch] text-4xl font-semibold leading-[1.1] tracking-display text-slate-50 sm:text-5xl">Học Vue trước, rồi tới Nuxt</h1>
     <p class="mt-5 max-w-[60ch] text-lg leading-relaxed text-slate-300">
-      Mỗi phần có code mẫu và đường dẫn tới tài liệu chính thức. Chương nào cũng có hình để kéo và bấm thử ngay trên trang.
+      Mỗi phần có code mẫu và đường dẫn tới tài liệu chính thức. Mỗi chương đều có minh họa tương tác ngay trên trang.
     </p>
 
     <div v-if="error" class="mt-14">

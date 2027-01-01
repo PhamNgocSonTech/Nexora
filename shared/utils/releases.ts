@@ -8,8 +8,8 @@ export const CHANGE_KINDS: { key: ChangeKind; text: string }[] = [
 ]
 
 export type Release = {
-  // One more than the release before it.
-  n: number
+  // Semver, without the v. 0.x until the site is live; see docs/DESIGN_SYSTEM.md.
+  version: string
   date: string
   title: string
   // The island it changed most, by its key in app/utils/islands.ts.
@@ -20,22 +20,23 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
-    n: 12,
+    version: '0.10.0',
     date: '2027-01-01',
-    title: 'Xem Nexora có gì mới',
+    title: 'Nhật ký phiên bản',
     island: 'core',
-    added: ['Bảng kể lại từng bản đã ra, và những gì sắp có.', 'Đang mở trang mà có bản mới thì được báo, bấm một cái là tải lại.'],
+    added: ['Nhật ký từng phiên bản và những tính năng sắp có.', 'Thông báo khi có phiên bản mới, tải lại chỉ với một lần nhấn.'],
+    better: ['Nexora có số phiên bản chính thức, đồng bộ với tag trên GitHub.'],
   },
   {
-    n: 11,
+    version: '0.9.0',
     date: '2027-01-01',
-    title: 'Chương nào cũng có hình để nghịch',
+    title: 'Minh họa tương tác cho mọi chương',
     island: 'learn',
     to: '/learn/vue/reactivity',
-    added: ['Cả 19 chương Vue và Nuxt đều có hình để kéo và bấm.', 'Bài dài đầu tiên: Vue biết phải vẽ lại chỗ nào bằng cách nào.'],
+    added: ['19 chương Vue và Nuxt đều có minh họa tương tác.', 'Bài tương tác chuyên sâu đầu tiên: cơ chế reactivity của Vue.'],
   },
   {
-    n: 10,
+    version: '0.8.0',
     date: '2027-01-01',
     title: 'Academy tách Vue và Nuxt',
     island: 'learn',
@@ -44,7 +45,7 @@ export const RELEASES: Release[] = [
     better: ['Học Vue trước, rồi tới Nuxt, mỗi bên một lộ trình.', 'Đảo Học đổi tên thành Academy.'],
   },
   {
-    n: 9,
+    version: '0.7.1',
     date: '2027-01-01',
     title: 'README mới trên GitHub',
     island: 'core',
@@ -53,7 +54,7 @@ export const RELEASES: Release[] = [
     fixed: ['File cấu hình mẫu ghi sai mật khẩu database, tải code về làm theo không chạy được.'],
   },
   {
-    n: 8,
+    version: '0.7.0',
     date: '2026-12-31',
     title: 'CV và trang Nexora chạy thế nào',
     island: 'core',
@@ -62,12 +63,12 @@ export const RELEASES: Release[] = [
       'CV tiếng Việt và tiếng Anh, tự cập nhật theo FlowCV.',
       'Gửi thử một request thật và xem nó đi qua những đâu.',
       'Đảo mới với lộ trình học Vue và Nuxt.',
-      'Bấm đống khối ở Playground thì chúng đổ, nắp hộp Buddio đóng mở được.',
+      'Tương tác nhỏ trên đảo: tháp khối ở Playground đổ khi nhấn, hộp Buddio đóng mở được.',
     ],
     fixed: ['Các đoạn văn trong blog dính sát vào nhau.'],
   },
   {
-    n: 7,
+    version: '0.6.0',
     date: '2026-12-31',
     title: 'Phòng tranh trong đảo Portfolio',
     island: 'portfolio',
@@ -77,7 +78,7 @@ export const RELEASES: Release[] = [
     fixed: ['Bấm đảo thì chuyển trang ngay, không kịp thấy cảnh bay tới.'],
   },
   {
-    n: 6,
+    version: '0.5.0',
     date: '2026-12-29',
     title: 'Cỗ máy thời gian và thời tiết thật',
     island: 'core',
@@ -86,7 +87,7 @@ export const RELEASES: Release[] = [
     fixed: ['Tên của vài đảo cũ bị che mất.'],
   },
   {
-    n: 5,
+    version: '0.4.0',
     date: '2026-12-29',
     title: 'Khách ghé thăm là thuyền',
     island: 'core',
@@ -94,7 +95,7 @@ export const RELEASES: Release[] = [
     added: ['Mỗi người mở trang là một chiếc thuyền, thấy nhau ngay lúc đó.', 'Lái thuyền, bóp còi, và ghé vào đảo để mở trang.'],
   },
   {
-    n: 4,
+    version: '0.3.0',
     date: '2026-12-29',
     title: 'Các dự án cũ về chung một nhà',
     island: 'portfolio',
@@ -103,7 +104,7 @@ export const RELEASES: Release[] = [
     fixed: ['Link xem thử và link mã nguồn của Real Estate bị đảo chỗ.'],
   },
   {
-    n: 3,
+    version: '0.2.0',
     date: '2026-12-29',
     title: 'Trang chủ thành quần đảo',
     island: 'blog',
@@ -113,14 +114,14 @@ export const RELEASES: Release[] = [
     fixed: ['Link chia sẻ và ngày đăng của bài viết bị sai.'],
   },
   {
-    n: 2,
+    version: '0.1.1',
     date: '2026-12-01',
     title: 'Kiểm tra tự động',
     island: 'tools',
     better: ['Mỗi thay đổi đều được kiểm tra kiểu, chạy test và build trước khi gộp.'],
   },
   {
-    n: 1,
+    version: '0.1.0',
     date: '2026-12-01',
     title: 'Bản đầu tiên',
     island: 'portfolio',
@@ -131,11 +132,13 @@ export const RELEASES: Release[] = [
 
 // Only things already decided on, nearest first. No dates, no maybes.
 export const SOON: { title: string; note: string }[] = [
-  { title: 'Bài dài về key và hydration', note: 'Nhiều hình để nghịch, như bài reactivity.' },
+  { title: 'Bài tương tác về key và hydration', note: 'Hai bài chuyên sâu tiếp theo, cùng dạng với bài reactivity.' },
   { title: 'Ảnh xem trước khi gửi link', note: 'Gửi link Nexora cho bạn bè thì hiện ảnh của đúng trang đó.' },
   { title: 'Viết bài ngay trên web', note: 'Đăng nhập và trang quản trị của riêng tôi.' },
   { title: 'Mở đảo Playground và Tools', note: 'Chỗ thử ý tưởng, và vài công cụ nhỏ dùng hằng ngày.' },
 ]
 
 export const CURRENT = RELEASES[0]!
+// How many releases came after this one. Unknown versions count as up to date.
+export const releasesSince = (version: string) => Math.max(0, RELEASES.findIndex((r) => r.version === version))
 export const releaseDate = (r: { date: string }) => r.date.split('-').reverse().join('/')

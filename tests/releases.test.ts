@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { ISLANDS } from '../app/utils/islands'
@@ -5,8 +6,20 @@ import { CHANGE_KINDS, CURRENT, RELEASES, SOON } from '../shared/utils/releases'
 import WhatsNew from '../app/components/WhatsNew.vue'
 
 describe('releases', () => {
-  it('count down to 1 without gaps, newest first', () => {
-    expect(RELEASES.map((r) => r.n)).toEqual(RELEASES.map((_, i) => RELEASES.length - i))
+  it('follow semver, newest first, each one step after the last', () => {
+    const steps = RELEASES.map((r) => r.version.split('.').map(Number) as [number, number, number])
+    for (const [i, [major, minor, patch]] of steps.slice(0, -1).entries()) {
+      const [M, m, p] = steps[i + 1]!
+      const next = [[M + 1, 0, 0], [M, m + 1, 0], [M, m, p + 1]].map(String)
+      expect(next, RELEASES[i]!.version).toContain(String([major, minor, patch]))
+    }
+  })
+
+  it('match the version in package.json', () => {
+    expect(JSON.parse(readFileSync('package.json', 'utf8')).version).toBe(CURRENT.version)
+  })
+
+  it('are in date order', () => {
     const dates = RELEASES.map((r) => r.date)
     expect(dates).toEqual([...dates].sort().reverse())
   })
@@ -14,7 +27,7 @@ describe('releases', () => {
   it('each say something, about an island that exists', () => {
     const keys = ['core', ...ISLANDS.map((i) => i.key)]
     for (const r of RELEASES) {
-      expect(CHANGE_KINDS.flatMap((k) => r[k.key] ?? []).length, `bản ${r.n}`).toBeGreaterThan(0)
+      expect(CHANGE_KINDS.flatMap((k) => r[k.key] ?? []).length, r.version).toBeGreaterThan(0)
       expect(keys).toContain(r.island)
     }
   })
@@ -37,7 +50,7 @@ describe('the panel', () => {
   const open = (w: ReturnType<typeof mount>) => w.get('#whats-new').element.dispatchEvent(Object.assign(new Event('toggle'), { newState: 'open' }))
 
   it('marks what was released since the last visit, once', async () => {
-    localStorage.setItem('nexora-release-seen', String(CURRENT.n - 2))
+    localStorage.setItem('nexora-release-seen', RELEASES[2]!.version)
     const w = mount(WhatsNew)
     open(w)
     await nextTick()
@@ -57,7 +70,7 @@ describe('the panel', () => {
   it('opens an older release from the list', async () => {
     const w = mount(WhatsNew)
     const old = RELEASES.find((r) => r.fixed && r.added)!
-    await w.get(`[data-release="${old.n}"]`).trigger('click')
+    await w.get(`[data-release="${old.version}"]`).trigger('click')
     const shown = w.get('#whats-list').text()
     for (const line of [...old.added!, ...old.fixed!]) expect(shown).toContain(line)
     expect(shown).not.toContain(CURRENT.added![0])
@@ -72,9 +85,9 @@ describe('the panel', () => {
   it('names the new release, and can be put off', async () => {
     const w = mount(WhatsNew)
     expect(w.get('[role=status]').text()).toBe('')
-    incoming.value = { n: CURRENT.n + 1, date: '2027-02-01', title: 'Một thứ mới', island: 'core' }
+    incoming.value = { version: '99.0.0', date: '2027-02-01', title: 'Một thứ mới', island: 'core' }
     await nextTick()
-    expect(w.get('[role=status]').text()).toContain(`bản ${CURRENT.n + 1}`)
+    expect(w.get('[role=status]').text()).toContain('v99.0.0')
     expect(w.get('[role=status]').text()).toContain('Một thứ mới')
     await w.findAll('button').find((b) => b.text() === 'Để sau')!.trigger('click')
     expect(w.get('[role=status]').text()).toBe('')
@@ -84,6 +97,6 @@ describe('the panel', () => {
     const w = mount(WhatsNew)
     incoming.value = CURRENT
     await nextTick()
-    expect(w.get('[role=status]').text()).toContain('sửa vài chỗ nhỏ')
+    expect(w.get('[role=status]').text()).toContain('vừa được cập nhật')
   })
 })

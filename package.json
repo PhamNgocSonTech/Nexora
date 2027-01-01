@@ -1,5 +1,6 @@
 {
   "name": "nexora",
+  "version": "0.10.0",
   "type": "module",
   "private": true,
   "scripts": {
@@ -21,6 +22,7 @@
     "db:seed:portfolio": "node --import=tsx server/db/seed.ts",
     "db:seed:blog": "node --import=tsx server/db/seed-blog.ts",
     "cv:check": "node --import=tsx scripts/cv-check.ts",
+    "release:notes": "node --import=tsx scripts/release-notes.ts",
     "readme": "node --import=tsx scripts/readme.ts",
     "readme:check": "node --import=tsx scripts/readme.ts --check",
     "db:studio": "drizzle-kit studio",

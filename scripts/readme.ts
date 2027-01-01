@@ -38,7 +38,7 @@ const SCRIPTS: Record<string, string> = {
   'cv:check': 'Tìm link hỏng và câu chưa dịch trong CV',
   readme: 'Cập nhật README này từ code',
 }
-const QUIET = ['generate', 'preview', 'postinstall', 'test:watch', 'readme:check', 'db:up', 'db:down', 'db:wait', 'db:generate', 'db:migrate', 'db:push', 'db:seed', 'db:seed:portfolio', 'db:seed:blog']
+const QUIET = ['generate', 'preview', 'postinstall', 'test:watch', 'readme:check', 'release:notes', 'db:up', 'db:down', 'db:wait', 'db:generate', 'db:migrate', 'db:push', 'db:seed', 'db:seed:portfolio', 'db:seed:blog']
 
 const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ')
 const table = (head: string[], rows: string[][]) =>
@@ -86,7 +86,7 @@ function posts() {
 }
 
 function news() {
-  const recent = RELEASES.slice(0, 5).map((r) => `- **Bản ${r.n}, ${releaseDate(r)}: ${r.title}.** ${CHANGE_KINDS.flatMap((k) => r[k.key] ?? []).join(' ')}`)
+  const recent = RELEASES.slice(0, 5).map((r) => `- **v${r.version}, ${releaseDate(r)}: ${r.title}.** ${CHANGE_KINDS.flatMap((k) => r[k.key] ?? []).join(' ')}`)
   return `${recent.join('\n')}\n\nSắp có: ${SOON.map((s) => s.title.charAt(0).toLowerCase() + s.title.slice(1)).join('; ')}.`
 }
 

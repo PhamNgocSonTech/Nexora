@@ -68,6 +68,9 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - `/cv` là tờ giấy trắng, chữ thật, một cột, để máy lọc hồ sơ đọc được. Không thêm hình trang trí.
 
 ## Có gì mới
+- Version theo semver, đang ở `0.x` vì chưa ra mắt: PR có tính năng mới tăng số giữa (`0.10.0` lên `0.11.0`), PR chỉ sửa lỗi hay chỉnh nhỏ tăng số cuối (`0.10.1`). `1.0.0` là ngày trang chạy trên tên miền thật.
+- Một số version, ba nơi: `releases.ts`, `package.json` (test báo nếu lệch), và git tag. Merge vào `main` mà CI xanh thì GitHub Actions tự tạo tag `vX.Y.Z` và trang Release từ nội dung đó.
+- Câu chữ trên trang: rõ và gọn, không dùng từ suồng sã. Gọi là "minh họa tương tác", "bài tương tác".
 - Mỗi PR thêm một mục ở đầu `shared/utils/releases.ts`, viết cho người xem trang, không dùng từ của commit. Chia vào `added` (Mới), `better` (Cải thiện), `fixed` (Sửa lỗi), và chọn `island` là đảo thay đổi nhiều nhất. Trang web và README cùng đọc từ đây.
 - `SOON` chỉ ghi việc đã chốt, xong thì xóa khỏi danh sách.
 - Nút nằm ở góc trái dưới trên mọi màn hình: từ 1440px có chữ, hẹp hơn chỉ còn icon (mở chữ vài giây ở lượt ghé đầu), dưới 1280px thì ẩn khi cuộn xuống để không che nội dung. Báo bản mới bằng thanh nhỏ, không chặn màn hình, không tự tải lại khi khách đang xem.
@@ -77,7 +80,7 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Thêm bài so sánh: một file trong `server/learn/compares/`, thêm một dòng ở `index.ts`.
 - Thêm bài tương tác: một file trong `server/learn/lessons/`, thêm một dòng ở `index.ts`. Bài tự có trang `/learn/<chủ đề>/<bài>` và nút mở ở chương tương ứng.
 - Bộ dùng chung cho hình: `LearnFigure` (khung), `LearnSlider` (thanh kéo), `LearnPick` (chọn một trong vài cái), `LearnButton`, `LearnCodeLines` (code có dòng sáng), `LearnSignalMap` (sơ đồ tín hiệu, tự xếp dọc trên điện thoại), `LearnSeaStrip` (thuyền), `useSignals` (đếm số lần chạy thật). Số trên hình phải đo từ code đang chạy, không ghi sẵn.
-- Thêm phần bấm thử: một component trong `app/components/learn/`, đặt tên cho nó ở `app/utils/learnDemos.ts`, rồi điền tên đó vào `demos` của chương (hoặc `demo` của bài tương tác, bài so sánh). Chương nào cũng phải có ít nhất một hình, test sẽ báo nếu thiếu. Mỗi phần chỉ giải thích một ý và phải chạy đúng như lời nói, có test đi kèm.
+- Thêm minh họa tương tác: một component trong `app/components/learn/`, đặt tên cho nó ở `app/utils/learnDemos.ts`, rồi điền tên đó vào `demos` của chương (hoặc `demo` của bài tương tác, bài so sánh). Chương nào cũng phải có ít nhất một hình, test sẽ báo nếu thiếu. Mỗi phần chỉ giải thích một ý và phải chạy đúng như lời nói, có test đi kèm.
 - Mỗi câu khẳng định phải có trong tài liệu chính thức ở `sources`; sửa nội dung thì đọc lại nguồn và đổi `checkedOn`.
 - Chỉ lấy thứ tự chủ đề từ lộ trình của F8 và ghi rõ nguồn trên trang. Không chép lời của khóa học.
 - `nexora` chỉ điền khi trang này thật sự dùng, và trỏ tới file có trên nhánh `main`.
