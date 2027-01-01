@@ -67,8 +67,11 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Không đưa số điện thoại, ngày sinh, địa chỉ nhà lên trang hay repo.
 - `/cv` là tờ giấy trắng, chữ thật, một cột, để máy lọc hồ sơ đọc được. Không thêm hình trang trí.
 
-## Lộ trình Vue và Nuxt (`/learn`)
-- Nội dung ở `server/learn/roadmap.ts`. Mỗi câu khẳng định phải có trong tài liệu chính thức ở `sources`; sửa nội dung thì đọc lại nguồn và đổi `CHECKED_ON`.
+## Học (`/learn`)
+- Thêm chủ đề mới (React, CSS...): viết một file trong `server/learn/tracks/`, thêm một dòng ở `server/learn/index.ts`. Trang, mục lục và trang chủ của Học tự có. Cần nguồn mới thì thêm ở `sources.ts`.
+- Thêm bài so sánh: một file trong `server/learn/compares/`, thêm một dòng ở `index.ts`.
+- Thêm phần bấm thử: một component trong `app/components/learn/`, đặt tên cho nó ở `app/utils/learnDemos.ts`, rồi điền tên đó vào `demo`. Mỗi phần chỉ giải thích một ý và phải chạy đúng như lời nói, có test đi kèm.
+- Mỗi câu khẳng định phải có trong tài liệu chính thức ở `sources`; sửa nội dung thì đọc lại nguồn và đổi `checkedOn`.
 - Chỉ lấy thứ tự chủ đề từ lộ trình của F8 và ghi rõ nguồn trên trang. Không chép lời của khóa học.
 - `nexora` chỉ điền khi trang này thật sự dùng, và trỏ tới file có trên nhánh `main`.
 

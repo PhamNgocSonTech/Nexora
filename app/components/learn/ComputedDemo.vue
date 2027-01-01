@@ -15,7 +15,7 @@ const viaMethod = () => {
 </script>
 
 <template>
-  <figure class="mt-8 rounded-xl bg-slate-900 p-5">
+  <figure class="rounded-xl bg-slate-900 p-5">
     <figcaption class="font-medium text-slate-100">Thử xem: hàm nào phải chạy lại?</figcaption>
     <div class="mt-4 flex flex-wrap gap-3">
       <button type="button" class="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi" @click="price += 5">

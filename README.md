@@ -25,7 +25,7 @@ Trang cá nhân của Sơn, vẽ thành một quần đảo: mỗi hòn đảo l
 | **Nexora** | Bến cảng nối mọi đảo. Vào xem trang này chạy thế nào. | `/how-it-works` | Đang chạy |
 | **Portfolio** | Những dự án tôi đã làm, kể cả cái đã dừng. | `/portfolio` | Đang chạy |
 | **Blog** | Ghi chép khi dựng Nexora: chọn gì, đánh đổi gì. | `/blog` | Đang chạy |
-| **Học** | Lộ trình Vue và Nuxt, 19 chương dẫn về tài liệu chính thức. | `/learn` | Đang chạy |
+| **Học** | Lộ trình Vue rồi tới Nuxt, kèm so sánh các phiên bản. | `/learn` | Đang chạy |
 | **Buddio** | App Windows cho tai nghe Sony: pin, chống ồn, điều khiển nhạc. | `/portfolio/buddio` | Bản beta |
 | **Playground** | Chỗ thử ý tưởng, hỏng cũng không sao. |  | Đang xây |
 | **Tools** | Công cụ nhỏ tôi tự dùng hằng ngày. |  | Đang xây |

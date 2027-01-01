@@ -10,7 +10,7 @@ const clock = (ms: number) =>
 </script>
 
 <template>
-  <figure class="mt-8 rounded-xl bg-slate-900 p-5">
+  <figure class="rounded-xl bg-slate-900 p-5">
     <figcaption class="font-medium text-slate-100">Chính trang bạn đang xem</figcaption>
     <dl v-if="fromServer" class="tabular mt-4 grid max-w-md grid-cols-[1fr_auto] gap-y-2 text-sm">
       <dt class="text-slate-300">Server dựng HTML lúc</dt>
