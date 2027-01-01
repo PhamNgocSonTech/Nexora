@@ -36,6 +36,16 @@ useSeoMeta({
             </NuxtLink>
           </li>
         </ol>
+        <template v-if="t.lessons.length">
+          <h3 class="mt-9 text-base font-semibold text-slate-50">Bài tương tác</h3>
+          <NuxtLink v-for="l in t.lessons" :key="l.id" :to="`/learn/${t.id}/${l.id}`" class="group mt-4 flex items-start justify-between gap-6 rounded-xl bg-slate-900 p-6 transition-colors hover:bg-slate-800">
+            <span>
+              <span class="block text-xl font-semibold text-slate-50 transition-colors group-hover:text-accent-hi">{{ l.title }}</span>
+              <span class="mt-2 block max-w-[60ch] leading-relaxed text-slate-300">{{ l.intro }}</span>
+            </span>
+            <Icon name="lucide:mouse-pointer-click" class="mt-1 h-6 w-6 shrink-0 text-accent-hi" />
+          </NuxtLink>
+        </template>
         <template v-if="t.compares.length">
           <h3 class="mt-9 text-base font-semibold text-slate-50">Khác nhau giữa các phiên bản và cách viết</h3>
           <LearnCompareLinks class="mt-4" :compares="t.compares" />

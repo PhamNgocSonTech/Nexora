@@ -226,7 +226,13 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 - [x] Ba phần bấm thử: Vue 2 bỏ sót thay đổi nào, code của một tính năng nằm mấy chỗ, file nào dời khi lên Nuxt 4
 - [x] Đổi tên đảo Học thành Academy, cùng kiểu tên tiếng Anh với các đảo khác; địa chỉ vẫn là `/learn`
 - [x] Thêm chủ đề mới chỉ cần một file nội dung và một dòng khai báo
-- [ ] Bài tương tác đầu tiên: reactivity
+
+## 2027-01-01 — Bài tương tác đầu tiên: reactivity (branch `feat/learn-reactivity`)
+
+- [x] `/learn/vue/reactivity`: 7 phần, 6 hình để kéo và bấm, dùng thuyền của Nexora
+- [x] Số lần chạy lại trên hình là số đo thật, có test cho từng hình
+- [x] Khung bài và bộ hình dùng chung cho các bài sau
+- [ ] Bài tiếp: key trong danh sách, rồi hydration
 
 **Tồn đọng:**
 - [ ] Đua thuyền: Sơn không ưu tiên, thấy giống tính năng phụ thêm

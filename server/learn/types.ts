@@ -57,3 +57,26 @@ export type Compare = {
   sources: Source[]
   checkedOn: string
 }
+
+export type Section = {
+  id: string
+  title: string
+  // Markdown before and after the thing to play with.
+  body: string
+  demo?: string
+  after?: string
+  sources: Source[]
+}
+
+// A page that explains one chapter through things to drag and press.
+export type Lesson = {
+  id: string
+  track: string
+  // The chapter of that track it goes with.
+  chapter: string
+  title: string
+  intro: string
+  sections: Section[]
+  recap: string[]
+  checkedOn: string
+}
