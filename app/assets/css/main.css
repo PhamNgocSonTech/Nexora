@@ -5,9 +5,9 @@
 /* Dark-first tokens. Browser surfaces themed per craft-floor. */
 @layer base {
   :root {
-    color-scheme: dark;
     --accent: 16 185 129;
-    --accent-hi: 52 211 153;
+    --accent-hover: 52 211 153;
+    --accent-deep: 4 120 87;
     --accent-lo: 5 150 105;
 
     /* Isometric scenes. --amb tints every face, --lit paints windows and lamps. */
@@ -16,6 +16,83 @@
     --lit: #fde68a;
     --glow: 0;
     --beam: 0.7;
+  }
+
+  /* Names say how light a grey is in the dark theme. `dark-scene` keeps a picture dark in both. */
+  :root,
+  .dark-scene,
+  .prose-editorial pre {
+    color-scheme: dark;
+    --slate-50: 248 250 252;
+    --slate-100: 241 245 249;
+    --slate-200: 226 232 240;
+    --slate-300: 203 213 225;
+    --slate-400: 148 163 184;
+    --slate-500: 100 116 139;
+    --slate-600: 71 85 105;
+    --slate-700: 51 65 85;
+    --slate-800: 30 41 59;
+    --slate-900: 15 23 42;
+    --slate-950: 2 6 23;
+    --amber-300: 252 211 77;
+    --rose-200: 254 205 211;
+    --rose-300: 253 164 175;
+    --rose-400: 251 113 133;
+    --sky-200: 186 230 253;
+    --sky-300: 125 211 252;
+    --emerald-300: 110 231 183;
+    --emerald-400: 52 211 153;
+    --violet-400: 167 139 250;
+    /* Panels and buttons lying on the sea. */
+    --panel: rgb(4 10 28 / 0.6);
+    --panel-hover: rgb(4 10 28 / 0.85);
+    --track: rgb(255 255 255 / 0.22);
+    --track-year: #fde68a;
+  }
+  .light {
+    color-scheme: light;
+    --slate-50: 12 18 38;
+    --slate-100: 20 28 50;
+    --slate-200: 36 46 70;
+    --slate-300: 55 66 92;
+    --slate-400: 82 94 120;
+    --slate-500: 96 108 134;
+    --slate-600: 150 162 184;
+    --slate-700: 192 202 218;
+    --slate-800: 222 228 238;
+    --slate-900: 238 242 249;
+    --slate-950: 248 252 254;
+    --amber-300: 146 64 14;
+    --rose-200: 136 19 55;
+    --rose-300: 190 18 60;
+    --rose-400: 190 18 60;
+    --sky-200: 12 74 110;
+    --sky-300: 3 105 161;
+    --emerald-300: 4 120 87;
+    --emerald-400: 4 120 87;
+    --violet-400: 109 40 217;
+    --panel: rgb(255 255 255 / 0.86);
+    --panel-hover: #fff;
+    --track: #d3dae8;
+    --track-year: #7a4a00;
+  }
+  :root,
+  [data-section],
+  .dark-scene {
+    --accent-hi: var(--accent-hover);
+  }
+  .light,
+  .light [data-section] {
+    --accent-hi: var(--accent-deep);
+  }
+  .light .dark-scene {
+    --accent-hi: var(--accent-hover);
+  }
+  [style*='--c:'] {
+    --tint: var(--c);
+  }
+  .light [style*='--c:']:not(.dark-scene, .dark-scene *) {
+    --tint: color-mix(in oklab, var(--c), #000 46%);
   }
 
   [data-sky='day'] {
@@ -61,19 +138,22 @@
 
   [data-section='portfolio'] {
     --accent: 245 158 11;
-    --accent-hi: 251 191 36;
+    --accent-hover: 251 191 36;
+    --accent-deep: 146 64 14;
     --accent-lo: 217 119 6;
   }
 
   [data-section='blog'] {
     --accent: 14 165 233;
-    --accent-hi: 56 189 248;
+    --accent-hover: 56 189 248;
+    --accent-deep: 3 105 161;
     --accent-lo: 2 132 199;
   }
 
   [data-section='learn'] {
     --accent: 249 115 22;
-    --accent-hi: 251 146 60;
+    --accent-hover: 251 146 60;
+    --accent-deep: 180 62 10;
     --accent-lo: 234 88 12;
   }
 
@@ -99,7 +179,7 @@
   /* Selection — never leave browser default */
   ::selection {
     background: rgb(var(--accent) / 0.3);
-    color: rgb(240 253 244);
+    color: rgb(var(--slate-50));
   }
 
   /* Focus ring themed from palette */
@@ -115,15 +195,15 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: rgb(2 6 23);
+    background: rgb(var(--slate-950));
   }
   ::-webkit-scrollbar-thumb {
-    background: rgb(30 41 59);
+    background: rgb(var(--slate-800));
     border-radius: 6px;
-    border: 2px solid rgb(2 6 23);
+    border: 2px solid rgb(var(--slate-950));
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(51 65 85);
+    background: rgb(var(--slate-700));
   }
 
   /* Caret */

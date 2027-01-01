@@ -121,7 +121,7 @@ const label = (h: { name: string; date?: number | null; note: string }) => `${h.
 <template>
   <section
     ref="room"
-    class="room"
+    class="room dark-scene"
     :class="{ near: at >= 0, gliding, arriving, paused: !visible }"
     :style="{ '--back': camera ? 1 / camera.scale : 1 }"
     aria-label="Phòng tranh"

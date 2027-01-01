@@ -88,7 +88,7 @@ useSeoMeta({
               </summary>
 
               <div class="pb-10">
-                <NuxtLink v-if="lessonOf(c.id)" :to="`/learn/${data!.id}/${lessonOf(c.id)!.id}`" class="mb-7 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi">
+                <NuxtLink v-if="lessonOf(c.id)" :to="`/learn/${data!.id}/${lessonOf(c.id)!.id}`" class="mb-7 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-accent-hover">
                   <Icon name="lucide:mouse-pointer-click" class="h-4 w-4" /> Mở bài tương tác
                 </NuxtLink>
                 <div class="prose-editorial"><MDCRenderer v-if="c.body" :body="c.body" /></div>

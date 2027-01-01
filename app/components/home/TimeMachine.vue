@@ -68,7 +68,7 @@ const story = computed(() => {
   align-items: center;
   gap: 0.75rem 1.25rem;
   border-radius: 1.1rem;
-  background: rgb(4 10 28 / 0.62);
+  background: var(--panel);
   padding: 0.7rem 1.1rem;
 }
 .track {
@@ -84,12 +84,12 @@ const story = computed(() => {
   flex: none;
   place-items: center;
   border-radius: 50%;
-  background: #fff;
-  color: rgb(2 6 23);
+  background: rgb(var(--slate-50));
+  color: rgb(var(--slate-950));
   transition: background-color 200ms;
 }
 .play:hover {
-  background: #fde68a;
+  background: rgb(var(--slate-300));
 }
 input {
   display: block;
@@ -102,12 +102,12 @@ input {
 input::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 3px;
-  background: linear-gradient(90deg, #fbbf24 var(--done), rgb(255 255 255 / 0.22) var(--done));
+  background: linear-gradient(90deg, #fbbf24 var(--done), var(--track) var(--done));
 }
 input::-moz-range-track {
   height: 6px;
   border-radius: 3px;
-  background: linear-gradient(90deg, #fbbf24 var(--done), rgb(255 255 255 / 0.22) var(--done));
+  background: linear-gradient(90deg, #fbbf24 var(--done), var(--track) var(--done));
 }
 input::-webkit-slider-thumb {
   height: 22px;
@@ -131,7 +131,7 @@ input::-moz-range-thumb {
   height: 1.1rem;
   margin: 0 11px;
   font-size: 0.75rem;
-  color: rgb(148 163 184);
+  color: rgb(var(--slate-400));
 }
 .ticks span {
   position: absolute;
@@ -145,6 +145,6 @@ input::-moz-range-thumb {
   }
 }
 .ticks .on {
-  color: #fde68a;
+  color: var(--track-year);
 }
 </style>

@@ -35,7 +35,7 @@ const says = computed(() => {
     <div class="mt-5 grid items-center gap-x-8 gap-y-4 sm:grid-cols-[auto_minmax(0,1fr)]">
       <button
         type="button" :aria-pressed="foggy" class="inline-flex items-center gap-2 justify-self-start rounded-lg px-4 py-2.5 text-sm font-medium transition-colors"
-        :class="foggy ? 'bg-slate-200 text-slate-950 hover:bg-slate-50' : 'bg-accent text-slate-950 hover:bg-accent-hi'"
+        :class="foggy ? 'bg-slate-200 text-slate-950 hover:bg-slate-50' : 'bg-accent text-ink hover:bg-accent-hover'"
         @click="change('foggy', () => (foggy = !foggy))"
       >
         <Icon :name="foggy ? 'lucide:sun' : 'lucide:cloud-fog'" class="h-4 w-4" />{{ foggy ? 'Tan sương' : 'Bật sương mù' }}

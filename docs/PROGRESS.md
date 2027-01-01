@@ -253,6 +253,15 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 - [x] Rà 27 trang: sửa icon tải từ ngoài, trang 404, mô tả Blog, link GitHub hỏng, id trùng
 - [ ] Việc của lúc lên mạng: sitemap, nén file, header bảo mật, `NUXT_PUBLIC_SITE_URL`
 
+## 2027-01-01 — Giao diện theo dịp, nền sáng và tối (branch `feat/seasons`)
+
+- [x] 8 dịp: Năm mới, Tết, Trung thu, Halloween, Giáng sinh, World Cup, Euro, Olympic; tự bật theo ngày Việt Nam, có test lúc giao thừa
+- [x] Huy hiệu ở header, footer theo dịp, cảnh riêng trên quần đảo; khách tắt được và trang nhớ
+- [x] Nền sáng cho mọi trang, mặc định theo thiết bị
+- [x] `/admin/seasons` để xem trước, chỉ chạy trên máy Sơn
+- [ ] World Cup 2030: thêm ngày khi FIFA công bố lịch
+- [ ] Có đăng nhập thì mở `/admin/seasons` cho tài khoản admin
+
 **Tồn đọng:**
 - [ ] Đua thuyền: Sơn không ưu tiên, thấy giống tính năng phụ thêm
 - [ ] Mang tính năng của Dream Diary sang blog (viết bài trên web, bài xem nhiều), cần đăng nhập trước

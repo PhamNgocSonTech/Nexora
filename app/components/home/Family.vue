@@ -11,7 +11,7 @@ const tiles = ISLANDS.map((island) => ({ island, product: productOf(island.key)!
       <component
         :is="island.to ? NuxtLink : 'div'"
         :to="island.to"
-        class="tile h-72"
+        class="tile dark-scene h-72"
         :style="{ '--c': product.color }"
       >
         <span class="hill hill-a" />

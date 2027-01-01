@@ -4,7 +4,7 @@ defineProps<{ product?: Product; mono?: boolean; onLight?: boolean }>()
 </script>
 
 <template>
-  <span class="logo" :class="{ mono }" :style="product && !mono ? { '--ink': onLight ? product.ink : product.color } : undefined">
+  <span class="logo" :class="{ mono }" :style="product && !mono ? { '--ink': onLight ? product.ink : product.color, '--ink-light': product.ink } : undefined">
     <BrandMark :mono="mono" class="mark" />
     <template v-if="product">
       <span class="rule" aria-hidden="true" />
@@ -51,6 +51,9 @@ defineProps<{ product?: Product; mono?: boolean; onLight?: boolean }>()
   line-height: 1.05;
   color: var(--ink, currentColor);
   -webkit-text-stroke: 0.032em currentColor;
+}
+.light .logo:not(.dark-scene *) .script {
+  color: var(--ink-light, currentColor);
 }
 .swash {
   position: absolute;

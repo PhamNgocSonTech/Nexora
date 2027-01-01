@@ -21,12 +21,12 @@ const value = defineModel<number>({ required: true })
 .slider::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 3px;
-  background: #334155;
+  background: rgb(var(--slate-700));
 }
 .slider::-moz-range-track {
   height: 6px;
   border-radius: 3px;
-  background: #334155;
+  background: rgb(var(--slate-700));
 }
 .slider::-webkit-slider-thumb {
   appearance: none;

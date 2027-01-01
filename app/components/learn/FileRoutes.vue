@@ -18,7 +18,7 @@ const result = computed(() => pagePath(picked.value))
         <p class="px-3 font-mono text-sm text-slate-400">app/pages/</p>
         <ul class="mt-1 font-mono text-sm">
           <li v-for="f in FILES" :key="f.file">
-            <button type="button" :aria-pressed="f.file === picked" class="w-full rounded-md px-3 py-2 text-left transition-colors" :class="f.file === picked ? 'bg-accent text-slate-950' : 'text-slate-200 hover:text-slate-50'" @click="picked = f.file">{{ f.file }}</button>
+            <button type="button" :aria-pressed="f.file === picked" class="w-full rounded-md px-3 py-2 text-left transition-colors" :class="f.file === picked ? 'bg-accent text-ink' : 'text-slate-200 hover:text-slate-50'" @click="picked = f.file">{{ f.file }}</button>
           </li>
         </ul>
       </div>

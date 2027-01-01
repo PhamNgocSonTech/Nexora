@@ -55,7 +55,7 @@ useHead({
               :href="data.demoUrl"
               target="_blank"
               rel="noopener"
-              class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi"
+              class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-accent-hover"
             >
               Mở trang demo
               <Icon name="lucide:arrow-up-right" class="h-4 w-4" />

@@ -36,7 +36,7 @@ const budR = bud(1.35, 5.1)
             v-for="(f, j) in layer.faces"
             :key="j"
             :points="f.p"
-            :class="f.lit ? 'face lit' : 'face'"
+            :class="['face', f.lit ? 'lit' : f.kind]"
             :style="f.lit ? undefined : `--f:${f.f}`"
           />
         </g>
@@ -108,6 +108,8 @@ const budR = bud(1.35, 5.1)
           </g>
         </g>
       </template>
+      <!-- What an occasion adds, standing on the island. -->
+      <slot />
     </g>
   </svg>
 </template>

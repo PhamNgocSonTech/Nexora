@@ -9,7 +9,7 @@ const value = defineModel<T>({ required: true })
     <button
       v-for="o in options" :key="String(o.value)" type="button" :aria-pressed="o.value === value"
       class="rounded-md px-3.5 py-2 text-left text-sm font-medium transition-colors"
-      :class="[o.value === value ? 'bg-accent text-slate-950' : 'text-slate-300 hover:text-slate-50', code && 'font-mono']"
+      :class="[o.value === value ? 'bg-accent text-ink' : 'text-slate-300 hover:text-slate-50', code && 'font-mono']"
       @click="value = o.value"
     >
       {{ o.text }}

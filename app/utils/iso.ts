@@ -1,5 +1,6 @@
 // `lit` faces are windows and lamps: their colour follows the time of day instead of `f`.
-export type Face = { p: string; f: string; lit?: boolean }
+// `kind` lets an occasion repaint what it covers: snow on the ground and roofs, autumn in the trees.
+export type Face = { p: string; f: string; lit?: boolean; kind?: 'leaf' | 'ground' | 'roof' }
 export type P2 = [number, number]
 export type P3 = [number, number, number]
 
@@ -131,13 +132,15 @@ export function slab(outline: P2[], y: number, d: number, c: string): Face[] {
   return [...sides, poly(outline.map(([x, z]): P3 => [x, y + d, z]), shade(c, 0.82))]
 }
 
+export const kind = (k: Face['kind'], faces: Face[]): Face[] => faces.map((f) => ({ ...f, kind: k }))
+
 export const pyramid = (x: number, y: number, z: number, w: number, d: number, h: number, c: string) =>
   loft([[x, y], [x + w, y], [x + w, y + d], [x, y + d]], z, h, c, 0)
 
 export const tree = (x: number, y: number, s: number, c: string): Face[] => [
   ...box(x - 0.09, y - 0.09, 0, 0.18, 0.18, 0.4 * s, '#7c5a43'),
-  ...loft(circle(x, y, 0.62 * s, 8), 0.35 * s, 1.1 * s, c, 0),
-  ...loft(circle(x, y, 0.48 * s, 8), 0.95 * s, 1 * s, shade(c, 1.12), 0),
+  ...kind('leaf', loft(circle(x, y, 0.62 * s, 8), 0.35 * s, 1.1 * s, c, 0)),
+  ...kind('leaf', loft(circle(x, y, 0.48 * s, 8), 0.95 * s, 1 * s, shade(c, 1.12), 0)),
 ]
 
 export const lit = (faces: Face[]): Face[] => faces.map((f) => ({ ...f, lit: true }))

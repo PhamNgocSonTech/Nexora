@@ -30,7 +30,7 @@ const READINGS = [
 
 <template>
   <div>
-    <section class="relative overflow-hidden bg-[#0d0b2b]">
+    <section class="dark-scene relative overflow-hidden bg-[#0d0b2b]">
       <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full" aria-hidden="true">
         <circle cx="1040" cy="520" r="430" fill="#17124f" />
         <circle cx="1120" cy="600" r="330" fill="#231a78" />
@@ -51,7 +51,7 @@ const READINGS = [
       <ul class="mt-10 grid gap-12 sm:grid-cols-3">
         <li v-for="r in READINGS" :key="r.title">
           <svg v-if="r.path" viewBox="0 0 88 64" fill="none" class="w-44" aria-hidden="true">
-            <path :d="LOOP" stroke="#1e293b" stroke-width="15" />
+            <path :d="LOOP" stroke="rgb(var(--slate-800))" stroke-width="15" />
             <path :d="r.path" :stroke="r.color" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <BrandMark v-else class="w-44" />
@@ -64,10 +64,10 @@ const READINGS = [
     <section class="container-page pt-24">
       <h2 class="text-3xl font-semibold tracking-display text-slate-50">Logo mẹ</h2>
       <div class="mt-8 grid gap-4 sm:grid-cols-2">
-        <div class="flex h-52 items-center justify-center rounded-2xl bg-slate-50 text-4xl text-[#0d0b2b]">
+        <div class="flex h-52 items-center justify-center rounded-2xl bg-[#f8fafc] text-4xl text-[#0d0b2b]">
           <BrandLogo />
         </div>
-        <div class="flex h-52 items-center justify-center rounded-2xl bg-slate-900 text-4xl text-slate-50">
+        <div class="dark-scene flex h-52 items-center justify-center rounded-2xl bg-slate-900 text-4xl text-slate-50">
           <BrandLogo mono />
         </div>
         <div class="flex h-52 items-center justify-center gap-8 rounded-2xl bg-[#e9e6ff] sm:col-span-2 sm:gap-14">
@@ -88,14 +88,14 @@ const READINGS = [
       </p>
       <ul class="mt-8 divide-y divide-slate-800/80 border-y border-slate-800/80">
         <li v-for="p in PRODUCTS" :key="p.key" class="grid sm:grid-cols-2">
-          <div class="flex h-36 items-center px-2 text-3xl text-slate-50 sm:px-6 lg:px-8 lg:text-4xl">
+          <div class="dark-scene flex h-36 items-center bg-slate-950 px-2 text-3xl text-slate-50 sm:px-6 lg:px-8 lg:text-4xl">
             <BrandLogo :product="p" />
           </div>
           <div
-            class="flex h-36 items-center justify-between gap-4 bg-slate-50 px-6 text-3xl text-[#0d0b2b] sm:px-6 lg:px-8 lg:text-4xl"
+            class="flex h-36 items-center justify-between gap-4 bg-[#f8fafc] px-6 text-3xl text-[#0d0b2b] sm:px-6 lg:px-8 lg:text-4xl"
           >
             <BrandLogo :product="p" on-light />
-            <code class="hidden font-mono text-xs text-slate-600 lg:block">{{ p.color }}</code>
+            <code class="hidden font-mono text-xs text-[#475569] lg:block">{{ p.color }}</code>
           </div>
         </li>
       </ul>

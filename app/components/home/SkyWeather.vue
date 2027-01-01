@@ -42,7 +42,8 @@ defineProps<{ kind: Weather['kind'] }>()
 }
 .weather .shadow {
   inset: auto;
-  background: radial-gradient(closest-side, rgb(3 8 24 / 0.34) 30%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(3 8 24 / 0.34) 30%, transparent 96%);
   animation: pass 70s linear infinite;
 }
 .weather .a {
@@ -76,6 +77,23 @@ defineProps<{ kind: Weather['kind'] }>()
   background: #e0e7ff;
   opacity: 0;
   animation: flash 11s linear infinite;
+}
+/* On the light sea clouds only dim the water, and rain has to be darker than it. */
+.light .gloom {
+  background: rgb(71 100 140);
+  opacity: 0.08;
+}
+.light .rain .gloom {
+  opacity: 0.16;
+}
+.light .storm .gloom {
+  opacity: 0.28;
+}
+.light .weather .shadow {
+  background: radial-gradient(closest-side, rgb(50 84 130 / 0.16) 30%, transparent 96%);
+}
+.light .weather span.rain {
+  filter: brightness(0.55);
 }
 @keyframes pass {
   to { transform: translateX(260vw); }

@@ -4,6 +4,8 @@ import { NuxtLink } from '#components'
 type LatestPost = { id: string; slug: string; title: string; excerpt: string | null; readingTime: number | null; publishedAt: string | null }
 
 const sky = useSky()
+const { season } = useSeason()
+const { festive } = useAppearance()
 const harbor = useHarbor()
 const { data: world } = await useFetch<World>('/api/world')
 const { data: eras } = await useFetch<Era[]>('/api/timeline')
@@ -41,9 +43,10 @@ useHead({
 
 <template>
   <div class="overflow-x-clip">
-    <div class="sea relative overflow-hidden" :data-sky="sky">
+    <div class="sea home-sea relative overflow-hidden" :data-sky="sky">
       <div class="waves" aria-hidden="true" />
       <HomeSkyWeather v-if="weather" :kind="weather.kind" />
+      <LazySeasonSky v-if="season && festive" :season="season.key" />
       <section
         class="container-page relative grid items-center gap-10 py-12 lg:min-h-[calc(100svh-3.5rem)] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-4 lg:py-6"
       >
@@ -58,7 +61,7 @@ useHead({
           <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
             <NuxtLink
               to="/portfolio"
-              class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi"
+              class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-accent-hover"
             >
               Xem portfolio
               <Icon name="lucide:arrow-right" class="h-4 w-4" />
@@ -80,7 +83,7 @@ useHead({
           <HomeHelm :harbor="harbor" :away="!present" class="mt-8" @dock="islands?.visit($event)" />
         </div>
 
-        <HomeArchipelago ref="islands" :world="world" :harbor="harbor" :eras="eras" :step="step" class="z-10 lg:max-w-[calc((100svh-13rem)*1.034)] min-[1440px]:w-[111%]" @depart="departing = true" />
+        <HomeArchipelago ref="islands" :world="world" :harbor="harbor" :eras="eras" :step="step" :season="festive ? season : null" class="z-10 lg:max-w-[calc((100svh-13rem)*1.034)] min-[1440px]:w-[111%]" @depart="departing = true" />
         <div id="letter" class="pointer-events-none absolute inset-x-5 bottom-52 z-30 flex justify-center lg:bottom-36 lg:left-[42%] lg:right-8" />
         <HomeTimeMachine v-if="eras && eras.length > 1" v-model="step" :eras="eras" :weather="weather" class="relative z-20 transition-opacity duration-300 lg:col-span-2" :class="{ 'opacity-0': departing }" />
       </section>
@@ -98,12 +101,12 @@ useHead({
           >
             <span
               class="text-xl font-semibold tracking-tight transition-colors"
-              :class="i.to ? 'text-slate-50 group-hover:text-[color:var(--c)]' : 'text-slate-400'"
+              :class="i.to ? 'text-slate-50 group-hover:text-tint' : 'text-slate-400'"
             >
               {{ i.name }}
             </span>
             <span class="order-last col-span-2 text-slate-400 sm:order-none sm:col-span-1">{{ i.tagline }}</span>
-            <span class="text-sm" :class="i.to ? 'text-[color:var(--c)]' : 'text-slate-400'">
+            <span class="text-sm" :class="i.to ? 'text-tint' : 'text-slate-400'">
               {{ STATE_LABEL[i.state] }}
             </span>
           </component>
@@ -194,19 +197,19 @@ useHead({
 
 <style scoped>
 .sea {
-  background: radial-gradient(64rem 46rem at 70% 46%, var(--sea), var(--sea-far) 78%);
+  background: radial-gradient(64rem 46rem at 70% 46%, var(--near), var(--far) 78%);
 }
 .sea::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, var(--sea-far) 34%, transparent 56%);
+  background: linear-gradient(90deg, var(--far) 34%, transparent 56%);
   pointer-events: none;
 }
 @media (max-width: 1023px) {
   .sea::before {
-    background: linear-gradient(var(--sea-far) 34%, transparent 52%);
+    background: linear-gradient(var(--far) 34%, transparent 52%);
   }
 }
 .sea::after {
@@ -215,7 +218,7 @@ useHead({
   inset: auto 0 0;
   z-index: 2;
   height: 9rem;
-  background: linear-gradient(transparent, rgb(2 6 23));
+  background: linear-gradient(transparent, rgb(var(--slate-950)));
   pointer-events: none;
 }
 </style>

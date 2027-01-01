@@ -23,7 +23,7 @@ useSeoMeta({
       <div>
         <h2 class="text-4xl font-semibold tracking-display text-slate-50">{{ t.name }}</h2>
         <p class="mt-4 leading-relaxed text-slate-300">{{ t.intro }}</p>
-        <NuxtLink :to="`/learn/${t.id}`" class="mt-6 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi">
+        <NuxtLink :to="`/learn/${t.id}`" class="mt-6 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-accent-hover">
           Học {{ t.name }} <Icon name="lucide:arrow-right" class="h-4 w-4" />
         </NuxtLink>
       </div>

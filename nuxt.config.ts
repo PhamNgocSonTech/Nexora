@@ -23,12 +23,16 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/main.css', '~/assets/css/seasons.css'],
 
   runtimeConfig: {
     // The address people type, e.g. https://example.com. Empty means: whatever this request came to.
-    public: { siteUrl: '' },
+    // `preview` turns on /admin/seasons and the `?season=` and `?theme=` addresses, for whoever builds the site:
+    // always in dev, and in a local build with NUXT_PUBLIC_PREVIEW=true. Never set it on the real site.
+    public: { siteUrl: '', preview: false },
   },
+
+  $development: { runtimeConfig: { public: { preview: true } } },
 
   // Lets TypeScript find a part of Nuxt's own head library that app/plugins/share.ts uses.
   typescript: { hoist: ['@unhead/vue/plugins'] },
@@ -58,10 +62,9 @@ export default defineNuxtConfig({
   app: {
     viewTransition: { enabled: false },
     head: {
-      htmlAttrs: { lang: 'vi', class: 'dark' },
+      htmlAttrs: { lang: 'vi' },
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#020617' },
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     },

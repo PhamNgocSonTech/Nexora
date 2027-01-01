@@ -28,7 +28,7 @@ const path = computed(() => (four.value && item.value.moves ? 'app/' : '') + ite
       <button
         v-for="v in [false, true]" :key="String(v)" type="button" :aria-pressed="four === v"
         class="rounded-md px-4 py-2 text-sm font-medium transition-colors"
-        :class="four === v ? 'bg-accent text-slate-950' : 'text-slate-300 hover:text-slate-50'"
+        :class="four === v ? 'bg-accent text-ink' : 'text-slate-300 hover:text-slate-50'"
         @click="four = v"
       >
         {{ v ? 'Nuxt 4' : 'Nuxt 3' }}

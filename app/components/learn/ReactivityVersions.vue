@@ -53,7 +53,7 @@ const verdict = computed(() =>
     <div class="mt-5 flex flex-wrap gap-3">
       <button
         v-for="a in ACTIONS" :key="a.target" type="button"
-        class="rounded-lg bg-accent px-4 py-2.5 font-mono text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi"
+        class="rounded-lg bg-accent px-4 py-2.5 font-mono text-sm font-medium text-ink transition-colors hover:bg-accent-hover"
         @click="run(a)"
       >
         {{ a.target }} = '{{ a.next(data[1]!) }}'

@@ -1,0 +1,211 @@
+/* Colours and movement of each occasion. `data-season` is on <html> only while its decorations show,
+   so an ordinary day, or a visitor who turned them off, gets none of this. */
+
+/* ---- the colour of each occasion, used by the badge ---- */
+[data-occasion='newyear'] { --season: #fbbf24; }
+[data-occasion='tet'] { --season: #f87171; }
+[data-occasion='midautumn'],
+[data-occasion='halloween'] { --season: #fb923c; }
+[data-occasion='christmas'] { --season: #4ade80; }
+[data-occasion='worldcup'] { --season: #facc15; }
+[data-occasion='euro'] { --season: #60a5fa; }
+[data-occasion='olympic'] { --season: #2dd4bf; }
+
+/* ---- the footer: its ground, its three waves, its words ---- */
+:root {
+  --foot: #0d0b2b;
+  --wave-1: #15114a;
+  --wave-2: #20186e;
+  --wave-3: #33259a;
+  --foot-text: #fff;
+  --foot-soft: #c7d2fe;
+}
+.light { --foot: #ece9ff; --wave-1: #dcd5ff; --wave-2: #c3b8ff; --wave-3: #a393ff; --foot-text: #1c1650; --foot-soft: #463f82; }
+[data-season='newyear'] { --foot: #170b36; --wave-1: #2a1260; --wave-2: #47198f; --wave-3: #7a2bc4; }
+[data-season='tet'] { --foot: #3a0a16; --wave-1: #5c0f1e; --wave-2: #861726; --wave-3: #b9232c; --foot-soft: #ffd9d0; }
+[data-season='midautumn'] { --foot: #0f1040; --wave-1: #1d1b69; --wave-2: #3a2a92; --wave-3: #8a4b86; --foot-soft: #dcd7ff; }
+[data-season='halloween'] { --foot: #1b0b2e; --wave-1: #35124f; --wave-2: #5a1d6e; --wave-3: #a84816; --foot-soft: #ecd6ff; }
+[data-season='christmas'] { --foot: #06281f; --wave-1: #0b3f30; --wave-2: #126048; --wave-3: #1a7a57; --foot-soft: #cdf3e2; }
+[data-season='worldcup'] { --foot: #062a19; --wave-1: #0c4427; --wave-2: #14683a; --wave-3: #1b8143; --foot-soft: #cff5dc; }
+[data-season='euro'] { --foot: #081341; --wave-1: #0f2268; --wave-2: #1a389c; --wave-3: #2d5ce0; --foot-soft: #cfe0ff; }
+[data-season='olympic'] { --foot: #04262b; --wave-1: #073f45; --wave-2: #0c6468; --wave-3: #b8431f; --foot-soft: #c9f5f0; }
+.light[data-season='newyear'] { --foot: #f4eaff; --wave-1: #e7d3ff; --wave-2: #d3b0ff; --wave-3: #b985fb; --foot-text: #1c1650; --foot-soft: #553680; }
+.light[data-season='tet'] { --foot: #ffe7df; --wave-1: #ffcfc4; --wave-2: #ffa99b; --wave-3: #f9776d; --foot-text: #4a0a14; --foot-soft: #7c2a2c; }
+.light[data-season='midautumn'] { --foot: #fff0cf; --wave-1: #ffe0a3; --wave-2: #ffc776; --wave-3: #fba65a; --foot-text: #3a1c52; --foot-soft: #6a4560; }
+.light[data-season='halloween'] { --foot: #ffe9d6; --wave-1: #ffd0ab; --wave-2: #fdae78; --wave-3: #c99bef; --foot-text: #35124f; --foot-soft: #643a6e; }
+.light[data-season='christmas'] { --foot: #dff5ea; --wave-1: #bfe9d5; --wave-2: #92d8b6; --wave-3: #5fc296; --foot-text: #06382a; --foot-soft: #24604a; }
+.light[data-season='worldcup'] { --foot: #def7e4; --wave-1: #bbedc8; --wave-2: #8fdda4; --wave-3: #5bc77c; --foot-text: #073d20; --foot-soft: #246440; }
+.light[data-season='euro'] { --foot: #e1ebff; --wave-1: #c4d7ff; --wave-2: #9fbeff; --wave-3: #75a0fb; --foot-text: #0c1e5c; --foot-soft: #33477f; }
+.light[data-season='olympic'] { --foot: #d9f6f2; --wave-1: #b2ebe4; --wave-2: #82dbd2; --wave-3: #f7a07c; --foot-text: #063a3c; --foot-soft: #24615f; }
+
+/* ---- a breath of the same colour over a light page ---- */
+.light[data-season='newyear'] { --slate-950: 252 250 255; }
+.light[data-season='tet'] { --slate-950: 255 249 244; }
+.light[data-season='midautumn'] { --slate-950: 255 251 240; }
+.light[data-season='halloween'] { --slate-950: 254 249 245; }
+.light[data-season='christmas'] { --slate-950: 246 252 249; }
+.light[data-season='worldcup'] { --slate-950: 247 253 248; }
+.light[data-season='euro'] { --slate-950: 247 250 255; }
+.light[data-season='olympic'] { --slate-950: 245 253 252; }
+
+/* ---- the sea of the front page ---- */
+.home-sea {
+  --tint-sea: transparent;
+  --tint-amount: 0%;
+  --near: color-mix(in oklab, var(--sea), var(--tint-sea) var(--tint-amount));
+  --far: color-mix(in oklab, var(--sea-far), var(--tint-sea) calc(var(--tint-amount) * 0.34));
+}
+.light .home-sea {
+  --near: color-mix(in oklab, var(--sea), var(--tint-sea) calc(var(--tint-amount) * 0.5));
+  --far: color-mix(in oklab, var(--sea-far), var(--tint-sea) calc(var(--tint-amount) * 0.14));
+}
+.light .home-sea .waves { opacity: 0.6; }
+.light .home-sea[data-sky] { --foam: #fff; --wave: #fff; }
+.light .home-sea[data-sky='day'] { --sea: #5fd0e6; --sea-far: #d3f3fa; --shelf: #b8f7f0; --amb-amt: 0%; }
+.light .home-sea[data-sky='dusk'] { --sea: #ff9f86; --sea-far: #ffe6d8; --shelf: #ffd3ae; --amb-amt: 6%; --glow: 0.35; }
+.light .home-sea[data-sky='night'] { --sea: #7f97e6; --sea-far: #dfe6fc; --shelf: #b9d2ff; --amb: #4a55a8; --amb-amt: 12%; --glow: 0.55; --beam: 0.5; }
+
+[data-season='newyear'] .home-sea { --tint-sea: #7c3aed; --tint-amount: 34%; }
+[data-season='midautumn'] .home-sea { --tint-sea: #3b2fb0; --tint-amount: 38%; }
+[data-season='halloween'] .home-sea { --tint-sea: #6d1fa8; --tint-amount: 58%; }
+[data-season='christmas'] .home-sea { --tint-sea: #4fb6e8; --tint-amount: 26%; }
+[data-season='euro'] .home-sea { --tint-sea: #2145e6; --tint-amount: 58%; }
+/* Too far from blue for a tint. */
+[data-season='tet'] .home-sea[data-sky='night'] { --sea: #6a1740; --sea-far: #210919; --shelf: #d9708a; --foam: #ffd3c4; --wave: #f0a0a8; }
+[data-season='tet'] .home-sea[data-sky='dusk'] { --sea: #c44a4a; --sea-far: #431326; --shelf: #ffb08c; }
+[data-season='tet'] .home-sea[data-sky='day'] { --sea: #c9434f; --sea-far: #651a31; --shelf: #ffb3a0; --foam: #fff1e8; --wave: #ffd9cf; }
+.light[data-season='tet'] .home-sea[data-sky] { --sea: #ffab94; --sea-far: #ffebe0; --shelf: #ffe0cf; }
+.light[data-season='tet'] .home-sea[data-sky='night'] { --sea: #e58fa8; --sea-far: #fbe3e8; --shelf: #ffd6dc; }
+[data-season='worldcup'] .home-sea[data-sky='night'] { --sea: #12683b; --sea-far: #041a0f; --shelf: #6ee7a0; }
+[data-season='worldcup'] .home-sea[data-sky='dusk'] { --sea: #3d8f4c; --sea-far: #12361f; }
+[data-season='worldcup'] .home-sea[data-sky='day'] { --sea: #1c9f5c; --sea-far: #084a2d; --shelf: #a7f3c0; }
+.light[data-season='worldcup'] .home-sea[data-sky] { --sea: #8ee2a6; --sea-far: #e4f8e9; --shelf: #d5f9df; }
+[data-season='olympic'] .home-sea[data-sky='night'] { --sea: #0a646c; --sea-far: #03191e; }
+[data-season='olympic'] .home-sea[data-sky='day'] { --sea: #10a5a6; --sea-far: #064a52; }
+.light[data-season='olympic'] .home-sea[data-sky] { --sea: #6fe0d4; --sea-far: #dcf8f4; }
+
+/* ---- drawings from seasonArt.ts ---- */
+.tone {
+  --paint: color-mix(in oklab, var(--f), var(--amb) var(--amb-amt));
+  fill: var(--paint);
+  stroke: var(--paint);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+.tone.soft { --paint: color-mix(in oklab, var(--f), var(--amb) calc(var(--amb-amt) * 0.25)); }
+.bright {
+  fill: var(--f);
+  stroke: var(--f);
+  stroke-width: 0.4;
+  stroke-linejoin: round;
+}
+.halo { opacity: calc(0.03 + var(--glow, 0.5) * 0.15); }
+.season-deco,
+.cords { pointer-events: none; }
+.season-deco * { pointer-events: none; }
+.cords .halo { display: none; }
+
+/* What an occasion repaints on the islands. */
+[data-season='christmas'] .season-isle .face.ground { --f: #e9f3fb !important; }
+[data-season='christmas'] .season-isle .face.leaf { --paint: color-mix(in oklab, var(--f), #fff 50%); }
+[data-season='christmas'] .season-isle .face.roof { --paint: color-mix(in oklab, color-mix(in oklab, var(--f), #fff 66%), var(--amb) var(--amb-amt)); }
+[data-season='halloween'] .season-isle .face.leaf { --paint: color-mix(in oklab, color-mix(in oklab, var(--f), #e8741e 82%), var(--amb) var(--amb-amt)); }
+
+/* Around the islands. */
+.fireworks { position: absolute; inset: 0; }
+.home-sea[data-sky='day'] .fireworks { display: none; }
+.burst {
+  position: absolute;
+  translate: -50% -50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 3.4;
+  animation: burst 4s var(--d) cubic-bezier(0.16, 1, 0.3, 1) infinite backwards;
+}
+/* Pale rays would vanish on the light sea. */
+.light .burst { stroke: color-mix(in oklab, currentColor, #000 22%); stroke-width: 4; }
+.bunting { position: absolute; right: 0; top: 0; width: 59%; height: 84px; }
+.moon { position: absolute; right: 1%; top: 1%; width: min(25vw, 300px); }
+.petals,
+.snowfall { position: absolute; inset: 0 0 0 41%; }
+.snowfall { overflow: hidden; }
+.snow { position: absolute; }
+.petals i {
+  position: absolute;
+  top: -20px;
+  width: 15px;
+  scale: var(--z);
+  animation: petal var(--t) var(--d) linear infinite;
+}
+.petals svg { display: block; width: 100%; }
+/* One tile larger than its box and sliding by one tile, like the rain. */
+.snow {
+  inset: -220px 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='220' fill='%23fff'%3E%3Ccircle cx='22' cy='30' r='2.6'/%3E%3Ccircle cx='96' cy='74' r='1.8'/%3E%3Ccircle cx='164' cy='22' r='2.2'/%3E%3Ccircle cx='58' cy='128' r='2.1'/%3E%3Ccircle cx='140' cy='150' r='2.9'/%3E%3Ccircle cx='186' cy='104' r='1.6'/%3E%3Ccircle cx='18' cy='190' r='1.9'/%3E%3Ccircle cx='108' cy='204' r='2.3'/%3E%3C/svg%3E") 0 0 / 200px 220px;
+  opacity: 0.9;
+  animation: snow 9s linear infinite;
+}
+.snow.near { inset: -330px 0 0; background-size: 300px 330px; animation: snow-near 8s linear infinite; }
+.bat {
+  position: absolute;
+  width: 42px;
+  color: #8573cf;
+  scale: var(--z);
+  animation: bat 5s var(--d) ease-in-out infinite alternate;
+}
+.light .bat { color: #4c3391; }
+.afloat { position: absolute; width: 38px; overflow: visible; animation: afloat 4s var(--d) ease-in-out infinite alternate; }
+.sway { animation: sway 3.6s calc(var(--n, 0) * -0.8s) ease-in-out infinite alternate; }
+
+/* The moon has that corner to itself. */
+:is([data-season='halloween'], [data-season='midautumn']) :is(.drop-2, .drop-3) { display: none; }
+
+@keyframes burst {
+  0% { transform: scale(0.1); opacity: 0; }
+  8% { opacity: 1; }
+  45% { transform: scale(1); opacity: 1; }
+  80%, 100% { transform: scale(1.06); opacity: 0; }
+}
+@keyframes petal {
+  to { transform: translate(var(--x), 110vh) rotate(420deg); }
+}
+@keyframes snow {
+  to { transform: translateY(220px); }
+}
+@keyframes snow-near {
+  to { transform: translateY(330px); }
+}
+@keyframes bat {
+  to { transform: translate(-46px, 20px) rotate(-7deg); }
+}
+@keyframes afloat {
+  from { transform: translateY(-2px); }
+  to { transform: translateY(4px); }
+}
+@keyframes sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+@media (max-width: 1023px) {
+  .fireworks { inset: 50% 0 auto; aspect-ratio: 10 / 7; }
+  .moon { top: 38%; width: 34vw; }
+  .petals,
+  .snowfall { inset: 44% 0 0; }
+  .petals i:nth-child(2n) { display: none; }
+}
+@media (max-width: 767px) {
+  .bunting { width: 100%; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .burst,
+  .petals i,
+  .snow,
+  .snow.near,
+  .bat,
+  .afloat,
+  .sway { animation: none; }
+}
+@media print {
+  .season-sky { display: none; }
+}

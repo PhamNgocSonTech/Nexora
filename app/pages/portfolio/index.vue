@@ -53,7 +53,7 @@ useHead({
         <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <NuxtLink
             to="/cv"
-            class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi"
+            class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-accent-hover"
           >
             <Icon name="lucide:file-text" class="h-4 w-4" />
             Xem CV
@@ -106,7 +106,7 @@ useHead({
             replace
             :aria-current="filter === f.value ? 'true' : undefined"
             class="rounded-lg px-3 py-2 text-sm sm:px-3.5 font-medium transition-colors"
-            :class="filter === f.value ? 'bg-accent text-slate-950' : 'text-slate-300 hover:text-slate-50'"
+            :class="filter === f.value ? 'bg-accent text-ink' : 'text-slate-300 hover:text-slate-50'"
           >
             {{ f.label }}
             <span class="tabular ml-1 opacity-75">{{ filterItems(items, f.value).length }}</span>
@@ -161,7 +161,7 @@ useHead({
     </section>
 
     <section class="container-page pt-32">
-      <div class="contact rounded-[1.75rem] px-6 py-14 sm:px-12 sm:py-20">
+      <div class="contact dark-scene rounded-[1.75rem] px-6 py-14 sm:px-12 sm:py-20">
         <h2 class="max-w-[18ch] text-3xl font-semibold tracking-display text-slate-50 sm:text-5xl">
           Có việc phù hợp? Viết cho tôi nhé.
         </h2>
