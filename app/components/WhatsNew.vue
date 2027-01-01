@@ -53,6 +53,23 @@ const panel = useTemplateRef<HTMLElement>('panel')
 const route = useRoute()
 watch(() => route.fullPath, () => panel.value?.hidePopover?.())
 
+// Says its name for a moment on the first page of a visit, then shrinks to the icon.
+const hello = ref(false)
+let quiet: ReturnType<typeof setTimeout> | undefined
+onMounted(() => {
+  if (sessionStorage.getItem('nexora-hello')) return
+  sessionStorage.setItem('nexora-hello', '1')
+  hello.value = true
+  quiet = setTimeout(() => (hello.value = false), 7000)
+})
+onBeforeUnmount(() => clearTimeout(quiet))
+
+const { y } = useWindowScroll()
+const away = ref(false)
+watch(y, (now, before) => {
+  if (Math.abs(now - before) > 4) away.value = now > before && now > 120
+})
+
 const tabs = useTemplateRef<HTMLElement>('tabs')
 function swap() {
   tab.value = tab.value === 'new' ? 'soon' : 'new'
@@ -66,10 +83,11 @@ const reload = () => location.reload()
 
 <template>
   <div class="print:hidden">
-    <!-- Beside the page where there is a margin for it. Narrower screens have the same button in the footer. -->
-    <button type="button" popovertarget="whats-new" class="edge" :aria-label="`Nexora bản ${CURRENT.n}, xem có gì mới`">
-      <Icon name="lucide:sparkles" class="h-4 w-4 shrink-0" /><span class="edge-text">Bản {{ CURRENT.n }}</span>
-      <span v-if="unread" class="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-slate-950 bg-accent" />
+    <!-- In the margin where there is one. On narrower screens it steps aside while scrolling down. -->
+    <button type="button" popovertarget="whats-new" class="edge" :class="{ hello, away }" :aria-label="`Có gì mới, Nexora bản ${CURRENT.n}`" @focus="away = false">
+      <Icon name="lucide:sparkles" class="h-5 w-5 shrink-0 text-accent-hi" />
+      <span class="edge-text"><span>Có gì mới</span></span>
+      <span v-if="unread" class="tabular absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-semibold text-slate-950">{{ CURRENT.n - seen }}</span>
     </button>
 
     <section id="whats-new" ref="panel" popover="auto" aria-label="Nexora có gì mới" class="panel" @toggle="onToggle">
@@ -153,36 +171,51 @@ const reload = () => location.reload()
 <style scoped>
 .edge {
   position: fixed;
-  bottom: 1rem;
+  bottom: 0.875rem;
   left: 0.875rem;
   z-index: 40;
-  display: none;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem;
-  border-radius: 0.75rem;
+  padding: 0.6875rem;
+  border: 1px solid #475569;
+  border-radius: 0.875rem;
   background: #0f172a;
-  color: #e2e8f0;
+  color: #f1f5f9;
   font-size: 0.875rem;
   font-weight: 500;
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
-  transition: background-color 0.2s, color 0.2s;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.45);
+  transition: background-color 0.2s, border-color 0.2s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
 }
 .edge:hover {
+  border-color: #94a3b8;
   background: #1e293b;
-  color: #f8fafc;
 }
+/* Opens to its name by animating the column, so the width follows the words. */
 .edge-text {
-  display: none;
+  display: grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
-@media (min-width: 1280px) {
-  .edge {
-    display: inline-flex;
+.edge-text > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-indent: 0.5rem;
+}
+.hello .edge-text,
+.edge:hover .edge-text,
+.edge:focus-visible .edge-text {
+  grid-template-columns: 1fr;
+}
+@media (max-width: 1279.98px) {
+  .edge.away {
+    transform: translateY(5rem);
+    opacity: 0;
+    pointer-events: none;
   }
 }
 @media (min-width: 1440px) {
   .edge-text {
-    display: inline;
+    grid-template-columns: 1fr;
   }
 }
 .panel {
@@ -407,6 +440,10 @@ const reload = () => location.reload()
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .edge,
+  .edge-text {
+    transition: none;
+  }
   .art,
   .panel:popover-open,
   .notice {

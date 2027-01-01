@@ -70,7 +70,7 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 ## Có gì mới
 - Mỗi PR thêm một mục ở đầu `shared/utils/releases.ts`, viết cho người xem trang, không dùng từ của commit. Chia vào `added` (Mới), `better` (Cải thiện), `fixed` (Sửa lỗi), và chọn `island` là đảo thay đổi nhiều nhất. Trang web và README cùng đọc từ đây.
 - `SOON` chỉ ghi việc đã chốt, xong thì xóa khỏi danh sách.
-- Nút nằm ở lề trái dưới từ 1280px trở lên, hẹp hơn thì ở cuối trang. Báo bản mới bằng thanh nhỏ, không chặn màn hình, không tự tải lại khi khách đang xem.
+- Nút nằm ở góc trái dưới trên mọi màn hình: từ 1440px có chữ, hẹp hơn chỉ còn icon (mở chữ vài giây ở lượt ghé đầu), dưới 1280px thì ẩn khi cuộn xuống để không che nội dung. Báo bản mới bằng thanh nhỏ, không chặn màn hình, không tự tải lại khi khách đang xem.
 
 ## Academy (`/learn`)
 - Thêm chủ đề mới (React, CSS...): viết một file trong `server/learn/tracks/`, thêm một dòng ở `server/learn/index.ts`. Trang, mục lục và trang chủ của Academy tự có. Cần nguồn mới thì thêm ở `sources.ts`.
