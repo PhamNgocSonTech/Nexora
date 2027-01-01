@@ -21,8 +21,10 @@
     "db:seed:portfolio": "node --import=tsx server/db/seed.ts",
     "db:seed:blog": "node --import=tsx server/db/seed-blog.ts",
     "cv:check": "node --import=tsx scripts/cv-check.ts",
+    "readme": "node --import=tsx scripts/readme.ts",
+    "readme:check": "node --import=tsx scripts/readme.ts --check",
     "db:studio": "drizzle-kit studio",
-    "dev:up": "pnpm db:up && pnpm db:wait && pnpm db:push && pnpm db:seed && pnpm dev",
+    "dev:up": "pnpm readme && pnpm db:up && pnpm db:wait && pnpm db:push && pnpm db:seed && pnpm dev",
     "dev:down": "pnpm db:down",
     "dev:reset": "docker compose -f docker-compose.dev.yml down -v && pnpm dev:up"
   },

@@ -1,4 +1,4 @@
-import { type Rank } from '#shared/utils/timeline'
+import type { Rank } from '#shared/utils/timeline'
 import {
   blob, box, circle, cyl, floor, lamp, lit, loft, palm, poly, pyramid, roundRect, scale, shade, slab, tree, wallL, wallR, worker,
   type Face, type P2,
