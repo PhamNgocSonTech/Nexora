@@ -208,7 +208,16 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 - [x] Bấm Playground thì khối đổ rồi được xếp lại; nắp hộp Buddio ở trang chủ đóng mở được
 - [x] Đảo Học (trường học) bên phải mở `/learn`; đảo Nexora ở giữa mở `/how-it-works`; menu bỏ Home, thêm Học
 - [x] Sửa khoảng cách giữa các đoạn văn, blog cũng bị
-- [ ] `.env.example` còn ghi `NUXT_SESSION_PASSWORD`; nuxt-auth-utils 0.6.2 đã đổi sang `NUXT_APP_SECRET`
+- [x] `.env.example` còn ghi `NUXT_SESSION_PASSWORD`; nuxt-auth-utils 0.6.2 đã đổi sang `NUXT_APP_SECRET`
+
+## 2026-12-31 — README tự cập nhật (branch `feat/readme`)
+
+- [x] README thật thay bản mẫu của Nuxt, có ảnh quần đảo và phòng tranh
+- [x] `pnpm readme`: lấy danh sách đảo, công nghệ, lệnh, dự án, bài viết từ code; tự chạy đầu `pnpm dev:up`
+- [x] CI báo lỗi nếu README chưa khớp với code (`pnpm readme:check`)
+- [x] Bài blog mẫu tách sang `server/db/blog-data.ts`
+- [x] `.env.example`: đúng mật khẩu database, đổi sang `NUXT_APP_SECRET`
+- [ ] Ảnh xem trước khi gửi link
 
 **Tồn đọng:**
 - [ ] Đua thuyền: Sơn không ưu tiên, thấy giống tính năng phụ thêm
