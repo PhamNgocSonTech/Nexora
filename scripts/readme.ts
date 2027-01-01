@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { CORE, ISLANDS, STATE_LABEL } from '../app/utils/islands'
 import { POST_SEEDS } from '../server/db/blog-data'
+import { RELEASES, SOON, releaseDate } from '../shared/utils/releases'
 import { PORTFOLIO } from '../server/db/portfolio-data'
 
 const FILE = 'README.md'
@@ -84,6 +85,11 @@ function posts() {
     .join('\n')
 }
 
+function news() {
+  const recent = RELEASES.slice(0, 5).map((r) => `- **Bản ${r.n}, ${releaseDate(r)}: ${r.title}.** ${r.changes.join(' ')}`)
+  return `${recent.join('\n')}\n\nSắp có: ${SOON.map((s) => s.title.charAt(0).toLowerCase() + s.title.slice(1)).join('; ')}.`
+}
+
 function scripts() {
   const known = Object.keys(SCRIPTS).filter((s) => pkg.scripts[s])
   const fresh = Object.keys(pkg.scripts).filter((s) => !SCRIPTS[s] && !QUIET.includes(s))
@@ -93,7 +99,7 @@ function scripts() {
 const raw = readFileSync(FILE, 'utf8')
 const before = raw.replace(/\r\n/g, '\n')
 let after = before
-for (const [name, make] of Object.entries({ islands, stack, projects, posts, scripts })) {
+for (const [name, make] of Object.entries({ islands, news, stack, projects, posts, scripts })) {
   const block = new RegExp(`(<!-- auto:${name} -->\\n)[\\s\\S]*?(<!-- /auto:${name} -->)`)
   if (!block.test(after)) {
     console.error(`README.md thiếu cặp dấu auto:${name}.`)

@@ -36,7 +36,11 @@ export default defineNuxtConfig({
   },
 
   // Only the pages that ask for it (`viewTransition` in definePageMeta) move into one another.
-  experimental: { viewTransition: true },
+  experimental: {
+    viewTransition: true,
+    // Open tabs hear about a deploy within a minute. The file they ask for is tiny and static.
+    checkOutdatedBuildInterval: 60_000,
+  },
 
   app: {
     viewTransition: { enabled: false },

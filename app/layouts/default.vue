@@ -59,6 +59,7 @@ const product = computed(() => productOf(section.value))
           <NuxtLink to="/learn" class="underline-offset-4 hover:underline">Academy</NuxtLink>
           <NuxtLink to="/how-it-works" class="underline-offset-4 hover:underline">Nexora chạy thế nào</NuxtLink>
           <NuxtLink to="/portfolio/buddio" class="underline-offset-4 hover:underline">Buddio</NuxtLink>
+          <button type="button" popovertarget="whats-new" class="underline-offset-4 hover:underline">Có gì mới (bản {{ CURRENT.n }})</button>
           <NuxtLink to="/brand" class="underline-offset-4 hover:underline">Thương hiệu</NuxtLink>
           <a
             href="https://github.com/PhamNgocSonTech"
@@ -71,5 +72,6 @@ const product = computed(() => productOf(section.value))
         </nav>
       </div>
     </footer>
+    <WhatsNew />
   </div>
 </template>

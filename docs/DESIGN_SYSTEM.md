@@ -67,6 +67,11 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Không đưa số điện thoại, ngày sinh, địa chỉ nhà lên trang hay repo.
 - `/cv` là tờ giấy trắng, chữ thật, một cột, để máy lọc hồ sơ đọc được. Không thêm hình trang trí.
 
+## Có gì mới
+- Mỗi PR thêm một mục ở đầu `shared/utils/releases.ts`, viết cho người xem trang, không dùng từ của commit. Trang web và README cùng đọc từ đây.
+- `SOON` chỉ ghi việc đã chốt, xong thì xóa khỏi danh sách.
+- Nút nằm ở lề trái dưới từ 1280px trở lên, hẹp hơn thì ở cuối trang. Báo bản mới bằng thanh nhỏ, không chặn màn hình, không tự tải lại khi khách đang xem.
+
 ## Academy (`/learn`)
 - Thêm chủ đề mới (React, CSS...): viết một file trong `server/learn/tracks/`, thêm một dòng ở `server/learn/index.ts`. Trang, mục lục và trang chủ của Academy tự có. Cần nguồn mới thì thêm ở `sources.ts`.
 - Thêm bài so sánh: một file trong `server/learn/compares/`, thêm một dòng ở `index.ts`.
