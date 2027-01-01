@@ -27,7 +27,7 @@ const TRACES: Trace[] = [
   {
     url: '/api/cv',
     asks: 'CV của tôi',
-    file: 'server/api/cv.get.ts',
+    file: 'server/api/cv/index.get.ts',
     steps: [
       { at: 'Trình duyệt', does: 'Hỏi bản CV mới nhất.' },
       { at: 'Bộ nhớ đệm', does: 'Trả bản đang có. Quá 1 phút thì đọc lại ở phía sau.' },

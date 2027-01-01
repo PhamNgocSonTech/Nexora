@@ -38,6 +38,7 @@ useHead({
   title: computed(() =>
     activeTag.value ? `#${activeTag.value} — Blog Nexora` : 'Blog — Nexora',
   ),
+  meta: [{ name: 'description', content: 'Ghi chép của Sơn khi dựng Nexora: chọn công nghệ gì, vì sao, và đánh đổi những gì.' }],
   link: [
     { rel: 'alternate', type: 'application/rss+xml', title: 'Nexora Blog RSS', href: '/blog/rss.xml' },
   ],

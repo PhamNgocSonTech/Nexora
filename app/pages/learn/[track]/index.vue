@@ -96,7 +96,7 @@ useSeoMeta({
 
                 <p v-if="c.nexora" class="mt-8 max-w-[65ch] leading-relaxed text-slate-300">
                   <strong class="font-semibold text-slate-50">Trong Nexora:</strong> {{ c.nexora.text }}
-                  <a :href="REPO + c.nexora.file" target="_blank" rel="noopener" class="text-accent-hi underline decoration-slate-600 underline-offset-4 transition-colors hover:decoration-accent-hi">Xem code</a>
+                  <a :href="REPO + c.nexora.file.split('/').map(encodeURIComponent).join('/')" target="_blank" rel="noopener" class="text-accent-hi underline decoration-slate-600 underline-offset-4 transition-colors hover:decoration-accent-hi">Xem code</a>
                 </p>
 
                 <h3 class="mt-8 text-base font-semibold text-slate-50">Đọc bản gốc</h3>
