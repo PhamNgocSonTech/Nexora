@@ -224,6 +224,7 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 - [x] Tách thành hai lộ trình: Vue trước (5 chặng, 13 chương), Nuxt sau (3 chặng, 6 chương)
 - [x] Ba bài so sánh: Vue 2 và Vue 3, Options API và Composition API, Nuxt 3 và Nuxt 4; có giống, khác, cách nâng cấp và nguồn chính thức
 - [x] Ba phần bấm thử: Vue 2 bỏ sót thay đổi nào, code của một tính năng nằm mấy chỗ, file nào dời khi lên Nuxt 4
+- [x] Đổi tên đảo Học thành Academy, cùng kiểu tên tiếng Anh với các đảo khác; địa chỉ vẫn là `/learn`
 - [x] Thêm chủ đề mới chỉ cần một file nội dung và một dòng khai báo
 - [ ] Bài tương tác đầu tiên: reactivity
 

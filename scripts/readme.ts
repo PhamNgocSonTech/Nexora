@@ -20,7 +20,7 @@ const LIBS: Record<string, [name: string, use: string]> = {
   typescript: ['TypeScript', 'Kiểu dữ liệu dùng chung từ database ra tới trang'],
   'drizzle-orm': ['Drizzle ORM', 'Cấu trúc bảng và câu truy vấn viết bằng TypeScript'],
   '@nuxtjs/tailwindcss': ['Tailwind CSS', 'Kiểu dáng'],
-  '@nuxtjs/mdc': ['Nuxt MDC', 'Đọc Markdown cho blog và trang Học, tô màu code'],
+  '@nuxtjs/mdc': ['Nuxt MDC', 'Đọc Markdown cho blog và Academy, tô màu code'],
   vitest: ['Vitest', 'Chạy test'],
 }
 

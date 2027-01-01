@@ -62,7 +62,7 @@ export const ISLANDS: Island[] = [
   },
   {
     key: 'learn',
-    name: 'Học',
+    name: 'Academy',
     tagline: 'Lộ trình Vue rồi tới Nuxt, kèm so sánh các phiên bản.',
     state: 'live',
     to: '/learn',

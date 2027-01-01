@@ -2,7 +2,7 @@
 const { data: tracks, error, refresh } = await useFetch('/api/learn')
 
 useSeoMeta({
-  title: 'Học lập trình web — Nexora',
+  title: 'Academy: học lập trình web — Nexora',
   description: 'Lộ trình Vue rồi tới Nuxt bằng tiếng Việt, so sánh Vue 2 với Vue 3, Options API với Composition API, Nuxt 3 với Nuxt 4. Mọi phần đều dẫn về tài liệu chính thức.',
 })
 </script>

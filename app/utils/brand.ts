@@ -34,7 +34,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     key: 'learn',
-    name: 'Học',
+    name: 'Academy',
     motto: 'Learn · Practice · Build',
     color: colorOf('learn'),
     ink: '#c2410c',
