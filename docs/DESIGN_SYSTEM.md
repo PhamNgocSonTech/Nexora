@@ -9,7 +9,7 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 
 ## Color tokens
 - Accent mặc định: **Emerald** (`emerald-500` làm chính, `emerald-400` highlight, `emerald-600` press).
-- Mỗi khu có accent riêng: Portfolio = amber, Blog = sky, Học = orange. Đặt bằng `--accent*` theo `data-section` trong `main.css`; component chỉ dùng `accent`, `accent-hi`, `accent-lo`, không ghi mã màu.
+- Mỗi khu có accent riêng: Portfolio = amber, Blog = sky, Academy = orange. Đặt bằng `--accent*` theo `data-section` trong `main.css`; component chỉ dùng `accent`, `accent-hi`, `accent-lo`, không ghi mã màu.
 - Neutral: Tailwind `slate` scale (bg `slate-950`, surface `slate-900`, border `slate-800`, text `slate-100/300/400`).
 - Semantic: success = emerald, danger = `rose-500`, warning = `amber-500`.
 
@@ -45,7 +45,7 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Thời tiết thật từ Open-Meteo, đổi nơi ở `WEATHER_PLACE` trong `shared/utils/weather.ts`. Xem trước bằng `/?weather=clear|cloud|drizzle|rain|storm`.
 - Danh ngôn trong chai (`app/utils/quotes.ts`) phải nguyên văn và có nguồn rõ ràng.
 - Mỗi khách là một thuyền buồm (`Sailboat`), khác với thuyền chở hàng của cảnh (`Boat`). Không bao giờ giả thuyền có người lái.
-- Dời hay đổi cỡ đảo thì sửa cả bản đồ biển trong `shared/utils/harbor.ts`. Khung nhìn là `VIEW` trong `iso.ts`; Nexora nằm lệch trái vì đảo Học chiếm phía phải.
+- Dời hay đổi cỡ đảo thì sửa cả bản đồ biển trong `shared/utils/harbor.ts`. Khung nhìn là `VIEW` trong `iso.ts`; Nexora nằm lệch trái vì đảo Academy chiếm phía phải.
 - Đảo giữa (Nexora) mở `/how-it-works`.
 - Mặt nào là kính hoặc đèn thì đánh dấu `lit`, còn lại tự nhuộm theo trời. Đừng ghi màu ban đêm vào hình.
 - Chuyển động phải kể gì đó về đảo (hải đăng = blog, thuyền chở hàng = các đảo nối với Nexora). Mọi vòng lặp có bản `prefers-reduced-motion` và dừng khi cuộn khỏi màn hình.
@@ -67,8 +67,11 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Không đưa số điện thoại, ngày sinh, địa chỉ nhà lên trang hay repo.
 - `/cv` là tờ giấy trắng, chữ thật, một cột, để máy lọc hồ sơ đọc được. Không thêm hình trang trí.
 
-## Lộ trình Vue và Nuxt (`/learn`)
-- Nội dung ở `server/learn/roadmap.ts`. Mỗi câu khẳng định phải có trong tài liệu chính thức ở `sources`; sửa nội dung thì đọc lại nguồn và đổi `CHECKED_ON`.
+## Academy (`/learn`)
+- Thêm chủ đề mới (React, CSS...): viết một file trong `server/learn/tracks/`, thêm một dòng ở `server/learn/index.ts`. Trang, mục lục và trang chủ của Academy tự có. Cần nguồn mới thì thêm ở `sources.ts`.
+- Thêm bài so sánh: một file trong `server/learn/compares/`, thêm một dòng ở `index.ts`.
+- Thêm phần bấm thử: một component trong `app/components/learn/`, đặt tên cho nó ở `app/utils/learnDemos.ts`, rồi điền tên đó vào `demo`. Mỗi phần chỉ giải thích một ý và phải chạy đúng như lời nói, có test đi kèm.
+- Mỗi câu khẳng định phải có trong tài liệu chính thức ở `sources`; sửa nội dung thì đọc lại nguồn và đổi `checkedOn`.
 - Chỉ lấy thứ tự chủ đề từ lộ trình của F8 và ghi rõ nguồn trên trang. Không chép lời của khóa học.
 - `nexora` chỉ điền khi trang này thật sự dùng, và trỏ tới file có trên nhánh `main`.
 

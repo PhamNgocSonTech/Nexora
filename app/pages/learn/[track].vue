@@ -2,7 +2,8 @@
 const REPO = 'https://github.com/PhamNgocSonTech/Nexora/blob/main/'
 
 const route = useRoute()
-const { data, error, refresh } = await useFetch('/api/learn')
+const { data, error, refresh } = await useFetch(`/api/learn/${route.params.track as string}`)
+if (error.value?.statusCode === 404) throw createError({ statusCode: 404, statusMessage: 'Chưa có chủ đề này', fatal: true })
 
 const stages = computed(() => data.value?.stages ?? [])
 const total = computed(() => stages.value.reduce((n, s) => n + s.chapters.length, 0))
@@ -28,22 +29,23 @@ onMounted(() => {
 })
 
 useSeoMeta({
-  title: 'Lộ trình Vue và Nuxt — Nexora',
-  description: 'Lộ trình học Vue và Nuxt bằng tiếng Việt: 8 chặng, 19 chương, mỗi chương có code mẫu và dẫn về tài liệu chính thức.',
+  title: () => `Lộ trình ${data.value?.name ?? 'học'} — Nexora`,
+  description: () => `Lộ trình học ${data.value?.name} bằng tiếng Việt: ${stages.value.length} chặng, ${total.value} chương, mỗi chương có code mẫu và dẫn về tài liệu chính thức.`,
 })
 </script>
 
 <template>
   <div class="container-page pb-10 pt-16 sm:pt-20">
+    <NuxtLink to="/learn" class="mb-8 inline-flex items-center gap-2 py-1 text-sm text-slate-300 transition-colors hover:text-accent-hi">
+      <Icon name="lucide:arrow-left" class="h-4 w-4" /> Mọi chủ đề
+    </NuxtLink>
     <header>
       <h1 class="max-w-[18ch] text-4xl font-semibold leading-[1.1] tracking-display text-slate-50 sm:text-5xl">
-        Học Vue và Nuxt theo thứ tự nào?
+        {{ data?.question ?? 'Lộ trình học' }}
       </h1>
-      <p class="mt-5 max-w-[60ch] text-lg leading-relaxed text-slate-300">
-        Từ JavaScript tới một trang Nuxt chạy thật. Mỗi chương nói điều cần nhớ nhất, kèm code mẫu và đường dẫn tới tài liệu chính thức để đọc sâu hơn.
-      </p>
+      <p v-if="data" class="mt-5 max-w-[60ch] text-lg leading-relaxed text-slate-300">{{ data.intro }}</p>
       <p v-if="data" class="mt-4 max-w-[65ch] text-sm leading-relaxed text-slate-400">
-        Thứ tự chủ đề dựa theo lộ trình Vue/Nuxt của F8. Phần giải thích viết từ tài liệu của Vue, Nuxt, MDN, TypeScript và OWASP, đối chiếu ngày {{ checked }}.
+        Thứ tự chủ đề dựa theo lộ trình Vue/Nuxt của F8. Phần giải thích viết từ tài liệu chính thức ghi ở cuối mỗi chương, đối chiếu ngày {{ checked }}.
       </p>
     </header>
 
@@ -85,8 +87,7 @@ useSeoMeta({
 
               <div class="pb-10">
                 <div class="prose-editorial"><MDCRenderer v-if="c.body" :body="c.body" /></div>
-                <LearnComputedDemo v-if="c.demo === 'computed'" />
-                <LearnHydrationDemo v-if="c.demo === 'hydration'" />
+                <component :is="demoOf(c.demo)" v-if="demoOf(c.demo)" class="mt-8" />
 
                 <p v-if="c.nexora" class="mt-8 max-w-[65ch] leading-relaxed text-slate-300">
                   <strong class="font-semibold text-slate-50">Trong Nexora:</strong> {{ c.nexora.text }}
@@ -94,15 +95,21 @@ useSeoMeta({
                 </p>
 
                 <h3 class="mt-8 text-base font-semibold text-slate-50">Đọc bản gốc</h3>
-                <ul class="mt-2 flex flex-wrap gap-x-6">
-                  <li v-for="l in c.sources" :key="l.url">
-                    <a :href="l.url" target="_blank" rel="noopener" class="inline-block py-1.5 text-sm text-slate-200 underline decoration-slate-600 underline-offset-4 transition-colors hover:text-accent-hi hover:decoration-accent-hi">{{ l.label }}</a>
-                  </li>
-                </ul>
+                <LearnSourceList class="mt-2" :sources="c.sources" />
               </div>
             </details>
           </div>
         </section>
+
+        <section v-if="data?.compares.length">
+          <h2 class="text-2xl font-semibold tracking-display text-slate-50 sm:text-3xl">So sánh các phiên bản</h2>
+          <LearnCompareLinks class="mt-6" :compares="data.compares" />
+        </section>
+
+        <p v-if="data?.next ?? data?.after" class="text-lg text-slate-300">
+          <template v-if="data?.next">Xong {{ data.name }} thì sang <NuxtLink :to="`/learn/${data.next.id}`" class="font-medium text-slate-50 underline decoration-accent underline-offset-[6px] transition-colors hover:text-accent-hi">{{ data.next.name }}</NuxtLink>.</template>
+          <template v-else-if="data?.after">Chưa vững phần nền? Xem lại <NuxtLink :to="`/learn/${data.after.id}`" class="font-medium text-slate-50 underline decoration-accent underline-offset-[6px] transition-colors hover:text-accent-hi">{{ data.after.name }}</NuxtLink>.</template>
+        </p>
       </div>
     </div>
   </div>

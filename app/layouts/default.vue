@@ -2,7 +2,7 @@
 const nav = [
   { to: '/portfolio', label: 'Portfolio' },
   { to: '/blog', label: 'Blog' },
-  { to: '/learn', label: 'Học' },
+  { to: '/learn', label: 'Academy' },
 ]
 
 const route = useRoute()
@@ -56,7 +56,7 @@ const product = computed(() => productOf(section.value))
           <NuxtLink to="/portfolio" class="underline-offset-4 hover:underline">Portfolio</NuxtLink>
           <NuxtLink to="/cv" class="underline-offset-4 hover:underline">CV</NuxtLink>
           <NuxtLink to="/blog" class="underline-offset-4 hover:underline">Blog</NuxtLink>
-          <NuxtLink to="/learn" class="underline-offset-4 hover:underline">Học Vue và Nuxt</NuxtLink>
+          <NuxtLink to="/learn" class="underline-offset-4 hover:underline">Academy</NuxtLink>
           <NuxtLink to="/how-it-works" class="underline-offset-4 hover:underline">Nexora chạy thế nào</NuxtLink>
           <NuxtLink to="/portfolio/buddio" class="underline-offset-4 hover:underline">Buddio</NuxtLink>
           <NuxtLink to="/brand" class="underline-offset-4 hover:underline">Thương hiệu</NuxtLink>

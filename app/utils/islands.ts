@@ -62,8 +62,8 @@ export const ISLANDS: Island[] = [
   },
   {
     key: 'learn',
-    name: 'Học',
-    tagline: 'Lộ trình Vue và Nuxt, 19 chương dẫn về tài liệu chính thức.',
+    name: 'Academy',
+    tagline: 'Lộ trình Vue rồi tới Nuxt, kèm so sánh các phiên bản.',
     state: 'live',
     to: '/learn',
     color: '#fb923c',
@@ -149,7 +149,7 @@ export function islandFact(i: Island, w: World): string {
     return `${w.posts} bài${latest}`
   }
   if (i.key === 'portfolio') return i.tagline
-  if (i.key === 'learn') return '19 chương, từ JavaScript tới Nuxt'
+  if (i.key === 'learn') return '19 chương và 3 bài so sánh, từ JavaScript tới Nuxt'
   const commits = i.key === 'core' ? w.commits.nexora : w.commits.buddio
   if (commits === null) return i.key === 'core' ? 'Nơi mọi đảo kết nối' : 'App Windows cho tai nghe Sony'
   return `${commits} commit trong 30 ngày qua`

@@ -25,7 +25,7 @@ Trang cá nhân của Sơn, vẽ thành một quần đảo: mỗi hòn đảo l
 | **Nexora** | Bến cảng nối mọi đảo. Vào xem trang này chạy thế nào. | `/how-it-works` | Đang chạy |
 | **Portfolio** | Những dự án tôi đã làm, kể cả cái đã dừng. | `/portfolio` | Đang chạy |
 | **Blog** | Ghi chép khi dựng Nexora: chọn gì, đánh đổi gì. | `/blog` | Đang chạy |
-| **Học** | Lộ trình Vue và Nuxt, 19 chương dẫn về tài liệu chính thức. | `/learn` | Đang chạy |
+| **Academy** | Lộ trình Vue rồi tới Nuxt, kèm so sánh các phiên bản. | `/learn` | Đang chạy |
 | **Buddio** | App Windows cho tai nghe Sony: pin, chống ồn, điều khiển nhạc. | `/portfolio/buddio` | Bản beta |
 | **Playground** | Chỗ thử ý tưởng, hỏng cũng không sao. |  | Đang xây |
 | **Tools** | Công cụ nhỏ tôi tự dùng hằng ngày. |  | Đang xây |
@@ -45,7 +45,7 @@ Trang cá nhân của Sơn, vẽ thành một quần đảo: mỗi hòn đảo l
 | PostgreSQL 16 | Lưu dữ liệu, chạy trong Docker |
 | Drizzle ORM | Cấu trúc bảng và câu truy vấn viết bằng TypeScript |
 | Tailwind CSS | Kiểu dáng |
-| Nuxt MDC | Đọc Markdown cho blog và trang Học, tô màu code |
+| Nuxt MDC | Đọc Markdown cho blog và Academy, tô màu code |
 | Vitest 5 | Chạy test |
 
 Thư viện khác: `@nuxt/fonts`, `@nuxt/icon`, `@nuxt/test-utils`, `@pinia/nuxt`, `@vue/test-utils`, `@vueuse/nuxt`, `dotenv`, `drizzle-kit`, `happy-dom`, `nuxt-auth-utils`, `pinia`, `postgres`, `tsx`, `vue-router`, `vue-tsc`, `zod`.
