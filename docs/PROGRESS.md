@@ -262,6 +262,15 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 - [ ] World Cup 2030: thêm ngày khi FIFA công bố lịch
 - [ ] Có đăng nhập thì mở `/admin/seasons` cho tài khoản admin
 
+## 2027-01-01 — Mặt biển WebGL (branch `feat/water`)
+
+- [x] Phác họa bằng PixiJS để so sánh; chọn giữ đảo SVG, chỉ vẽ nước bằng WebGL tự viết, không thêm thư viện
+- [x] Nước ôm theo bờ từng đảo, kể cả khi quay về năm cũ; thuyền để lại gợn sóng
+- [x] Hoa và tuyết rơi xuống đảo, tối đa 500 hạt; tự giảm chi tiết trên máy chậm
+- [x] Không có WebGL hoặc giảm chuyển động thì về sóng cũ
+- [ ] Thử trên điện thoại thật
+- [ ] Nếu trang mở chậm trên điện thoại: chuyển đảo từ SVG sang ảnh do server vẽ sẵn
+
 **Tồn đọng:**
 - [ ] Đua thuyền: Sơn không ưu tiên, thấy giống tính năng phụ thêm
 - [ ] Mang tính năng của Dream Diary sang blog (viết bài trên web, bài xem nhiều), cần đăng nhập trước

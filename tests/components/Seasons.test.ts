@@ -4,7 +4,8 @@ import DefaultLayout from '~/layouts/default.vue'
 import Island from '~/components/season/Island.vue'
 import Scene from '~/components/season/Scene.vue'
 import Sky from '~/components/season/Sky.vue'
-import { LAMPS, type IslandKey } from '~/utils/islands'
+import { LAMPS, QUIET_WORLD, type IslandKey } from '~/utils/islands'
+import { shoreOf } from '~/utils/shores'
 import { SEASONS } from '#shared/utils/seasons'
 
 // The layout's own clock would move the date back to today.
@@ -62,7 +63,7 @@ describe('the drawings', () => {
   it.each(SEASONS.map((s) => s.key))('%s draws every piece', async (key) => {
     for (const island of Object.keys(LAMPS) as IslandKey[]) expect((await mountSuspended(Island, { props: { season: key, island } })).html().length, island).toBeGreaterThan(200)
     const html = [
-      (await mountSuspended(Scene, { props: { season: { key, year: 2027 } } })).html(),
+      (await mountSuspended(Scene, { props: { season: { key, year: 2027 }, shores: [shoreOf('core', QUIET_WORLD)] } })).html(),
       (await mountSuspended(Sky, { props: { season: key } })).html(),
     ].join('')
     expect(html).not.toMatch(/NaN|undefined/)

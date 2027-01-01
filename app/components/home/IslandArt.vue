@@ -29,7 +29,7 @@ const budR = bud(1.35, 5.1)
 <template>
   <span aria-hidden="true" class="stack" :class="{ open, toppled, shut }">
     <template v-if="water">
-      <svg viewBox="-160 -230 320 370" class="sheet quiet">
+      <svg viewBox="-160 -230 320 370" class="sheet quiet shallows">
         <polygon :points="ring(1.34)" class="shelf" opacity="0.22" />
         <polygon :points="ring(1.2)" class="shelf" opacity="0.4" />
       </svg>
@@ -196,6 +196,11 @@ const budR = bud(1.35, 5.1)
 }
 .beam {
   opacity: var(--beam);
+}
+/* The painted sea (HomeWater) has shallows and foam of its own. */
+.live-water .shallows,
+.live-water .foam {
+  display: none;
 }
 /* Each half slides along the building's length, as the ground plane draws it. */
 .roof {

@@ -735,11 +735,6 @@ export const seasonSwag = (key: SeasonKey) =>
     .join('')
 
 const fireworks = `<div class="fireworks">${burst(56, 13, 14, '#fde68a', 0)}${burst(91, 16, 20, '#f9a8d4', 1.1)}${burst(96, 50, 13, '#7dd3fc', 2.2)}${burst(85, 34, 10, '#86efac', 2.9)}${burst(76, 12, 13, '#fca5a5', 1.8)}</div>`
-const petals = () => {
-  const rnd = random(3)
-  const colors = ['#fbbf24', '#f9a8d4', '#fde047', '#f472b6']
-  return `<div class="petals">${Array.from({ length: 26 }, (_, i) => `<i style="left:${(rnd() * 100).toFixed(1)}%;--t:${(11 + rnd() * 10).toFixed(1)}s;--d:${(-rnd() * 20).toFixed(1)}s;--x:${(rnd() * 160 - 60).toFixed(0)}px;--z:${(0.6 + rnd() * 0.7).toFixed(2)};color:${colors[i % 4]}"><svg viewBox="0 0 12 12"><path d="M6 0C10 3 11 8 6 12 1 8 2 3 6 0Z" fill="currentColor"/></svg></i>`).join('')}</div>`
-}
 const bats = [
   [84, 10, 1],
   [90, 24, 0.8],
@@ -763,10 +758,10 @@ const waterLamps = [
 // What fills the sea and the air around the islands. `back` lies under them.
 export const seasonSky: Record<SeasonKey, () => { back?: string; front?: string }> = {
   newyear: () => ({ back: fireworks }),
-  tet: () => ({ back: fireworks, front: petals() }),
+  tet: () => ({ back: fireworks }),
   midautumn: () => ({ back: moon('#ffe9a8', '#e8c877'), front: waterLamps }),
   halloween: () => ({ back: moon('#ffb765', '#d98a3a'), front: bats }),
-  christmas: () => ({ front: '<div class="snowfall"><span class="snow"></span><span class="snow near"></span></div>' }),
+  christmas: () => ({}),
   worldcup: () => ({ back: fireworks + bunting }),
   euro: () => ({}),
   olympic: () => ({ back: fireworks }),

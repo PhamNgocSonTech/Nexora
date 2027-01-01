@@ -49,6 +49,9 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Danh ngôn trong chai (`app/utils/quotes.ts`) phải nguyên văn và có nguồn rõ ràng.
 - Mỗi khách là một thuyền buồm (`Sailboat`), khác với thuyền chở hàng của cảnh (`Boat`). Không bao giờ giả thuyền có người lái.
 - Phần đứng yên và phần chuyển động của đảo nằm ở hai lớp SVG khác nhau (`sheets` trong `IslandArt.vue`). Đừng thêm animation vào lớp đứng yên: trình duyệt sẽ vẽ lại cả hòn đảo ở mỗi khung hình.
+- Mặt biển vẽ bằng WebGL, không dùng thư viện: shader ở `app/utils/waterGl.ts`, vòng lặp ở `HomeWater`. Màu lấy từ biến CSS `--near`, `--far`, `--shelf`, `--foam`, `--wave` nên tự đổi theo giờ, nền và dịp. Máy không có WebGL, hoặc khách chọn giảm chuyển động, thì dùng sóng CSS (`.waves`).
+- Đường bờ cho nước và cho hạt rơi nằm ở `app/utils/shores.ts`. Đổi hình đảo trong `COASTS` thì sửa cả ở đây, test sẽ báo nếu lệch.
+- Cánh hoa và tuyết (`SeasonFall`): tối đa 500 hạt, chỉ rơi trên quần đảo, máy chậm thì tự giảm.
 - Dời hay đổi cỡ đảo thì sửa cả bản đồ biển trong `shared/utils/harbor.ts`. Khung nhìn là `VIEW` trong `iso.ts`; Nexora nằm lệch trái vì đảo Academy chiếm phía phải.
 - Đảo giữa (Nexora) mở `/how-it-works`.
 - Mặt nào là kính hoặc đèn thì đánh dấu `lit`, còn lại tự nhuộm theo trời. Đừng ghi màu ban đêm vào hình.

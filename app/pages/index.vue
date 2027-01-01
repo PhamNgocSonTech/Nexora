@@ -15,7 +15,8 @@ const step = ref(Math.max(0, (eras.value?.length ?? 1) - 1))
 
 const present = computed(() => step.value >= (eras.value?.findIndex((e) => e.slug === 'nexora') ?? 0))
 
-const islands = useTemplateRef<{ visit: (key: IslandKey) => void }>('islands')
+const islands = useTemplateRef<{ visit: (key: IslandKey) => void; shores: Shore[]; waters: HTMLElement | null }>('islands')
+const painted = ref(false)
 const departing = ref(false)
 
 const route = useRoute()
@@ -43,8 +44,9 @@ useHead({
 
 <template>
   <div class="overflow-x-clip">
-    <div class="sea home-sea relative overflow-hidden" :data-sky="sky">
-      <div class="waves" aria-hidden="true" />
+    <div class="sea home-sea relative overflow-hidden" :class="{ 'live-water': painted }" :data-sky="sky">
+      <div v-if="!painted" class="waves" aria-hidden="true" />
+      <ClientOnly><LazyHomeWater :shores="islands?.shores" :world="islands?.waters" :boats="harbor.boats" :mood="`${sky} ${festive ? season?.key : ''}`" @painted="painted = $event" /></ClientOnly>
       <HomeSkyWeather v-if="weather" :kind="weather.kind" />
       <LazySeasonSky v-if="season && festive" :season="season.key" />
       <section

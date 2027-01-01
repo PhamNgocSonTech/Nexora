@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The raft and the cords between the islands. Sits inside the archipelago and shares its units.
-const props = defineProps<{ season: Season }>()
+const props = defineProps<{ season: Season; shores: Shore[] }>()
 const raft = computed(() => seasonRaft(props.season.key, props.season.year, 'raft-sea'))
 const cords = computed(() => seasonCords(props.season.key))
 </script>
@@ -10,6 +10,7 @@ const cords = computed(() => seasonCords(props.season.key))
   <div class="contents" aria-hidden="true">
     <svg viewBox="-130 -140 260 230" class="raft" v-html="raft" />
     <svg :viewBox="`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`" class="cords" v-html="cords" />
+    <ClientOnly><SeasonFall v-if="season.key === 'tet' || season.key === 'christmas'" :key="season.key" :kind="season.key === 'tet' ? 'petal' : 'snow'" :shores="shores" /></ClientOnly>
   </div>
 </template>
 
