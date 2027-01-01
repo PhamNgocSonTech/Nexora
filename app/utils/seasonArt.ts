@@ -4,12 +4,12 @@
 import { box, circle, cyl, floor, iso, loft, poly, roundRect, shade, wallL, wallR, type Face, type P2 } from './iso'
 import { LAMPS, type IslandKey } from './islands'
 
-const faces = (fs: Face[], cls = 'tone') => fs.map((f) => `<polygon class="${cls}" points="${f.p}" style="--f:${f.f}"/>`).join('')
+const faces = (fs: Face[], cls = 'season-tone') => fs.map((f) => `<polygon class="${cls}" points="${f.p}" style="--f:${f.f}"/>`).join('')
 // Keeps its colour at night, for what gives light.
 const glow = (fs: Face[]) => faces(fs, 'bright')
 // Three flat rings, far cheaper to draw than a blur.
 const ring = (cx: number, cy: number, r: number, c: string) =>
-  `<g class="halo" fill="${c}">${[1, 0.72, 0.46].map((k) => `<circle cx="${cx}" cy="${cy}" r="${Math.round(r * k * 10) / 10}"/>`).join('')}</g>`
+  `<g class="season-glow" fill="${c}">${[1, 0.72, 0.46].map((k) => `<circle cx="${cx}" cy="${cy}" r="${Math.round(r * k * 10) / 10}"/>`).join('')}</g>`
 const halo = (x: number, y: number, z: number, r: number, c: string) => ring(...iso(x, y, z), r, c)
 const bulb = (x: number, y: number, z: number, r: number, h: number, c: string, n = 10) => [
   ...loft(circle(x, y, r, n), z, h / 2, c, 1, 0.6),
@@ -102,7 +102,7 @@ const blossom = (x: number, y: number, s: number, c: string, dot: string, seed =
       }),
     )
     .join('')
-  return faces(t) + faces(clouds, 'tone soft') + dots
+  return faces(t) + faces(clouds, 'season-tone soft') + dots
 }
 const ball2d = (cx: number, cy: number, R: number) => {
   const p = (r: number, a: number) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r]
@@ -113,7 +113,7 @@ const ball2d = (cx: number, cy: number, R: number) => {
         .join(','),
     ).join(' ')
   const a0 = -Math.PI / 2
-  let o = `<circle class="tone" style="--f:#f8fafc" cx="${cx}" cy="${cy}" r="${R}"/><path d="M${cx - R} ${cy} a${R} ${R} 0 0 0 ${2 * R} 0 a${R} ${R * 0.55} 0 0 1 ${-2 * R} 0z" fill="#0b1a52" opacity=".13"/><polygon points="${pent(R * 0.36, a0)}" fill="#1e293b"/>`
+  let o = `<circle class="season-tone" style="--f:#f8fafc" cx="${cx}" cy="${cy}" r="${R}"/><path d="M${cx - R} ${cy} a${R} ${R} 0 0 0 ${2 * R} 0 a${R} ${R * 0.55} 0 0 1 ${-2 * R} 0z" fill="#0b1a52" opacity=".13"/><polygon points="${pent(R * 0.36, a0)}" fill="#1e293b"/>`
   for (let i = 0; i < 5; i++) {
     const a = a0 + (i / 5) * 2 * Math.PI
     const [x1, y1] = p(R * 0.36, a),
@@ -195,7 +195,7 @@ const goat = (x: number, y: number) =>
       wallL(y + 0.48, x + 1.12, 1.12, 0.1, 0.12, '#1e293b'),
       ...box(x + 0.84, y + 0.04, 0.72, 0.14, 0.5, 0.14, '#ef4444'),
     ],
-    'tone soft',
+    'season-tone soft',
   )
 const chung = (x: number, y: number, z = 0) =>
   faces([
@@ -244,7 +244,7 @@ const digits = (txt: string, x0: number, y: number, u: number, c: string[]) =>
       for (let col = 0; col < 3; col++)
         for (let row = 4; row >= 0; row--)
           if (g[row * 3 + col] === '1') out.push(...box(x0 + i * 3.7 * u + col * u, y, 0.35 + (4 - row) * u, u, u * 1.1, u, c[i % c.length]!))
-      return faces(out, 'tone soft')
+      return faces(out, 'season-tone soft')
     })
     .join('')
 // A plain pennant: one colour, so it belongs to nobody.
@@ -555,8 +555,8 @@ const ICON: Record<SeasonKey, string> = {
     .replace(/style="--f:([^"]+)"/g, 'fill="$1"')}`,
   halloween: `<path d="M12 7V3.5c1 0 2-.4 2.6-1.2" stroke="#4d7c3a" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="7.4" cy="14" rx="5" ry="6.6" fill="#ea6f1e"/><ellipse cx="16.6" cy="14" rx="5" ry="6.6" fill="#ea6f1e"/><ellipse cx="12" cy="14" rx="5.4" ry="7" fill="#f98a35"/><path d="M7 11.8l2.6 2.4H5.8zM17 11.8l-2.6 2.4h3.8zM6.6 16.4c3 1.8 7.8 1.8 10.8 0-1 4-9.8 4-10.8 0z" fill="#3b1a06"/>`,
   christmas: `<path d="M10.600 19h2.800v3.500h-2.8z" fill="#8a5a3b"/><path d="M12 10l8 9.5H4z" fill="#15803d"/><path d="M12 6l6.300 8H5.700z" fill="#22a05a"/><path d="M12 2.5l4.600 6.3H7.400z" fill="#34c474"/><circle cx="9.5" cy="12.4" r="1.2" fill="#f87171"/><circle cx="14.3" cy="15.8" r="1.2" fill="#fbbf24"/><circle cx="8.3" cy="17.3" r="1.2" fill="#7dd3fc"/><path d="M12 .2l.9 1.7 1.9.3-1.3 1.4.300 1.9L12 4.7l-1.8.8.3-1.9L9.200 2.2l1.900-.3z" fill="#fbbf24"/>`,
-  worldcup: `<circle cx="12" cy="12" r="10.5" fill="#2b8fe0"/><path d="M3 8Q6 2.5 11 2.5l-1 4-3 1.5.5 3-3 1zM7 13q4-.5 4 3l-2 5-3-3zM14 3.5q5 1 7.5 6l-3 .5-3-2-2-2zM14 10q4-1 5 2l-1 5-3 1-1.5-5z" fill="#3fbf6b"/><circle cx="17" cy="17" r="6.8" fill="#0b1020"/>${ball2d(17, 17, 6).replace(/class="tone" style="--f:#f8fafc"/, 'fill="#f8fafc"')}`,
-  euro: `<path d="M3 3h18v5.500H3z" fill="#2563eb"/><path d="M6 3h3v5.500H6zM12 3h3v5.500h-3zM18 3h3v5.500h-3z" fill="#fff"/><path d="M3 8.5h5V21H3z" fill="#2563eb"/><path d="M3 11h5v2.500H3zM3 16h5v2.500H3z" fill="#fff"/><path d="M3.500 21v2M5.500 21v2M7.500 21v2" stroke="#93c5fd"/>${ball2d(15.5, 15.5, 6.5).replace(/class="tone" style="--f:#f8fafc"/, 'fill="#f8fafc" stroke="#64748b" stroke-width=".7"')}`,
+  worldcup: `<circle cx="12" cy="12" r="10.5" fill="#2b8fe0"/><path d="M3 8Q6 2.5 11 2.5l-1 4-3 1.5.5 3-3 1zM7 13q4-.5 4 3l-2 5-3-3zM14 3.5q5 1 7.5 6l-3 .5-3-2-2-2zM14 10q4-1 5 2l-1 5-3 1-1.5-5z" fill="#3fbf6b"/><circle cx="17" cy="17" r="6.8" fill="#0b1020"/>${ball2d(17, 17, 6).replace(/class="season-tone" style="--f:#f8fafc"/, 'fill="#f8fafc"')}`,
+  euro: `<path d="M3 3h18v5.500H3z" fill="#2563eb"/><path d="M6 3h3v5.500H6zM12 3h3v5.500h-3zM18 3h3v5.500h-3z" fill="#fff"/><path d="M3 8.5h5V21H3z" fill="#2563eb"/><path d="M3 11h5v2.500H3zM3 16h5v2.500H3z" fill="#fff"/><path d="M3.500 21v2M5.500 21v2M7.500 21v2" stroke="#93c5fd"/>${ball2d(15.5, 15.5, 6.5).replace(/class="season-tone" style="--f:#f8fafc"/, 'fill="#f8fafc" stroke="#64748b" stroke-width=".7"')}`,
   olympic: `<path d="M5 1.5h5l3.500 9H9zM19 1.5h-5l-3.5 9H15z" fill="#14b8a6"/><path d="M14 1.5h5l-2 5.2h-5z" fill="#0d9488"/><circle cx="12" cy="15.5" r="7.3" fill="#c98a10"/><circle cx="12" cy="15.2" r="6.7" fill="#fcd34d"/><path d="M12 11l1.300 2.7 3 .4-2.2 2.1.5 3L12 17.8l-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#c98a10"/>`,
 }
 const HANG: Record<SeasonKey, string[]> = {

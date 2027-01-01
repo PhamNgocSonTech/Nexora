@@ -85,25 +85,25 @@
 .light[data-season='olympic'] .home-sea[data-sky] { --sea: #6fe0d4; --sea-far: #dcf8f4; }
 
 /* ---- drawings from seasonArt.ts ---- */
-.tone {
+.season-tone {
   --paint: color-mix(in oklab, var(--f), var(--amb) var(--amb-amt));
   fill: var(--paint);
   stroke: var(--paint);
   stroke-width: 0.6;
   stroke-linejoin: round;
 }
-.tone.soft { --paint: color-mix(in oklab, var(--f), var(--amb) calc(var(--amb-amt) * 0.25)); }
+.season-tone.soft { --paint: color-mix(in oklab, var(--f), var(--amb) calc(var(--amb-amt) * 0.25)); }
 .bright {
   fill: var(--f);
   stroke: var(--f);
   stroke-width: 0.4;
   stroke-linejoin: round;
 }
-.halo { opacity: calc(0.03 + var(--glow, 0.5) * 0.15); }
+.season-glow { opacity: calc(0.03 + var(--glow, 0.5) * 0.15); }
 .season-deco,
 .cords { pointer-events: none; }
 .season-deco * { pointer-events: none; }
-.cords .halo { display: none; }
+.cords .season-glow { display: none; }
 
 /* What an occasion repaints on the islands. */
 [data-season='christmas'] .season-isle .face.ground { --f: #e9f3fb !important; }
