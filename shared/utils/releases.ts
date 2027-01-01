@@ -30,6 +30,7 @@ export const RELEASES: Release[] = [
       'Nền sáng cho toàn trang. Mặc định theo thiết bị, chọn lại ở đầu trang hoặc cuối trang.',
       'Có thể tắt hiệu ứng theo dịp, trang ghi nhớ lựa chọn.',
     ],
+    better: ['Quần đảo ở trang chủ chuyển động mượt hơn.'],
     fixed: ['Mặt biển ở trang báo lỗi hiện thành các sọc dọc.'],
   },
   {

@@ -4,6 +4,19 @@ const props = defineProps<{ island?: Island; past?: PastIsland; world?: World; w
 const layers = computed(() => (props.past ? pastLayers(props.past) : islandLayers(props.island!, props.world)))
 const coast = computed(() => (props.past ? PAST_COAST : coastOf(props.island!, props.world)))
 const lift = computed(() => `translate(0 ${-(props.past ? PAST_RISE : riseOf(props.island!, props.world)) * UNIT})`)
+
+// What moves and what stands still go in separate pictures, in the order they are painted. In one
+// picture, every ripple would make the browser paint the whole island again.
+const moves = (l: Layer) => 'slot' in l || ('cls' in l && /\b(float|blink|drop)\b/.test(l.cls ?? ''))
+const sheets = computed(() => {
+  const out: { live: boolean; layers: Layer[] }[] = []
+  for (const layer of layers.value) {
+    const live = moves(layer)
+    if (out.at(-1)?.live !== live) out.push({ live, layers: [] })
+    out.at(-1)!.layers.push(layer)
+  }
+  return out
+})
 const ring = (k: number) => floor(scale(coast.value, k), 0, '').p
 
 const SPARKS = [[-54, -160], [50, -176], [-38, -222], [64, -118], [-68, -98], [30, -228]]
@@ -14,107 +27,133 @@ const budR = bud(1.35, 5.1)
 </script>
 
 <template>
-  <svg viewBox="-160 -230 320 370" aria-hidden="true" class="block w-full overflow-visible" :class="{ open, toppled, shut }">
-    <defs>
-      <radialGradient :id="glowId">
-        <stop offset="0" stop-color="#ffd27a" stop-opacity="0.75" />
-        <stop offset="1" stop-color="#ffd27a" stop-opacity="0" />
-      </radialGradient>
-    </defs>
+  <span aria-hidden="true" class="stack" :class="{ open, toppled, shut }">
+    <template v-if="water">
+      <svg viewBox="-160 -230 320 370" class="sheet quiet">
+        <polygon :points="ring(1.34)" class="shelf" opacity="0.22" />
+        <polygon :points="ring(1.2)" class="shelf" opacity="0.4" />
+      </svg>
+      <svg viewBox="-160 -230 320 370" class="sheet quiet foam"><polygon :points="ring(1.1)" /></svg>
+      <svg viewBox="-160 -230 320 370" class="sheet quiet foam foam-b"><polygon :points="ring(1.05)" /></svg>
+    </template>
 
-    <g v-if="water" class="water">
-      <polygon :points="ring(1.34)" class="shelf" opacity="0.22" />
-      <polygon :points="ring(1.2)" class="shelf" opacity="0.4" />
-      <polygon :points="ring(1.1)" class="foam" />
-      <polygon :points="ring(1.05)" class="foam foam-b" />
-    </g>
+    <svg v-for="(sheet, n) in sheets" :key="n" viewBox="-160 -230 320 370" class="sheet" :class="{ live: sheet.live && water }">
+      <defs v-if="sheet.layers.some((l) => 'glow' in l)">
+        <radialGradient :id="glowId">
+          <stop offset="0" stop-color="#ffd27a" stop-opacity="0.75" />
+          <stop offset="1" stop-color="#ffd27a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g :transform="lift">
+        <template v-for="(layer, i) in sheet.layers" :key="i">
+          <g v-if="'faces' in layer" :class="layer.cls">
+            <polygon
+              v-for="(f, j) in layer.faces"
+              :key="j"
+              :points="f.p"
+              :class="['face', f.lit ? 'lit' : f.kind]"
+              :style="f.lit ? undefined : `--f:${f.f}`"
+            />
+          </g>
 
-    <g :transform="lift">
-      <template v-for="(layer, i) in layers" :key="i">
-        <g v-if="'faces' in layer" :class="layer.cls">
-          <polygon
-            v-for="(f, j) in layer.faces"
-            :key="j"
-            :points="f.p"
-            :class="['face', f.lit ? 'lit' : f.kind]"
-            :style="f.lit ? undefined : `--f:${f.f}`"
-          />
-        </g>
-
-        <g v-else-if="'glow' in layer" class="glow">
-          <g v-for="([x, y, r], n) in layer.glow" :key="n" :transform="planeAt(x, y, 0)">
-            <circle :r="r" :fill="`url(#${glowId})`" />
-          </g>
-        </g>
-
-        <g v-else-if="layer.slot === 'beam'" :transform="planeAt(-1.1, -1.2, 6.1)" class="beam">
-          <defs>
-            <radialGradient id="beam-fade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="10">
-              <stop offset="0" stop-color="#fff3b0" stop-opacity="0.9" />
-              <stop offset="1" stop-color="#fef08a" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-          <g class="sweep" :class="{ fast: layer.fast }">
-            <path d="M0 0 L10 -2 L10 2 Z" fill="url(#beam-fade)" />
-          </g>
-        </g>
-
-        <g v-else-if="layer.slot === 'jib'" :transform="planeAt(-2.5, -2.5, 4.75)">
-          <g class="slew">
-            <rect x="-1.4" y="-0.2" width="5.6" height="0.4" class="face" style="--f:#a3e635" />
-            <rect x="-1.5" y="-0.36" width="0.8" height="0.72" class="face" style="--f:#64748b" />
-            <circle cx="4" cy="0" r="0.26" class="face" style="--f:#fbbf24" />
-          </g>
-        </g>
-
-        <g v-else-if="layer.slot === 'crest'" :transform="`translate(${iso(-1.2, -2.5, 0).join(' ')})`">
-          <g class="rays">
-            <path d="M-8 -150 L-40 -262 L-16 -262 Z M8 -150 L40 -262 L16 -262 Z" fill="url(#crest-ray)" />
-          </g>
-          <g :transform="planeAt(0, 0, 8.1)" fill="none" stroke="#fcd34d">
-            <circle r="1.7" stroke-width="0.11" stroke-dasharray="1.9 0.75" class="halo" />
-            <circle r="2.25" stroke-width="0.06" stroke-dasharray="0.5 0.9" class="halo back" />
-          </g>
-          <g class="float">
-            <circle cy="-186" r="42" fill="url(#crest-glow)" />
-            <BrandMark x="-29" y="-207" width="58" height="42" />
-          </g>
-          <path v-for="([x, y], n) in SPARKS" :key="n" :transform="`translate(${x} ${y})`" d="M0 -6 Q0.8 -0.8 6 0 Q0.8 0.8 0 6 Q-0.8 0.8 -6 0 Q-0.8 -0.8 0 -6Z" fill="#fff7d6" class="spark" :style="{ '--n': n }" />
-          <defs>
-            <radialGradient id="crest-glow">
-              <stop offset="0" stop-color="#fffbeb" stop-opacity="0.95" />
-              <stop offset="0.45" stop-color="#fde68a" stop-opacity="0.5" />
-              <stop offset="1" stop-color="#fbbf24" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="crest-ray" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stop-color="#fde68a" stop-opacity="0.55" />
-              <stop offset="1" stop-color="#c4b5fd" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-        </g>
-
-        <g v-else class="buds">
-          <g :transform="planeAt(0, 0.75, 4.5)" fill="none" stroke="#fff1f2" stroke-width="0.12">
-            <circle v-for="n in 3" :key="n" r="3.4" class="ring" :style="{ '--n': n }" />
-          </g>
-          <g v-for="(b, n) in [budL, budR]" :key="n" class="float" :style="{ animationDelay: `${-n * 1.6}s` }">
-            <g :transform="`translate(${b[0]} ${b[1]}) scale(${n ? -1 : 1} 1)`">
-              <ellipse cx="11" cy="13" rx="8.5" ry="7.5" class="face" style="--f:#3f3b49" transform="rotate(38 11 13)" />
-              <ellipse cx="15" cy="17" rx="6" ry="5" class="face" style="--f:#211e29" transform="rotate(38 15 17)" />
-              <circle r="16" class="face" style="--f:#8f8998" />
-              <path d="M-16 0 A16 16 0 0 1 10 -12.5 A19 19 0 0 0 -11 11.6 A16 16 0 0 1 -16 0Z" class="face" style="--f:#d9d4de" />
-              <circle cx="1" cy="0" r="5" class="face" style="--f:#5b5665" />
+          <g v-else-if="'glow' in layer" class="glow">
+            <g v-for="([x, y, r], n) in layer.glow" :key="n" :transform="planeAt(x, y, 0)">
+              <circle :r="r" :fill="`url(#${glowId})`" />
             </g>
           </g>
-        </g>
-      </template>
-      <!-- What an occasion adds, standing on the island. -->
-      <slot />
-    </g>
-  </svg>
+
+          <g v-else-if="layer.slot === 'beam'" :transform="planeAt(-1.1, -1.2, 6.1)" class="beam">
+            <defs>
+              <radialGradient id="beam-fade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="10">
+                <stop offset="0" stop-color="#fff3b0" stop-opacity="0.9" />
+                <stop offset="1" stop-color="#fef08a" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g class="sweep" :class="{ fast: layer.fast }">
+              <path d="M0 0 L10 -2 L10 2 Z" fill="url(#beam-fade)" />
+            </g>
+          </g>
+
+          <g v-else-if="layer.slot === 'jib'" :transform="planeAt(-2.5, -2.5, 4.75)">
+            <g class="slew">
+              <rect x="-1.4" y="-0.2" width="5.6" height="0.4" class="face" style="--f:#a3e635" />
+              <rect x="-1.5" y="-0.36" width="0.8" height="0.72" class="face" style="--f:#64748b" />
+              <circle cx="4" cy="0" r="0.26" class="face" style="--f:#fbbf24" />
+            </g>
+          </g>
+
+          <g v-else-if="layer.slot === 'crest'" :transform="`translate(${iso(-1.2, -2.5, 0).join(' ')})`">
+            <g class="rays">
+              <path d="M-8 -150 L-40 -262 L-16 -262 Z M8 -150 L40 -262 L16 -262 Z" fill="url(#crest-ray)" />
+            </g>
+            <g :transform="planeAt(0, 0, 8.1)" fill="none" stroke="#fcd34d">
+              <circle r="1.7" stroke-width="0.11" stroke-dasharray="1.9 0.75" class="halo" />
+              <circle r="2.25" stroke-width="0.06" stroke-dasharray="0.5 0.9" class="halo back" />
+            </g>
+            <g class="float">
+              <circle cy="-186" r="42" fill="url(#crest-glow)" />
+              <BrandMark x="-29" y="-207" width="58" height="42" />
+            </g>
+            <path v-for="([x, y], n) in SPARKS" :key="n" :transform="`translate(${x} ${y})`" d="M0 -6 Q0.8 -0.8 6 0 Q0.8 0.8 0 6 Q-0.8 0.8 -6 0 Q-0.8 -0.8 0 -6Z" fill="#fff7d6" class="spark" :style="{ '--n': n }" />
+            <defs>
+              <radialGradient id="crest-glow">
+                <stop offset="0" stop-color="#fffbeb" stop-opacity="0.95" />
+                <stop offset="0.45" stop-color="#fde68a" stop-opacity="0.5" />
+                <stop offset="1" stop-color="#fbbf24" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="crest-ray" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#fde68a" stop-opacity="0.55" />
+                <stop offset="1" stop-color="#c4b5fd" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+          </g>
+
+          <g v-else class="buds">
+            <g :transform="planeAt(0, 0.75, 4.5)" fill="none" stroke="#fff1f2" stroke-width="0.12">
+              <circle v-for="n in 3" :key="n" r="3.4" class="ring" :style="{ '--n': n }" />
+            </g>
+            <g v-for="(b, n) in [budL, budR]" :key="n" class="float" :style="{ animationDelay: `${-n * 1.6}s` }">
+              <g :transform="`translate(${b[0]} ${b[1]}) scale(${n ? -1 : 1} 1)`">
+                <ellipse cx="11" cy="13" rx="8.5" ry="7.5" class="face" style="--f:#3f3b49" transform="rotate(38 11 13)" />
+                <ellipse cx="15" cy="17" rx="6" ry="5" class="face" style="--f:#211e29" transform="rotate(38 15 17)" />
+                <circle r="16" class="face" style="--f:#8f8998" />
+                <path d="M-16 0 A16 16 0 0 1 10 -12.5 A19 19 0 0 0 -11 11.6 A16 16 0 0 1 -16 0Z" class="face" style="--f:#d9d4de" />
+                <circle cx="1" cy="0" r="5" class="face" style="--f:#5b5665" />
+              </g>
+            </g>
+          </g>
+        </template>
+      </g>
+    </svg>
+    <!-- What an occasion adds, standing on the island. -->
+    <svg v-if="$slots.default" viewBox="-160 -230 320 370" class="sheet quiet">
+      <g :transform="lift"><slot /></g>
+    </svg>
+  </span>
 </template>
 
 <style scoped>
+/* Weak on purpose: whoever places an island decides its position and size. */
+:where(.stack) {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 320 / 370;
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.quiet {
+  pointer-events: none;
+}
+.live {
+  will-change: transform;
+}
 .face {
   --paint: color-mix(in oklab, var(--f), var(--amb) var(--amb-amt));
   fill: var(--paint);
@@ -128,7 +167,6 @@ const budR = bud(1.35, 5.1)
 .lit {
   --paint: var(--lit);
 }
-.water,
 .glow,
 .beam {
   pointer-events: none;
@@ -137,15 +175,21 @@ const budR = bud(1.35, 5.1)
   fill: var(--shelf);
 }
 .foam {
+  /* Around the middle of the island, which is 0,0 in the drawing. */
+  transform-origin: 50% 62.16%;
+  animation: foam 5s ease-in-out infinite alternate;
+}
+.foam polygon {
   fill: none;
   stroke: var(--foam);
   stroke-width: 2.4;
   stroke-linejoin: round;
-  animation: foam 5s ease-in-out infinite alternate;
 }
 .foam-b {
-  stroke-width: 1.6;
   animation-delay: -2.5s;
+}
+.foam-b polygon {
+  stroke-width: 1.6;
 }
 .glow {
   opacity: var(--glow);

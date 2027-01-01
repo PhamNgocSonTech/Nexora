@@ -48,6 +48,7 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Thời tiết thật từ Open-Meteo, đổi nơi ở `WEATHER_PLACE` trong `shared/utils/weather.ts`. Xem trước bằng `/?weather=clear|cloud|drizzle|rain|storm`.
 - Danh ngôn trong chai (`app/utils/quotes.ts`) phải nguyên văn và có nguồn rõ ràng.
 - Mỗi khách là một thuyền buồm (`Sailboat`), khác với thuyền chở hàng của cảnh (`Boat`). Không bao giờ giả thuyền có người lái.
+- Phần đứng yên và phần chuyển động của đảo nằm ở hai lớp SVG khác nhau (`sheets` trong `IslandArt.vue`). Đừng thêm animation vào lớp đứng yên: trình duyệt sẽ vẽ lại cả hòn đảo ở mỗi khung hình.
 - Dời hay đổi cỡ đảo thì sửa cả bản đồ biển trong `shared/utils/harbor.ts`. Khung nhìn là `VIEW` trong `iso.ts`; Nexora nằm lệch trái vì đảo Academy chiếm phía phải.
 - Đảo giữa (Nexora) mở `/how-it-works`.
 - Mặt nào là kính hoặc đèn thì đánh dấu `lit`, còn lại tự nhuộm theo trời. Đừng ghi màu ban đêm vào hình.
