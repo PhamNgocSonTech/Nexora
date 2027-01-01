@@ -92,7 +92,7 @@ useSeoMeta({
                   <Icon name="lucide:mouse-pointer-click" class="h-4 w-4" /> Mở bài tương tác
                 </NuxtLink>
                 <div class="prose-editorial"><MDCRenderer v-if="c.body" :body="c.body" /></div>
-                <component :is="demoOf(c.demo)" v-if="demoOf(c.demo)" class="mt-8" />
+                <component :is="demoOf(d)" v-for="d in c.demos" :key="d" class="mt-8" />
 
                 <p v-if="c.nexora" class="mt-8 max-w-[65ch] leading-relaxed text-slate-300">
                   <strong class="font-semibold text-slate-50">Trong Nexora:</strong> {{ c.nexora.text }}

@@ -71,8 +71,8 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Thêm chủ đề mới (React, CSS...): viết một file trong `server/learn/tracks/`, thêm một dòng ở `server/learn/index.ts`. Trang, mục lục và trang chủ của Academy tự có. Cần nguồn mới thì thêm ở `sources.ts`.
 - Thêm bài so sánh: một file trong `server/learn/compares/`, thêm một dòng ở `index.ts`.
 - Thêm bài tương tác: một file trong `server/learn/lessons/`, thêm một dòng ở `index.ts`. Bài tự có trang `/learn/<chủ đề>/<bài>` và nút mở ở chương tương ứng.
-- Bộ dùng chung cho hình: `LearnFigure` (khung), `LearnSlider` (thanh kéo), `LearnSignalMap` (sơ đồ tín hiệu, tự xếp dọc trên điện thoại), `LearnSeaStrip` (thuyền), `useSignals` (đếm số lần chạy thật). Số trên hình phải đo từ code đang chạy, không ghi sẵn.
-- Thêm phần bấm thử: một component trong `app/components/learn/`, đặt tên cho nó ở `app/utils/learnDemos.ts`, rồi điền tên đó vào `demo`. Mỗi phần chỉ giải thích một ý và phải chạy đúng như lời nói, có test đi kèm.
+- Bộ dùng chung cho hình: `LearnFigure` (khung), `LearnSlider` (thanh kéo), `LearnPick` (chọn một trong vài cái), `LearnButton`, `LearnCodeLines` (code có dòng sáng), `LearnSignalMap` (sơ đồ tín hiệu, tự xếp dọc trên điện thoại), `LearnSeaStrip` (thuyền), `useSignals` (đếm số lần chạy thật). Số trên hình phải đo từ code đang chạy, không ghi sẵn.
+- Thêm phần bấm thử: một component trong `app/components/learn/`, đặt tên cho nó ở `app/utils/learnDemos.ts`, rồi điền tên đó vào `demos` của chương (hoặc `demo` của bài tương tác, bài so sánh). Chương nào cũng phải có ít nhất một hình, test sẽ báo nếu thiếu. Mỗi phần chỉ giải thích một ý và phải chạy đúng như lời nói, có test đi kèm.
 - Mỗi câu khẳng định phải có trong tài liệu chính thức ở `sources`; sửa nội dung thì đọc lại nguồn và đổi `checkedOn`.
 - Chỉ lấy thứ tự chủ đề từ lộ trình của F8 và ghi rõ nguồn trên trang. Không chép lời của khóa học.
 - `nexora` chỉ điền khi trang này thật sự dùng, và trỏ tới file có trên nhánh `main`.

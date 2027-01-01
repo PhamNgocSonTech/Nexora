@@ -44,7 +44,13 @@ describe('roadmap', () => {
   })
 
   it('names only demos that exist', () => {
-    for (const { demo } of [...chapters, ...sections, ...COMPARES]) if (demo) expect(DEMOS).toHaveProperty([demo])
+    const used = [...chapters.flatMap((c) => c.demos), ...[...sections, ...COMPARES].flatMap((x) => x.demo ?? [])]
+    for (const demo of used) expect(DEMOS).toHaveProperty([demo])
+    for (const key of Object.keys(DEMOS)) expect(used, `${key} is not shown anywhere`).toContain(key)
+  })
+
+  it('gives every chapter something to play with', () => {
+    for (const c of chapters) expect(c.demos.length, c.id).toBeGreaterThan(0)
   })
 
   it('is announced on its island with the right number of chapters', () => {

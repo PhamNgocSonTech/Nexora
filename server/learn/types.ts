@@ -9,8 +9,8 @@ export type Chapter = {
   sources: Source[]
   // Where this site really uses it. Leave out when it does not.
   nexora?: { text: string; file: string }
-  // A key of DEMOS in app/utils/learnDemos.ts.
-  demo?: string
+  // Keys of DEMOS in app/utils/learnDemos.ts. Every chapter has something to play with.
+  demos: string[]
 }
 
 export type Stage = { id: string; title: string; goal: string; chapters: Chapter[] }

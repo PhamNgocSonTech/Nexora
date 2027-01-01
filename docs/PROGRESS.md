@@ -234,6 +234,12 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 - [x] Khung bài và bộ hình dùng chung cho các bài sau
 - [ ] Bài tiếp: key trong danh sách, rồi hydration
 
+## 2027-01-01 — Chương nào cũng có hình để nghịch (branch `feat/learn-play-everywhere`)
+
+- [x] 17 hình mới, đủ cả 19 chương Vue và Nuxt; mỗi hình một ý, có test đi kèm
+- [x] Hình chạy thật: fetch, key, props, composable, Pinia, cuộn để nạp. Hình mô phỏng: server, router, cache, CSS scoped, phân quyền
+- [ ] Viết bài dài riêng cho key và hydration, như bài reactivity
+
 **Tồn đọng:**
 - [ ] Đua thuyền: Sơn không ưu tiên, thấy giống tính năng phụ thêm
 - [ ] Mang tính năng của Dream Diary sang blog (viết bài trên web, bài xem nhiều), cần đăng nhập trước
