@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { CORE, ISLANDS, STATE_LABEL } from '../app/utils/islands'
 import { POST_SEEDS } from '../server/db/blog-data'
-import { RELEASES, SOON, releaseDate } from '../shared/utils/releases'
+import { CHANGE_KINDS, RELEASES, SOON, releaseDate } from '../shared/utils/releases'
 import { PORTFOLIO } from '../server/db/portfolio-data'
 
 const FILE = 'README.md'
@@ -86,7 +86,7 @@ function posts() {
 }
 
 function news() {
-  const recent = RELEASES.slice(0, 5).map((r) => `- **Bản ${r.n}, ${releaseDate(r)}: ${r.title}.** ${r.changes.join(' ')}`)
+  const recent = RELEASES.slice(0, 5).map((r) => `- **Bản ${r.n}, ${releaseDate(r)}: ${r.title}.** ${CHANGE_KINDS.flatMap((k) => r[k.key] ?? []).join(' ')}`)
   return `${recent.join('\n')}\n\nSắp có: ${SOON.map((s) => s.title.charAt(0).toLowerCase() + s.title.slice(1)).join('; ')}.`
 }
 

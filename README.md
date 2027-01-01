@@ -37,11 +37,11 @@ Trang cá nhân của Sơn, vẽ thành một quần đảo: mỗi hòn đảo l
 
 <!-- auto:news -->
 
-- **Bản 12, 01/01/2027: Xem Nexora có gì mới.** Một bảng nhỏ kể các bản đã ra và những gì sắp có. Đang mở trang mà có bản mới thì được báo, bấm một cái là tải lại.
+- **Bản 12, 01/01/2027: Xem Nexora có gì mới.** Bảng kể lại từng bản đã ra, và những gì sắp có. Đang mở trang mà có bản mới thì được báo, bấm một cái là tải lại.
 - **Bản 11, 01/01/2027: Chương nào cũng có hình để nghịch.** Cả 19 chương Vue và Nuxt đều có hình để kéo và bấm. Bài dài đầu tiên: Vue biết phải vẽ lại chỗ nào bằng cách nào.
-- **Bản 10, 01/01/2027: Academy tách Vue và Nuxt.** Học Vue trước, rồi tới Nuxt, mỗi bên một lộ trình. So sánh Vue 2 với Vue 3, Options API với Composition API, Nuxt 3 với Nuxt 4.
-- **Bản 9, 01/01/2027: README mới trên GitHub.** README có ảnh, giới thiệu và cách chạy, danh sách tự cập nhật theo code.
-- **Bản 8, 31/12/2026: CV và trang Nexora chạy thế nào.** CV tiếng Việt và tiếng Anh, tự cập nhật theo FlowCV. Lộ trình học Vue và Nuxt đầu tiên. Gửi thử một request thật và xem nó đi qua những đâu.
+- **Bản 10, 01/01/2027: Academy tách Vue và Nuxt.** So sánh Vue 2 với Vue 3, Options API với Composition API, Nuxt 3 với Nuxt 4. Học Vue trước, rồi tới Nuxt, mỗi bên một lộ trình. Đảo Học đổi tên thành Academy.
+- **Bản 9, 01/01/2027: README mới trên GitHub.** README có ảnh, giới thiệu và cách chạy. Danh sách đảo, công nghệ và dự án trong README tự cập nhật theo code. File cấu hình mẫu ghi sai mật khẩu database, tải code về làm theo không chạy được.
+- **Bản 8, 31/12/2026: CV và trang Nexora chạy thế nào.** CV tiếng Việt và tiếng Anh, tự cập nhật theo FlowCV. Gửi thử một request thật và xem nó đi qua những đâu. Đảo mới với lộ trình học Vue và Nuxt. Bấm đống khối ở Playground thì chúng đổ, nắp hộp Buddio đóng mở được. Các đoạn văn trong blog dính sát vào nhau.
 
 Sắp có: bài dài về key và hydration; ảnh xem trước khi gửi link; viết bài ngay trên web; mở đảo Playground và Tools.
 

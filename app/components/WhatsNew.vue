@@ -4,6 +4,27 @@ const { incoming, checkedAt, dismissed } = useRelease()
 const { $checkRelease } = useNuxtApp()
 
 const tab = ref<'new' | 'soon'>('new')
+const picked = ref(CURRENT)
+const months = computed(() => {
+  const groups: { name: string; releases: Release[] }[] = []
+  for (const r of RELEASES) {
+    const [year, month] = r.date.split('-')
+    const name = `Tháng ${Number(month)}/${year}`
+    const last = groups.at(-1)
+    if (last?.name === name) last.releases.push(r)
+    else groups.push({ name, releases: [r] })
+  }
+  return groups
+})
+const island = computed(() => ISLANDS.find((i) => i.key === picked.value.island) ?? CORE)
+const groups = computed(() => CHANGE_KINDS.flatMap((k) => (picked.value[k.key]?.length ? [{ ...k, lines: picked.value[k.key]! }] : [])))
+
+const list = useTemplateRef<HTMLElement>('list')
+function pick(r: Release) {
+  picked.value = r
+  list.value?.scrollTo?.({ top: 0 })
+}
+
 const TABS = [
   { key: 'new', text: 'Mới cập nhật' },
   { key: 'soon', text: 'Sắp có' },
@@ -22,6 +43,7 @@ onMounted(() => {
 function onToggle(e: Event) {
   if ((e as ToggleEvent).newState !== 'open') return
   marked.value = seen.value
+  picked.value = CURRENT
   seen.value = CURRENT.n
   localStorage.setItem(SEEN, String(CURRENT.n))
   void $checkRelease?.()
@@ -51,42 +73,66 @@ const reload = () => location.reload()
     </button>
 
     <section id="whats-new" ref="panel" popover="auto" aria-label="Nexora có gì mới" class="panel" @toggle="onToggle">
-      <div class="flex max-h-[inherit] flex-col">
-        <header class="border-b border-slate-800 px-5 pb-0 pt-5">
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <h2 class="text-xl font-semibold text-slate-50">Nexora bản {{ CURRENT.n }}</h2>
-              <p v-if="incoming" class="mt-1 text-sm font-medium text-amber-300">Đã có bản mới hơn trên server.</p>
-              <p v-else-if="checkedAt" class="mt-1 flex items-center gap-1.5 text-sm text-slate-300"><Icon name="lucide:check" class="h-4 w-4 text-accent-hi" />Bạn đang ở bản mới nhất, kiểm tra lúc {{ clock }}</p>
-              <p v-else class="mt-1 text-sm text-slate-300">Ra ngày {{ releaseDate(CURRENT) }}</p>
-            </div>
-            <button type="button" popovertarget="whats-new" popovertargetaction="hide" aria-label="Đóng" class="-mr-2 -mt-1 rounded-md p-2 text-slate-300 transition-colors hover:text-slate-50"><Icon name="lucide:x" class="block h-5 w-5" /></button>
-          </div>
-          <button v-if="incoming" type="button" class="mt-4 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi" @click="reload">Tải lại để lấy bản mới</button>
-          <div ref="tabs" role="tablist" aria-label="Xem" class="mt-4 flex gap-6">
-            <button
-              v-for="t in TABS" :id="`whats-${t.key}`" :key="t.key" type="button" role="tab" :aria-selected="tab === t.key" :tabindex="tab === t.key ? 0 : -1" aria-controls="whats-list"
-              class="border-b-2 pb-3 pt-1 text-sm font-medium transition-colors" :class="tab === t.key ? 'border-accent text-slate-50' : 'border-transparent text-slate-400 hover:text-slate-100'"
-              @click="tab = t.key" @keydown.left.prevent="swap" @keydown.right.prevent="swap"
-            >{{ t.text }}</button>
-          </div>
-        </header>
+      <header class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 px-5 pt-5 sm:px-7 sm:pt-6">
+        <div class="min-w-0 flex-1">
+          <h2 class="text-2xl font-semibold text-slate-50">Nexora có gì mới</h2>
+          <p v-if="incoming" class="mt-1 text-sm font-medium text-amber-300">Bạn đang ở bản {{ CURRENT.n }}, server đã có bản mới hơn.</p>
+          <p v-else-if="checkedAt" class="mt-1 flex items-center gap-1.5 text-sm text-slate-300"><Icon name="lucide:check" class="h-4 w-4 shrink-0 text-emerald-400" />Bản {{ CURRENT.n }} là mới nhất, kiểm tra lúc {{ clock }}</p>
+          <p v-else class="mt-1 text-sm text-slate-300">Bạn đang ở bản {{ CURRENT.n }}</p>
+        </div>
+        <button type="button" popovertarget="whats-new" popovertargetaction="hide" aria-label="Đóng" class="-mr-2 rounded-md p-2 text-slate-300 transition-colors hover:text-slate-50"><Icon name="lucide:x" class="block h-5 w-5" /></button>
+        <button v-if="incoming" type="button" class="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi" @click="reload">Tải lại để lấy bản mới</button>
+      </header>
+      <div ref="tabs" role="tablist" aria-label="Xem" class="mt-3 flex gap-6 border-b border-slate-800 px-5 sm:px-7">
+        <button
+          v-for="t in TABS" :id="`whats-${t.key}`" :key="t.key" type="button" role="tab" :aria-selected="tab === t.key" :tabindex="tab === t.key ? 0 : -1" aria-controls="whats-list"
+          class="-mb-px border-b-2 pb-3 pt-1 text-sm font-medium transition-colors" :class="tab === t.key ? 'border-accent text-slate-50' : 'border-transparent text-slate-400 hover:text-slate-100'"
+          @click="tab = t.key" @keydown.left.prevent="swap" @keydown.right.prevent="swap"
+        >{{ t.text }}</button>
+      </div>
 
-        <div id="whats-list" role="tabpanel" :aria-labelledby="`whats-${tab}`" tabindex="0" class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6">
-          <ol v-if="tab === 'new'" class="divide-y divide-slate-800">
-            <li v-for="r in RELEASES" :key="r.n" class="py-5">
-              <p class="tabular flex items-center gap-2 text-sm text-slate-400">Bản {{ r.n }}, {{ releaseDate(r) }}<span v-if="r.n > marked" class="rounded bg-accent px-1.5 py-0.5 text-xs font-semibold text-slate-950">Chưa xem</span></p>
-              <h3 class="mt-1 font-semibold text-slate-50">{{ r.title }}</h3>
-              <ul class="mt-1.5 space-y-1 text-sm leading-relaxed text-slate-300"><li v-for="c in r.changes" :key="c">{{ c }}</li></ul>
-              <NuxtLink v-if="r.to" :to="r.to" class="mt-2 inline-block py-1 text-sm text-slate-100 underline decoration-accent underline-offset-4 transition-colors hover:text-accent-hi" @click="panel?.hidePopover()">Xem thử</NuxtLink>
+      <div class="body" :class="{ split: tab === 'new' }">
+        <nav v-if="tab === 'new'" aria-label="Các bản" class="rail">
+          <div v-for="m in months" :key="m.name" class="month">
+            <p class="month-name">{{ m.name }}</p>
+            <ul class="contents sm:block">
+              <li v-for="r in m.releases" :key="r.n">
+                <button type="button" :data-release="r.n" :aria-current="r.n === picked.n" class="pick" @click="pick(r)">
+                  <span class="tabular w-5 shrink-0 font-semibold">{{ r.n }}</span>
+                  <span class="name">{{ r.title }}</span>
+                  <span v-if="r.n > marked" class="ml-auto h-2 w-2 shrink-0 rounded-full bg-accent"><span class="sr-only">chưa xem</span></span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <div id="whats-list" ref="list" role="tabpanel" :aria-labelledby="`whats-${tab}`" tabindex="0" class="min-h-0 min-w-0 overflow-y-auto overscroll-contain">
+          <article v-if="tab === 'new'">
+            <div class="sea">
+              <div class="relative z-10 max-w-[60%]">
+                <p class="tabular text-sm text-cyan-100">Bản {{ picked.n }}, {{ releaseDate(picked) }}</p>
+                <h3 class="mt-1 text-xl font-semibold leading-snug text-white sm:text-2xl">{{ picked.title }}</h3>
+              </div>
+              <div :key="picked.n" class="art" :class="{ tall: island.key === 'core' }"><HomeIslandArt :island="island" water /></div>
+            </div>
+            <div class="space-y-7 px-5 py-6 sm:px-7">
+              <section v-for="g in groups" :key="g.key" class="group-row" :class="g.key">
+                <h4><span class="pill">{{ g.text }}</span></h4>
+                <ul class="line">
+                  <li v-for="l in g.lines" :key="l">{{ l }}</li>
+                </ul>
+              </section>
+              <NuxtLink v-if="picked.to" :to="picked.to" class="inline-flex items-center gap-2 rounded-lg border border-slate-600 px-4 py-2.5 text-sm font-medium text-slate-100 transition-colors hover:border-slate-400" @click="panel?.hidePopover()">Xem thử <Icon name="lucide:arrow-right" class="h-4 w-4" /></NuxtLink>
+            </div>
+          </article>
+
+          <ol v-else class="line soon px-5 py-7 sm:px-7">
+            <li v-for="(s, i) in SOON" :key="s.title">
+              <h3 class="font-semibold text-slate-50">{{ s.title }}<span v-if="!i" class="pill ml-3">Tiếp theo</span></h3>
+              <p class="mt-1 text-slate-300">{{ s.note }}</p>
             </li>
           </ol>
-          <ul v-else class="divide-y divide-slate-800">
-            <li v-for="s in SOON" :key="s.title" class="py-5">
-              <h3 class="font-semibold text-slate-50">{{ s.title }}</h3>
-              <p class="mt-1 text-sm leading-relaxed text-slate-300">{{ s.note }}</p>
-            </li>
-          </ul>
         </div>
       </div>
     </section>
@@ -141,17 +187,149 @@ const reload = () => location.reload()
 }
 .panel {
   position: fixed;
-  inset: auto auto 0 0;
+  inset: auto 0 0;
   width: 100%;
   max-width: 100vw;
-  max-height: 80dvh;
+  height: 88dvh;
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 1rem 1rem 0 0;
+  border-radius: 1.25rem 1.25rem 0 0;
   background: #0f172a;
   color: inherit;
-  box-shadow: 0 -8px 40px rgb(0 0 0 / 0.5);
+  box-shadow: 0 12px 60px rgb(0 0 0 / 0.55);
+  overflow: hidden;
+}
+.panel::backdrop {
+  background: rgb(2 6 23 / 0.6);
+}
+/* Only while open: a display of our own would show a closed popover. */
+.panel:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+.body {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+}
+.body.split {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+/* A strip of numbers on a phone, a list with names beside the release on wider screens. */
+.rail {
+  display: flex;
+  gap: 0.375rem;
+  overflow-x: auto;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid #1e293b;
+}
+.month {
+  display: contents;
+}
+.month-name,
+.name {
+  display: none;
+}
+.pick {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.5rem;
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  text-align: left;
+  transition: background-color 0.15s, color 0.15s;
+}
+.pick:hover {
+  color: #f8fafc;
+}
+.pick[aria-current='true'] {
+  background: #334155;
+  color: #f8fafc;
+}
+.sea {
+  --shelf: #5fe0dc;
+  --foam: #f0fdff;
+  position: relative;
+  display: flex;
+  min-height: 9.5rem;
+  align-items: center;
+  overflow: hidden;
+  padding: 1.25rem;
+  background: linear-gradient(100deg, #0c4a6e, #0e7490);
+}
+.art {
+  position: absolute;
+  right: 1rem;
+  top: 1.1rem;
+  width: 7.5rem;
+  animation: surface 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* The castle carries the logo above its roof. */
+.art.tall {
+  top: 2.4rem;
+  width: 6rem;
+}
+.group-row {
+  display: grid;
+  gap: 0.875rem;
+}
+.added {
+  --tone: 52 211 153;
+}
+.better {
+  --tone: 167 139 250;
+}
+.fixed {
+  --tone: 251 191 36;
+  position: static;
+}
+.soon {
+  --tone: var(--accent-hi);
+}
+.pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  background: rgb(var(--tone) / 0.16);
+  color: rgb(var(--tone));
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.line > li {
+  position: relative;
+  padding: 0 0 1.125rem 1.75rem;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+.line > li:last-child {
+  padding-bottom: 0;
+}
+.line > li::before {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  top: 0.55em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: rgb(var(--tone));
+}
+.line > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(0.5rem - 0.5px);
+  top: calc(0.55em + 0.875rem);
+  bottom: -0.15em;
+  width: 1px;
+  background: #334155;
+}
+.soon > li {
+  padding-bottom: 1.75rem;
 }
 .panel:popover-open {
   animation: rise 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -168,10 +346,48 @@ const reload = () => location.reload()
 }
 @media (min-width: 640px) {
   .panel {
-    inset: auto auto 1rem 1rem;
-    width: 25rem;
-    max-height: min(40rem, 82dvh);
-    border-radius: 1rem;
+    inset: 0;
+    width: min(56rem, calc(100vw - 3rem));
+    height: min(40rem, 86dvh);
+    margin: auto;
+    border-radius: 1.25rem;
+  }
+  .body.split {
+    grid-template: minmax(0, 1fr) / 17rem minmax(0, 1fr);
+  }
+  .rail {
+    display: block;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    padding: 1rem 0.75rem 1.5rem;
+    border-right: 1px solid #1e293b;
+    border-bottom: 0;
+  }
+  .month {
+    display: block;
+  }
+  .month + .month {
+    margin-top: 1.25rem;
+  }
+  .month-name {
+    display: block;
+    padding: 0 0.875rem 0.375rem;
+    color: #94a3b8;
+    font-size: 0.8125rem;
+  }
+  .name {
+    display: block;
+    line-height: 1.4;
+  }
+  .sea {
+    padding: 1.5rem 1.75rem;
+  }
+  .art {
+    right: 2.25rem;
+    top: 1.1rem;
+  }
+  .group-row {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
   }
   .notice {
     right: auto;
@@ -184,7 +400,14 @@ const reload = () => location.reload()
     opacity: 0.4;
   }
 }
+@keyframes surface {
+  from {
+    transform: translateY(1.5rem);
+    opacity: 0.3;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .art,
   .panel:popover-open,
   .notice {
     animation: none;

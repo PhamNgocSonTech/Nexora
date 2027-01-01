@@ -68,7 +68,7 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - `/cv` là tờ giấy trắng, chữ thật, một cột, để máy lọc hồ sơ đọc được. Không thêm hình trang trí.
 
 ## Có gì mới
-- Mỗi PR thêm một mục ở đầu `shared/utils/releases.ts`, viết cho người xem trang, không dùng từ của commit. Trang web và README cùng đọc từ đây.
+- Mỗi PR thêm một mục ở đầu `shared/utils/releases.ts`, viết cho người xem trang, không dùng từ của commit. Chia vào `added` (Mới), `better` (Cải thiện), `fixed` (Sửa lỗi), và chọn `island` là đảo thay đổi nhiều nhất. Trang web và README cùng đọc từ đây.
 - `SOON` chỉ ghi việc đã chốt, xong thì xóa khỏi danh sách.
 - Nút nằm ở lề trái dưới từ 1280px trở lên, hẹp hơn thì ở cuối trang. Báo bản mới bằng thanh nhỏ, không chặn màn hình, không tự tải lại khi khách đang xem.
 
