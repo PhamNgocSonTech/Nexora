@@ -20,6 +20,20 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.12.0',
+    date: '2027-01-01',
+    title: 'Giao diện theo dịp, nền sáng và tối',
+    island: 'core',
+    to: '/',
+    added: [
+      'Trang tự đổi giao diện vào các dịp lễ như Năm mới, Tết, Trung thu, Halloween, Giáng sinh, và các giải thể thao lớn.',
+      'Nền sáng cho toàn trang. Mặc định theo thiết bị, chọn lại ở đầu trang hoặc cuối trang.',
+      'Có thể tắt hiệu ứng theo dịp, trang ghi nhớ lựa chọn.',
+    ],
+    better: ['Quần đảo ở trang chủ chuyển động mượt hơn.'],
+    fixed: ['Mặt biển ở trang báo lỗi hiện thành các sọc dọc.'],
+  },
+  {
     version: '0.11.0',
     date: '2027-01-01',
     title: 'CV đồng nhất và ảnh xem trước',

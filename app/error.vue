@@ -11,8 +11,8 @@ const leave = (to: string) => clearError({ redirect: to })
 
 <template>
   <NuxtLayout>
-    <div class="sea relative overflow-hidden" data-sky="day">
-      <div class="waves calm" aria-hidden="true" />
+    <div class="sea dark-scene relative overflow-hidden" data-sky="day">
+      <div class="calm absolute inset-0" aria-hidden="true"><div class="waves" /></div>
       <div class="container-page relative grid min-h-[34rem] items-center gap-10 py-16 md:grid-cols-[minmax(0,1fr)_24rem]">
         <div>
           <h1 class="max-w-[14ch] text-4xl font-semibold leading-[1.1] tracking-display text-white sm:text-6xl">{{ lost ? 'Vùng biển này chưa có đảo nào' : 'Nexora đang gặp sự cố' }}</h1>
@@ -20,7 +20,7 @@ const leave = (to: string) => clearError({ redirect: to })
             {{ lost ? 'Địa chỉ này không tồn tại, hoặc trang đã được chuyển đi.' : 'Trang chưa tải được. Bạn thử lại sau ít phút, hoặc quay về trang chủ.' }}
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <button type="button" class="rounded-lg bg-white px-5 py-3 text-sm font-medium text-slate-950 transition-colors hover:bg-cyan-50" @click="leave('/')">Về trang chủ</button>
+            <button type="button" class="rounded-lg bg-white px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-cyan-50" @click="leave('/')">Về trang chủ</button>
             <button v-for="l in [['/portfolio', 'Portfolio'], ['/blog', 'Blog'], ['/learn', 'Academy']]" :key="l[0]" type="button" class="rounded-lg bg-slate-950/50 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-slate-950/70" @click="leave(l[0]!)">{{ l[1] }}</button>
           </div>
         </div>

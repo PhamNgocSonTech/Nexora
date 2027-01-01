@@ -60,7 +60,7 @@ const BOATS = [
   display: block;
   height: 100%;
 }
-.harbour :deep(svg) {
+.harbour :deep(.stack) {
   width: 86%;
   margin: -9% auto 0;
 }

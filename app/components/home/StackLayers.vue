@@ -51,7 +51,7 @@ const indexOf = (rendered: number) => LAYERS.length - 1 - rendered
         @pointerenter="active = i"
         @pointerleave="active = null"
       >
-        <dt class="text-lg font-semibold" :style="{ color: l.color }">{{ l.name }}</dt>
+        <dt class="text-lg font-semibold text-tint" :style="{ '--c': l.color }">{{ l.name }}</dt>
         <dd>
           <span class="block text-slate-100">{{ l.tech }}</span>
           <span class="mt-1 block text-slate-400">{{ l.note }}</span>

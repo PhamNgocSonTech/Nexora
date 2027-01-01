@@ -37,11 +37,11 @@ Trang cá nhân của Sơn, vẽ thành một quần đảo: mỗi hòn đảo l
 
 <!-- auto:news -->
 
+- **v0.12.0, 01/01/2027: Giao diện theo dịp, nền sáng và tối.** Trang tự đổi giao diện vào các dịp lễ như Năm mới, Tết, Trung thu, Halloween, Giáng sinh, và các giải thể thao lớn. Nền sáng cho toàn trang. Mặc định theo thiết bị, chọn lại ở đầu trang hoặc cuối trang. Có thể tắt hiệu ứng theo dịp, trang ghi nhớ lựa chọn. Quần đảo ở trang chủ chuyển động mượt hơn. Mặt biển ở trang báo lỗi hiện thành các sọc dọc.
 - **v0.11.0, 01/01/2027: CV đồng nhất và ảnh xem trước.** Gửi link của bất kỳ trang nào cũng có ảnh xem trước riêng, vẽ từ chính hòn đảo của trang đó. Trang báo lỗi mới khi địa chỉ không tồn tại. CV hiển thị đúng nội dung, thứ tự và kiểu trình bày của bản gốc trên FlowCV. Biểu tượng đi kèm trang thay vì tải từ dịch vụ ngoài, nên trang hiện nhanh hơn. Một link mã nguồn trong Academy không mở được.
 - **v0.10.0, 01/01/2027: Nhật ký phiên bản.** Nhật ký từng phiên bản và những tính năng sắp có. Thông báo khi có phiên bản mới, tải lại chỉ với một lần nhấn. Nexora có số phiên bản chính thức, đồng bộ với tag trên GitHub.
 - **v0.9.0, 01/01/2027: Minh họa tương tác cho mọi chương.** 19 chương Vue và Nuxt đều có minh họa tương tác. Bài tương tác chuyên sâu đầu tiên: cơ chế reactivity của Vue.
 - **v0.8.0, 01/01/2027: Academy tách Vue và Nuxt.** So sánh Vue 2 với Vue 3, Options API với Composition API, Nuxt 3 với Nuxt 4. Học Vue trước, rồi tới Nuxt, mỗi bên một lộ trình. Đảo Học đổi tên thành Academy.
-- **v0.7.1, 01/01/2027: README mới trên GitHub.** README có ảnh, giới thiệu và cách chạy. Danh sách đảo, công nghệ và dự án trong README tự cập nhật theo code. File cấu hình mẫu ghi sai mật khẩu database, tải code về làm theo không chạy được.
 
 Sắp có: bài tương tác về key và hydration; viết bài ngay trên web; mở đảo Playground và Tools.
 

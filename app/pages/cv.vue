@@ -102,28 +102,28 @@ useSeoMeta({
   border-radius: 0.6rem;
   padding: 0 0.9rem;
   font-size: 0.9375rem;
-  color: rgb(226 232 240);
+  color: rgb(var(--slate-200));
   transition: background-color 200ms;
 }
 .tool:first-child {
   margin-left: -0.9rem;
 }
 .tool:hover {
-  background: rgb(15 23 42);
+  background: rgb(var(--slate-900));
 }
 .main {
   background: rgb(var(--accent));
   font-weight: 500;
-  color: rgb(2 6 23);
+  color: #020617;
 }
 .main:hover {
-  background: rgb(var(--accent-hi));
+  background: rgb(var(--accent-hover));
 }
 .note {
   margin: 1.25rem auto 0;
   max-width: 52rem;
   font-size: 0.875rem;
-  color: rgb(148 163 184);
+  color: rgb(var(--slate-400));
 }
 
 /* The look of the CV on FlowCV: its font, sizes, colours and spacing. */

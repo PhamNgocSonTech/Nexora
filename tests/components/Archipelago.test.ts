@@ -21,9 +21,9 @@ describe('Archipelago', () => {
     const wrapper = await mountSuspended(Archipelago)
     const site = wrapper.get('button.isle')
     await site.trigger('click')
-    expect(wrapper.findAll('svg.toppled')).toHaveLength(1)
+    expect(wrapper.findAll('.stack.toppled')).toHaveLength(1)
     await site.trigger('click')
-    expect(wrapper.findAll('svg.toppled')).toHaveLength(0)
+    expect(wrapper.findAll('.stack.toppled')).toHaveLength(0)
   })
 
   it('opens the roof before going into the portfolio', async () => {
@@ -31,7 +31,7 @@ describe('Archipelago', () => {
     await wrapper.get('a.isle[href="/portfolio"]').trigger('click')
 
     expect(wrapper.get('.scene').classes()).toContain('entering')
-    expect(wrapper.findAll('svg.open')).toHaveLength(1)
+    expect(wrapper.findAll('.stack.open')).toHaveLength(1)
     expect(wrapper.emitted('depart')).toHaveLength(1)
   })
 })

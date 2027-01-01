@@ -46,11 +46,11 @@ const summary = computed(() => props.nodes.map((n) => `${n.label}: ${n.value}`).
       class="mx-auto w-full" :class="v.tall ? 'sm:hidden' : 'hidden sm:block'" :style="{ maxWidth: `${v.width}px` }"
     >
       <g v-for="w in v.wires" :key="w.key" fill="none" stroke-linecap="round">
-        <path :d="w.d" stroke="#475569" stroke-width="2" />
+        <path :d="w.d" stroke="rgb(var(--slate-600))" stroke-width="2" />
         <path v-if="w.lit" :key="round" :d="w.d" pathLength="1" class="pulse" :style="{ animationDelay: `${w.delay}s` }" />
       </g>
       <g v-for="n in v.nodes" :key="n.id" :transform="`translate(${n.x} ${n.y})`" :data-node="n.id" :data-fired="fired.includes(n.id)">
-        <rect :width="v.w" :height="v.h" rx="10" fill="#020617" stroke="#334155" stroke-width="1.5" />
+        <rect :width="v.w" :height="v.h" rx="10" fill="rgb(var(--slate-950))" stroke="rgb(var(--slate-700))" stroke-width="1.5" />
         <rect v-if="fired.includes(n.id)" :key="round" :width="v.w" :height="v.h" rx="10" class="lit" :style="{ animationDelay: `${n.col * STEP}s` }" />
         <text :x="v.tall ? 10 : 15" y="23" class="label" :class="{ small: v.tall }">{{ n.label }}</text>
         <text :x="v.tall ? 10 : 15" y="45" class="value" :class="{ small: v.tall }">{{ n.value }}</text>
@@ -63,16 +63,16 @@ const summary = computed(() => props.nodes.map((n) => `${n.label}: ${n.value}`).
 <style scoped>
 .label {
   font: 500 13px 'JetBrains Mono', ui-monospace, monospace;
-  fill: #cbd5e1;
+  fill: rgb(var(--slate-300));
 }
 .value {
   font-size: 17px;
   font-weight: 600;
-  fill: #f8fafc;
+  fill: rgb(var(--slate-50));
 }
 .runs {
   font-size: 12.5px;
-  fill: #94a3b8;
+  fill: rgb(var(--slate-400));
   font-variant-numeric: tabular-nums;
 }
 .label.small {

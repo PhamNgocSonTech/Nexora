@@ -33,7 +33,7 @@ function flip() {
 
 <template>
   <figure ref="root">
-    <div class="desk" aria-hidden="true">
+    <div class="desk dark-scene" aria-hidden="true">
       <span class="sun" />
       <span class="wave wave-a" />
       <span class="wave wave-b" />

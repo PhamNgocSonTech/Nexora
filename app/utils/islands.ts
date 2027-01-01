@@ -1,6 +1,6 @@
 import type { Rank } from '#shared/utils/timeline'
 import {
-  blob, box, circle, cyl, floor, lamp, lit, loft, palm, poly, pyramid, roundRect, scale, shade, slab, tree, wallL, wallR, worker,
+  blob, box, circle, cyl, floor, kind, lamp, lit, loft, palm, poly, pyramid, roundRect, scale, shade, slab, tree, wallL, wallR, worker,
   type Face, type P2,
 } from './iso'
 
@@ -193,6 +193,18 @@ const HARBOR_COASTS: Record<Rank, P2[]> = {
 }
 const HARBOR_RISE: Record<Rank, number> = { 0: 0.35, 1: 0.5, 2: 0.9, 3: 1.3, 4: 1.5 }
 
+// Where the lamps stand. Each occasion hangs something on them.
+export const LAMPS: Record<IslandKey, P2[]> = {
+  core: [[3.8, -3.6], [-3.7, 3.7], [3.8, 3.7]],
+  portfolio: [[2.95, 0.7], [-1.5, 1.6]],
+  blog: [[-2, 1], [1.3, 2.7]],
+  learn: [[2.3, 1.1]],
+  buddio: [[2.9, 1.9]],
+  playground: [[2.8, -1.5]],
+  tools: [[3, -2.8], [0.4, 3]],
+  crm: [[-3.1, 2.3]],
+}
+
 export const coastOf = (i: Island, w: World = QUIET_WORLD) => (i.key === 'core' ? HARBOR_COASTS[w.rank ?? TODAY] : COASTS[i.key])
 export const riseOf = (i: Island, w: World = QUIET_WORLD) => (i.key === 'core' ? HARBOR_RISE[w.rank ?? TODAY] : i.rise)
 
@@ -206,7 +218,7 @@ function pier(side: 'x+' | 'x-' | 'y+' | 'y-', edge: number, rise: number): Face
 function land(i: Island): Face[] {
   const coast = COASTS[i.key]
   const h = i.rise
-  const top = (k: number, c: string) => floor(scale(coast, k), 0, c)
+  const top = (k: number, c: string): Face => ({ ...floor(scale(coast, k), 0, c), kind: 'ground' })
   if (i.key === 'blog')
     return [
       ...pier('x-', 4.1, h),
@@ -218,7 +230,7 @@ function land(i: Island): Face[] {
     return [
       ...pier('y-', 4.1, h),
       ...loft(coast, -h, h, SAND, 0.95),
-      ...cyl(0, 0, 3.45, 0, 0.14, i.ground),
+      ...kind('ground', cyl(0, 0, 3.45, 0, 0.14, i.ground)),
     ]
   const rim = i.state === 'building' ? (i.key === 'tools' ? STEEL : '#80603f') : SAND
   return [
@@ -227,6 +239,12 @@ function land(i: Island): Face[] {
     ...(i.key === 'portfolio' ? pier('y+', 4.1, h) : []),
     ...(i.key === 'learn' ? pier('y+', 3.45, h) : []),
   ]
+}
+
+// Half of the gallery's flat roof. Snow lies on its top only.
+const slabRoof = (x: number, c: string): Face[] => {
+  const faces = box(x, -3.2, 2.7, 2.9, 3.8, 0.4, c)
+  return [...faces.slice(0, -1), ...kind('roof', faces.slice(-1))]
 }
 
 // What shows through the open roof: two walls with paintings and a lit floor.
@@ -251,21 +269,21 @@ const MARBLE = '#f3effc'
 function harborLand(rank: Rank, ground: string): Face[] {
   const coast = HARBOR_COASTS[rank]
   const h = HARBOR_RISE[rank]
-  const top = (k: number, c: string) => floor(scale(coast, k), 0, c)
+  const top = (k: number, c: string): Face => ({ ...floor(scale(coast, k), 0, c), kind: 'ground' })
   if (rank === 0) return [...loft(coast, -h, h, SAND, 0.94), top(0.7, '#8fae6a')]
   if (rank === 1) return [...pier('x+', 3.2, h), ...loft(coast, -h, h, SAND, 0.96), top(0.86, '#6fa56c'), ...pier('y+', 3.2, h)]
   const edge = rank === 2 ? 4 : 4.7
   const back = [...pier('x-', edge, h), ...pier('y-', edge, h)]
   const front = [...pier('x+', edge, h), ...pier('y+', edge, h)]
   if (rank === 2) return [...back, ...loft(coast, -h, h, '#9a8c7a'), top(0.92, '#4f9a74'), ...front]
-  const yard = floor(roundRect(-4, 0.2, 8, 3.7, 0.4), 0, shade(ground, rank === 4 ? 0.72 : 0.8))
+  const yard: Face = { ...floor(roundRect(-4, 0.2, 8, 3.7, 0.4), 0, shade(ground, rank === 4 ? 0.72 : 0.8)), kind: 'ground' }
   if (rank === 3) return [...back, ...loft(coast, -h, h, '#a3b1c6'), top(0.93, ground), yard, ...front]
   return [
     ...back,
     ...loft(coast, -h, h * 0.62, '#b9aede'),
     ...loft(scale(coast, 1.012), -h * 0.38, h * 0.16, GOLD),
     ...loft(coast, -h * 0.22, h * 0.22, MARBLE),
-    top(0.95, GOLD),
+    floor(scale(coast, 0.95), 0, GOLD),
     top(0.925, '#149a70'),
     floor(roundRect(-4.08, 0.12, 8.16, 3.86, 0.45), 0, GOLD),
     yard,
@@ -334,7 +352,7 @@ function house(x: number, y: number, roof: string, z = 0): Face[] {
     window(wallL(y + 1.1, x + 0.15, z + 0.25, 0.4, 0.36, '#fde68a')),
     wallL(y + 1.1, x + 0.75, z, 0.32, 0.58, '#5b4632'),
     window(wallR(x + 1.25, y + 0.35, z + 0.25, 0.4, 0.36, '#fde68a')),
-    ...pyramid(x - 0.14, y - 0.14, z + 0.8, 1.53, 1.38, 0.72, roof),
+    ...kind('roof', pyramid(x - 0.14, y - 0.14, z + 0.8, 1.53, 1.38, 0.72, roof)),
   ]
 }
 
@@ -378,7 +396,7 @@ const BASE = 1.27
 const spire = (x: number, y: number, h: number, roof: string): Face[] => [
   ...cyl(x, y, 0.55, BASE, h, MARBLE),
   ...cyl(x, y, 0.66, BASE + h, 0.16, GOLD),
-  ...loft(circle(x, y, 0.64), BASE + 0.16 + h, 1.35, roof, 0),
+  ...kind('roof', loft(circle(x, y, 0.64), BASE + 0.16 + h, 1.35, roof, 0)),
   ...lit(cyl(x, y, 0.1, BASE + 1.5 + h, 0.22, '#fde68a')),
 ]
 
@@ -394,7 +412,7 @@ function palace(x: number, y: number): Face[] {
     ...box(x + 0.4, y + 0.35, z + 2.6, 1.9, 1.8, 1.3, MARBLE),
     ...lit([wallL(y + 2.15, x + 0.95, z + 2.95, 0.8, 0.65, '#fde68a'), wallR(x + 2.3, y + 0.85, z + 2.95, 0.8, 0.65, '#fde68a')]),
     ...box(x + 0.3, y + 0.25, z + 3.9, 2.1, 2, 0.18, GOLD),
-    ...loft([[x + 0.45, y + 0.4], [x + 2.25, y + 0.4], [x + 2.25, y + 2.1], [x + 0.45, y + 2.1]], z + 4.08, 1.1, '#7c3aed', 0.18),
+    ...kind('roof', loft([[x + 0.45, y + 0.4], [x + 2.25, y + 0.4], [x + 2.25, y + 2.1], [x + 0.45, y + 2.1]], z + 4.08, 1.1, '#7c3aed', 0.18)),
     ...box(x + 1.18, y + 1.08, z + 5.18, 0.34, 0.34, 0.12, GOLD),
   ]
 }
@@ -499,8 +517,8 @@ const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
       ],
     },
     // Two halves, so the roof can slide open when someone comes in.
-    { cls: 'roof roof-l', faces: [...box(-3.2, -3.2, 2.7, 2.9, 3.8, 0.4, c), ...lit(box(-2.1, -2.2, 3.1, 1.5, 1.5, 0.4, '#fef3c7'))] },
-    { cls: 'roof roof-r', faces: [...box(-0.3, -3.2, 2.7, 2.9, 3.8, 0.4, c), ...lit(box(0, -2.2, 3.1, 1.5, 1.5, 0.4, '#fef3c7'))] },
+    { cls: 'roof roof-l', faces: [...slabRoof(-3.2, c), ...lit(box(-2.1, -2.2, 3.1, 1.5, 1.5, 0.4, '#fef3c7'))] },
+    { cls: 'roof roof-r', faces: [...slabRoof(-0.3, c), ...lit(box(0, -2.2, 3.1, 1.5, 1.5, 0.4, '#fef3c7'))] },
     {
       faces: [
         ...lamp(2.95, 0.7),
@@ -530,7 +548,7 @@ const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
       {
         faces: [
           ...loft(blob(-1.1, -1.2, 2.25, [0.03, 0.03], 18), 0, B, ROCK, 0.9),
-          floor(blob(-1.1, -1.2, 1.95, [0.03, 0.03], 18), B, shade(ground, 1.12)),
+          { ...floor(blob(-1.1, -1.2, 1.95, [0.03, 0.03], 18), B, shade(ground, 1.12)), kind: 'ground' },
           ...cyl(-1.1, -1.2, 1.35, B, 0.25, STEEL),
           ...cyl(-1.1, -1.2, 1.15, B + 0.25, 1.15, CREAM, 1.05),
           ...cyl(-1.1, -1.2, 1.05, B + 1.4, 1.05, c, 0.95),
@@ -574,14 +592,14 @@ const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
           ...tree(-2.7, -1.6, 0.8, PINE),
           ...tree(2.5, -1.8, 0.8, PINE),
           ...box(-2.1, -2.2, 0, 4.2, 1.9, 1.5, CREAM),
-          ...pyramid(-2.3, -2.4, 1.5, 4.6, 2.3, 1.15, c),
+          ...kind('roof', pyramid(-2.3, -2.4, 1.5, 4.6, 2.3, 1.15, c)),
           ...[-1.8, 1].map((x) => window(wallL(-0.3, x, 0.55, 0.75, 0.6, '#fde68a'))),
           window(wallR(2.1, -1.6, 0.55, 0.75, 0.6, '#fde68a')),
           // The bell tower, with the door at its foot.
           ...box(-0.6, -0.9, 0, 1.2, 1, 2.7, shade(CREAM, 1.3)),
           wallL(0.1, -0.3, 0, 0.6, 0.95, '#7a4a2b'),
           ...lit([wallL(0.1, -0.24, 1.85, 0.48, 0.55, '#fef3c7')]),
-          ...pyramid(-0.75, -1.05, 2.7, 1.5, 1.3, 1.1, c),
+          ...kind('roof', pyramid(-0.75, -1.05, 2.7, 1.5, 1.3, 1.1, c)),
           ...lamp(2.3, 1.1),
           ...box(-0.95, 0.85, 0, 2.2, 1.4, 0.46, STEEL),
           ...page(1),
@@ -626,7 +644,7 @@ const art: Record<IslandKey, (i: Island, w: World) => Layer[]> = {
     { glow: [[2.7, -1.3, 1.6]] },
     {
       faces: [
-        floor(blob(-0.4, -0.5, 2.9, [0.03, 0.02], 22), 0, '#7a5b8c'),
+        { ...floor(blob(-0.4, -0.5, 2.9, [0.03, 0.02], 22), 0, '#7a5b8c'), kind: 'ground' },
         ...tree(-3.3, -1.1, 0.8, PINE),
         ...lamp(2.8, -1.5),
         ...box(-2.4, -2.4, 0, 1.8, 1.8, 1.8, c),

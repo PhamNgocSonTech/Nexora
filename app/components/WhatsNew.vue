@@ -87,7 +87,7 @@ const reload = () => location.reload()
     <button type="button" popovertarget="whats-new" class="edge" :class="{ hello, away }" :aria-label="`Có gì mới, Nexora v${CURRENT.version}`" @focus="away = false">
       <Icon name="lucide:sparkles" class="h-5 w-5 shrink-0 text-accent-hi" />
       <span class="edge-text"><span>Có gì mới</span></span>
-      <span v-if="unread" class="tabular absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-semibold text-slate-950">{{ unread }}</span>
+      <span v-if="unread" class="tabular absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-semibold text-ink">{{ unread }}</span>
     </button>
 
     <section id="whats-new" ref="panel" popover="auto" aria-label="Nexora có gì mới" class="panel" @toggle="onToggle">
@@ -99,7 +99,7 @@ const reload = () => location.reload()
           <p v-else class="mt-1 text-sm text-slate-300">Phiên bản v{{ CURRENT.version }}</p>
         </div>
         <button type="button" popovertarget="whats-new" popovertargetaction="hide" aria-label="Đóng" class="-mr-2 rounded-md p-2 text-slate-300 transition-colors hover:text-slate-50"><Icon name="lucide:x" class="block h-5 w-5" /></button>
-        <button v-if="incoming" type="button" class="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi" @click="reload">Tải lại để cập nhật</button>
+        <button v-if="incoming" type="button" class="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-accent-hover" @click="reload">Tải lại để cập nhật</button>
       </header>
       <div ref="tabs" role="tablist" aria-label="Xem" class="mt-3 flex gap-6 border-b border-slate-800 px-5 sm:px-7">
         <button
@@ -127,7 +127,7 @@ const reload = () => location.reload()
 
         <div id="whats-list" ref="list" role="tabpanel" :aria-labelledby="`whats-tab-${tab}`" tabindex="0" class="min-h-0 min-w-0 overflow-y-auto overscroll-contain">
           <article v-if="tab === 'new'">
-            <div class="sea">
+            <div class="sea dark-scene">
               <div class="relative z-10 max-w-[60%]">
                 <p class="tabular text-sm text-cyan-100">v{{ picked.version }}, {{ releaseDate(picked) }}</p>
                 <h3 class="mt-1 text-xl font-semibold leading-snug text-white sm:text-2xl">{{ picked.title }}</h3>
@@ -160,7 +160,7 @@ const reload = () => location.reload()
         <p class="font-semibold text-slate-50">{{ isNext ? `Đã có Nexora v${incoming.version}` : 'Nexora vừa được cập nhật' }}</p>
         <p class="mt-1 text-sm leading-relaxed text-slate-300">{{ isNext ? incoming.title : 'Tải lại để dùng phiên bản mới nhất.' }}</p>
         <div class="mt-3 flex gap-3">
-          <button type="button" class="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi" @click="reload">Tải lại</button>
+          <button type="button" class="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-accent-hover" @click="reload">Tải lại</button>
           <button type="button" class="rounded-lg px-3 py-2.5 text-sm text-slate-200 transition-colors hover:text-slate-50" @click="dismissed = true">Để sau</button>
         </div>
       </div>
@@ -177,18 +177,18 @@ const reload = () => location.reload()
   display: inline-flex;
   align-items: center;
   padding: 0.6875rem;
-  border: 1px solid #475569;
+  border: 1px solid rgb(var(--slate-600));
   border-radius: 0.875rem;
-  background: #0f172a;
-  color: #f1f5f9;
+  background: rgb(var(--slate-900));
+  color: rgb(var(--slate-100));
   font-size: 0.875rem;
   font-weight: 500;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.45);
   transition: background-color 0.2s, border-color 0.2s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
 }
 .edge:hover {
-  border-color: #94a3b8;
-  background: #1e293b;
+  border-color: rgb(var(--slate-400));
+  background: rgb(var(--slate-800));
 }
 /* Opens to its name by animating the column, so the width follows the words. */
 .edge-text {
@@ -228,13 +228,13 @@ const reload = () => location.reload()
   padding: 0;
   border: 0;
   border-radius: 1.25rem 1.25rem 0 0;
-  background: #0f172a;
+  background: rgb(var(--slate-900));
   color: inherit;
   box-shadow: 0 12px 60px rgb(0 0 0 / 0.55);
   overflow: hidden;
 }
 .panel::backdrop {
-  background: rgb(2 6 23 / 0.6);
+  background: rgb(var(--slate-950) / 0.6);
 }
 /* Only while open: a display of our own would show a closed popover. */
 .panel:popover-open {
@@ -255,7 +255,7 @@ const reload = () => location.reload()
   gap: 0.375rem;
   overflow-x: auto;
   padding: 0.75rem 1.25rem;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid rgb(var(--slate-800));
 }
 .month {
   display: contents;
@@ -271,17 +271,17 @@ const reload = () => location.reload()
   gap: 0.75rem;
   padding: 0.625rem 0.875rem;
   border-radius: 0.5rem;
-  color: #cbd5e1;
+  color: rgb(var(--slate-300));
   font-size: 0.875rem;
   text-align: left;
   transition: background-color 0.15s, color 0.15s;
 }
 .pick:hover {
-  color: #f8fafc;
+  color: rgb(var(--slate-50));
 }
 .pick[aria-current='true'] {
-  background: #334155;
-  color: #f8fafc;
+  background: rgb(var(--slate-700));
+  color: rgb(var(--slate-50));
 }
 .sea {
   --shelf: #5fe0dc;
@@ -311,13 +311,13 @@ const reload = () => location.reload()
   gap: 0.875rem;
 }
 .added {
-  --tone: 52 211 153;
+  --tone: var(--emerald-400);
 }
 .better {
-  --tone: 167 139 250;
+  --tone: var(--violet-400);
 }
 .fixed {
-  --tone: 251 191 36;
+  --tone: var(--amber-300);
   position: static;
 }
 .soon {
@@ -336,7 +336,7 @@ const reload = () => location.reload()
 .line > li {
   position: relative;
   padding: 0 0 1.125rem 1.75rem;
-  color: #e2e8f0;
+  color: rgb(var(--slate-200));
   line-height: 1.6;
 }
 .line > li:last-child {
@@ -359,7 +359,7 @@ const reload = () => location.reload()
   top: calc(0.55em + 0.875rem);
   bottom: -0.15em;
   width: 1px;
-  background: #334155;
+  background: rgb(var(--slate-700));
 }
 .soon > li {
   padding-bottom: 1.75rem;
@@ -373,7 +373,7 @@ const reload = () => location.reload()
   z-index: 50;
   padding: 1.25rem;
   border-radius: 1rem;
-  background: #1e293b;
+  background: rgb(var(--slate-800));
   box-shadow: 0 8px 32px rgb(0 0 0 / 0.5);
   animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -393,7 +393,7 @@ const reload = () => location.reload()
     overflow: hidden auto;
     overscroll-behavior: contain;
     padding: 1rem 0.75rem 1.5rem;
-    border-right: 1px solid #1e293b;
+    border-right: 1px solid rgb(var(--slate-800));
     border-bottom: 0;
   }
   .month {
@@ -405,7 +405,7 @@ const reload = () => location.reload()
   .month-name {
     display: block;
     padding: 0 0.875rem 0.375rem;
-    color: #94a3b8;
+    color: rgb(var(--slate-400));
     font-size: 0.8125rem;
   }
   .name {

@@ -44,7 +44,7 @@ const KIND = { job: 'Đi làm', school: 'Đi học', own: 'Dự án cá nhân' }
   top: 0.8rem;
   bottom: -0.8rem;
   width: 1px;
-  background: rgb(51 65 85);
+  background: rgb(var(--slate-700));
 }
 .journey > li:last-child::before {
   display: none;
@@ -54,9 +54,9 @@ const KIND = { job: 'Đi làm', school: 'Đi học', own: 'Dự án cá nhân' }
   width: 0.75rem;
   height: 0.75rem;
   margin-left: -0.375rem;
-  border: 2px solid rgb(100 116 139);
+  border: 2px solid rgb(var(--slate-500));
   border-radius: 50%;
-  background: rgb(2 6 23);
+  background: rgb(var(--slate-950));
 }
 .journey > .job::after {
   border-color: rgb(var(--accent));
@@ -66,7 +66,7 @@ const KIND = { job: 'Đi làm', school: 'Đi học', own: 'Dự án cá nhân' }
   border-color: rgb(var(--accent));
 }
 .when {
-  color: rgb(203 213 225);
+  color: rgb(var(--slate-300));
   line-height: 1.7;
 }
 h3 {
@@ -77,14 +77,14 @@ h3 {
   font-size: 1.125rem;
   line-height: 1.5;
   letter-spacing: -0.01em;
-  color: rgb(226 232 240);
+  color: rgb(var(--slate-200));
 }
 .job h3,
 .school h3 {
   font-size: 1.5rem;
   line-height: 1.2;
   letter-spacing: -0.025em;
-  color: rgb(248 250 252);
+  color: rgb(var(--slate-50));
 }
 h3 a {
   text-decoration: underline;
@@ -99,11 +99,11 @@ h3 a:hover {
   font-size: 0.875rem;
   font-weight: 400;
   letter-spacing: 0;
-  color: rgb(148 163 184);
+  color: rgb(var(--slate-400));
 }
 .role {
   margin-top: 0.15rem;
-  color: rgb(203 213 225);
+  color: rgb(var(--slate-300));
 }
 .what ul {
   margin-top: 0.9rem;
@@ -113,7 +113,7 @@ h3 a:hover {
   list-style: disc;
   padding-left: 1.1rem;
   line-height: 1.6;
-  color: rgb(203 213 225);
+  color: rgb(var(--slate-300));
 }
 .what li::marker {
   color: rgb(var(--accent));
@@ -121,7 +121,7 @@ h3 a:hover {
 .tech {
   margin-top: 0.9rem;
   font-size: 0.875rem;
-  color: rgb(148 163 184);
+  color: rgb(var(--slate-400));
 }
 
 @media (max-width: 767px) {

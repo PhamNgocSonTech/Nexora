@@ -34,7 +34,7 @@ const says = computed(() => {
   <LearnFigure title="Gán nhiều lần thì vẽ mấy lần?">
     <LearnSlider v-model="times" class="mt-5" label="số lần gán" :min="2" :max="40" />
     <div class="mt-4 flex flex-wrap gap-3">
-      <button type="button" :disabled="busy" class="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi disabled:opacity-60" @click="run(false)">Gán liền {{ times }} lần</button>
+      <button type="button" :disabled="busy" class="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-accent-hover disabled:opacity-60" @click="run(false)">Gán liền {{ times }} lần</button>
       <button type="button" :disabled="busy" class="rounded-lg border border-slate-600 px-4 py-2.5 text-sm text-slate-100 transition-colors hover:border-slate-400 disabled:opacity-60" @click="run(true)">Gán, chờ nextTick, rồi gán tiếp</button>
     </div>
     <p class="mt-6 flex items-baseline gap-3 text-sm text-slate-300">speed trên màn hình <LearnBatchScreen :speed="speed" @drawn="draws++" /></p>

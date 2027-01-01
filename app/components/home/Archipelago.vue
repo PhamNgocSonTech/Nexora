@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { NuxtLink } from '#components'
 
-const props = defineProps<{ world?: World; harbor?: HarborControls; eras?: Era[]; step?: number }>()
+const props = defineProps<{ world?: World; harbor?: HarborControls; eras?: Era[]; step?: number; season?: Season | null }>()
 
 // Where the time machine stands. Without one, everything is as it is today.
 const era = computed(() => props.eras?.[props.step ?? props.eras.length - 1])
@@ -177,7 +177,7 @@ function fly(e: MouseEvent, island: (typeof all)[number]) {
     @pointermove="tilt"
     @click="sail"
   >
-    <div ref="waters" class="world absolute inset-0" :class="{ navigable: harbor?.me.value }">
+    <div ref="waters" class="world dark-scene absolute inset-0" :class="{ navigable: harbor?.me.value }">
       <template v-for="(row, n) in rows" :key="n">
         <component
           :is="i.to ? NuxtLink : i.key === 'playground' ? 'button' : 'div'"
@@ -193,7 +193,9 @@ function fly(e: MouseEvent, island: (typeof all)[number]) {
         >
           <span class="rise block">
             <Transition name="grow" mode="out-in">
-              <HomeIslandArt :key="i.key === 'core' ? rank : i.key" :island="i" :world="world" :open="flight?.entering && i.key === 'portfolio'" :toppled="toppled && i.key === 'playground'" water class="art" />
+              <HomeIslandArt :key="i.key === 'core' ? rank : i.key" :island="i" :world="world" :open="flight?.entering && i.key === 'portfolio'" :toppled="toppled && i.key === 'playground'" water class="art" :class="{ 'season-isle': season }">
+                <LazySeasonIsland v-if="season && (i.key !== 'core' || rank === 4)" :season="season.key" :island="i.key" />
+              </HomeIslandArt>
             </Transition>
           </span>
           <span
@@ -238,6 +240,7 @@ function fly(e: MouseEvent, island: (typeof all)[number]) {
         </span>
       </NuxtLink>
 
+      <LazySeasonScene v-if="season && modern" :season="season" />
       <span v-if="eras" :key="rank" class="levelup" aria-hidden="true" />
       <ClientOnly><HomeBottles v-if="harbor && modern" :boat="harbor.me.value" /></ClientOnly>
 

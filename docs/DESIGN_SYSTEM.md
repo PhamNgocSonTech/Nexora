@@ -3,7 +3,10 @@
 Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 
 ## Mode
-- **Dark-first** (dark mặc định, light optional sau).
+- Có nền tối và nền sáng. Mặc định theo thiết bị, khách chọn khác thì nhớ bằng cookie (`useAppearance`). Lớp `.light` nằm trên `<html>`, do `app/plugins/appearance.ts` đặt trước khi trang hiện.
+- Dùng thang `slate` như bình thường, nền sáng tự đảo (`--slate-*` trong `main.css`). Số nhỏ là chữ, số lớn là nền, ở cả hai nền.
+- Chữ trên nền accent dùng `text-ink`, nút accent khi rê chuột dùng `hover:bg-accent-hover`. Chữ mang màu riêng đặt `--c` rồi dùng `text-tint`.
+- Cảnh vẽ luôn tối (quần đảo, phòng tranh, thẻ sản phẩm) thì thêm lớp `dark-scene`.
 - Portfolio surface = `Experience` mode (theo impeccable): artifact lead, interface recedes.
 - Admin/CRM = `Operate` mode: precision + restraint.
 
@@ -45,11 +48,20 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Thời tiết thật từ Open-Meteo, đổi nơi ở `WEATHER_PLACE` trong `shared/utils/weather.ts`. Xem trước bằng `/?weather=clear|cloud|drizzle|rain|storm`.
 - Danh ngôn trong chai (`app/utils/quotes.ts`) phải nguyên văn và có nguồn rõ ràng.
 - Mỗi khách là một thuyền buồm (`Sailboat`), khác với thuyền chở hàng của cảnh (`Boat`). Không bao giờ giả thuyền có người lái.
+- Phần đứng yên và phần chuyển động của đảo nằm ở hai lớp SVG khác nhau (`sheets` trong `IslandArt.vue`). Đừng thêm animation vào lớp đứng yên: trình duyệt sẽ vẽ lại cả hòn đảo ở mỗi khung hình.
 - Dời hay đổi cỡ đảo thì sửa cả bản đồ biển trong `shared/utils/harbor.ts`. Khung nhìn là `VIEW` trong `iso.ts`; Nexora nằm lệch trái vì đảo Academy chiếm phía phải.
 - Đảo giữa (Nexora) mở `/how-it-works`.
 - Mặt nào là kính hoặc đèn thì đánh dấu `lit`, còn lại tự nhuộm theo trời. Đừng ghi màu ban đêm vào hình.
 - Chuyển động phải kể gì đó về đảo (hải đăng = blog, thuyền chở hàng = các đảo nối với Nexora). Mọi vòng lặp có bản `prefers-reduced-motion` và dừng khi cuộn khỏi màn hình.
 - Chỉ trang chủ và phòng tranh có cảnh isometric. Trang đọc giữ yên tĩnh.
+
+## Dịp lễ và thể thao
+- Ngày, lời chúc, thứ tự ưu tiên: `shared/utils/seasons.ts`. Hình: `app/utils/seasonArt.ts`. Màu: `app/assets/css/seasons.css`. Thêm dịp mới là thêm một mục ở ba nơi này.
+- Ngày tính theo giờ Việt Nam. Tết và Trung thu ghi sẵn từng năm theo lịch Việt Nam (Tết 2030 sớm hơn Trung Quốc một ngày), test đối chiếu với ngày trăng non.
+- Mỗi dịp có cùng các chỗ: huy hiệu, món treo trên cột đèn, dây nối các đảo, bè lễ hội, bầu trời, footer.
+- Huy hiệu và footer hiện ở mọi trang, cảnh chỉ ở trang chủ. `/cv` và bản in không hiện gì. Khách tắt hiệu ứng thì vẫn còn lời chúc.
+- Giải thể thao chỉ ghi tên kèm năm, không dùng logo, cúp, linh vật hay cờ quốc gia. Chỉ thêm ngày khi ban tổ chức đã công bố; World Cup 2030 đang chờ lịch.
+- Xem trước ở `/admin/seasons`, hoặc `?season=tet&theme=light`. Chỉ chạy ở `pnpm dev` hoặc khi có `NUXT_PUBLIC_PREVIEW=true`. Không đặt biến này trên trang thật; khi có đăng nhập thì đổi sang kiểm tra tài khoản admin.
 
 ## Phòng tranh (`/portfolio`)
 - Tranh treo ở đâu, chữ của từng góc: sửa `CORNERS` trong `app/utils/gallery.ts`. Tên, năm và ảnh lấy từ database; dự án chưa đăng thì tự bỏ trống chỗ đó.
@@ -98,5 +110,5 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 
 ## Rule vàng
 - Không loè loẹt. Ngoài trang chủ, mỗi trang chỉ một accent.
-- Dark-first, light có cũng phải sang như dark.
+- Nền sáng và nền tối đều phải được xem trước khi gộp.
 - Mọi edit UI: chạy `impeccable context` đầu session, đọc `reference/craft-floor.md` trước khi edit.

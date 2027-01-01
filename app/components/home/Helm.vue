@@ -10,7 +10,7 @@ const crowd = computed(() => (count.value > 1 ? `${count.value} thuyền đang �
   <div class="helm" :class="{ ready: me && !away }" :inert="away">
     <template v-if="me">
       <p class="text-slate-100">
-        Bạn là thuyền <strong class="font-semibold" :style="{ color: me.color }">{{ me.name }}</strong>.
+        Bạn là thuyền <strong class="font-semibold text-tint" :style="{ '--c': me.color }">{{ me.name }}</strong>.
         <span class="text-slate-300">{{ crowd }}.</span>
       </p>
       <p class="mt-1 text-sm text-slate-300">
@@ -54,26 +54,26 @@ const crowd = computed(() => (count.value > 1 ? `${count.value} thuyền đang �
   align-items: center;
   gap: 0.5rem;
   border-radius: 0.6rem;
-  background: rgb(4 10 28 / 0.55);
+  background: var(--panel);
   padding: 0 0.9rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: rgb(241 245 249);
+  color: rgb(var(--slate-100));
   transition: background-color 200ms;
 }
 .control:hover {
-  background: rgb(4 10 28 / 0.85);
+  background: var(--panel-hover);
 }
 .control[aria-pressed='true'] {
-  background: rgb(241 245 249);
-  color: rgb(2 6 23);
+  background: rgb(var(--slate-100));
+  color: rgb(var(--slate-950));
 }
 .control[aria-disabled='true'] {
   opacity: 0.55;
 }
 .dock {
   background: var(--c);
-  color: rgb(2 6 23);
+  color: #020617;
 }
 .dock:hover {
   background: color-mix(in oklab, var(--c), white 25%);

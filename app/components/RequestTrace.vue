@@ -104,7 +104,7 @@ const kb = (n: number) => (n / 1024).toLocaleString('vi-VN', { maximumFractionDi
       <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
         <button
           type="button"
-          class="rounded-lg bg-accent px-5 py-3 text-sm font-medium text-slate-950 transition-colors hover:bg-accent-hi disabled:opacity-60"
+          class="rounded-lg bg-accent px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-accent-hover disabled:opacity-60"
           :disabled="busy"
           @click="send"
         >
@@ -152,7 +152,7 @@ const kb = (n: number) => (n / 1024).toLocaleString('vi-VN', { maximumFractionDi
   top: 1.7rem;
   bottom: -0.1rem;
   width: 2px;
-  background: rgb(51 65 85);
+  background: rgb(var(--slate-700));
 }
 .busy .stop::before {
   animation: ping 700ms ease-in-out infinite alternate;

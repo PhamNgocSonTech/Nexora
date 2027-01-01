@@ -15,7 +15,6 @@ const m = computed(() => METALS[rank.value])
 <template>
   <svg viewBox="-50 -50 100 100" role="img" :aria-label="`Cấp ${level}, hạng ${RANKS[rank]}`" class="badge overflow-visible">
     <g :key="rank" class="arrive">
-      <path v-if="rank === 4" class="burst" d="M0 -49 L7 -30 L25 -42 L22 -22 L43 -24 L30 -8 L49 0 L30 8 L43 24 L22 22 L25 42 L7 30 L0 49 L-7 30 L-25 42 L-22 22 L-43 24 L-30 8 L-49 0 L-30 -8 L-43 -24 L-22 -22 L-25 -42 L-7 -30Z" fill="#fbbf24" opacity="0.35" />
       <g v-if="rank >= 3" :fill="m.shine" :stroke="m.edge" stroke-width="1.6" stroke-linejoin="round">
         <g v-for="side in [1, -1]" :key="side" :transform="`scale(${side} 1)`">
           <path d="M22 -14 Q42 -26 48 -20 Q44 -8 26 0Z" />
@@ -40,17 +39,11 @@ const m = computed(() => METALS[rank.value])
 .arrive {
   animation: arrive 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.burst {
-  animation: turn 24s linear infinite;
-}
 @keyframes arrive {
   from { transform: scale(0.55) rotate(-14deg); opacity: 0.2; }
 }
-@keyframes turn {
-  to { transform: rotate(360deg); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .arrive, .burst {
+  .arrive {
     animation: none;
   }
 }
