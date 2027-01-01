@@ -5,7 +5,7 @@ export const VUE: Track = {
   id: 'vue',
   name: 'Vue',
   question: 'Học Vue theo thứ tự nào?',
-  intro: 'Từ JavaScript cần biết trước, tới một ứng dụng Vue nhiều trang có kiểm thử. Mỗi chương nói điều cần nhớ nhất, kèm code mẫu, một hình để bấm thử và đường dẫn tới tài liệu chính thức.',
+  intro: 'Từ JavaScript cần biết trước, tới một ứng dụng Vue nhiều trang có kiểm thử. Mỗi chương nói điều cần nhớ nhất, kèm code mẫu, minh họa tương tác và đường dẫn tới tài liệu chính thức.',
   checkedOn: '2026-12-31',
   stages: [
     {

@@ -65,7 +65,7 @@ export const useBoats = () =>
     {
       id: 'shallow',
       title: 'Sửa bên trong data không làm màn hình đổi',
-      gist: 'data giờ là shallowRef: thay cả cục thì Vue biết, sửa một phần thì không.',
+      gist: 'data giờ là shallowRef: thay toàn bộ thì Vue nhận ra, sửa một phần thì không.',
       kind: 'changed',
       before: code('ts', `
 const { data } = await useFetch('/api/boat')
@@ -143,7 +143,7 @@ if (data.value === undefined) showEmpty()
       'Chạy bộ công cụ tự đổi code: npx codemod@0.18.7 nuxt/4/migration-recipe. Bước nào không muốn thì bỏ chọn.',
       'Tìm những chỗ so sánh data với null, sửa bên trong data, hoặc dùng chung một key.',
       'Dời file vào app/ khi rảnh. Chưa dời thì dự án vẫn chạy.',
-      'Muốn ngó trước Nuxt 5: từ bản 4.2, đặt future.compatibilityVersion thành 5 để thử nhiều thay đổi của nó.',
+      'Muốn thử trước Nuxt 5: từ bản 4.2, đặt future.compatibilityVersion thành 5 để bật sẵn nhiều thay đổi của bản đó.',
     ],
   },
   sources: [nuxt('getting-started/upgrade', 'hướng dẫn nâng cấp'), nuxt('community/roadmap', 'lịch phát hành và hỗ trợ'), { label: 'Nuxt: giới thiệu bản 4', url: 'https://nuxt.com/blog/v4' }],

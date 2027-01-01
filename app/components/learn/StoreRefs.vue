@@ -29,7 +29,7 @@ const SIDES = computed(() => [
       </li>
     </ul>
     <template #says>
-      {{ copy === cargo.count ? 'Cả hai đang thấy 2 thùng. Thử chất thêm.' : 'Bên trái chỉ cầm con số lúc lấy ra. storeToRefs trả về ref nối với store nên vẫn theo kịp.' }}
+      {{ copy === cargo.count ? 'Cả hai đang thấy 2 thùng. Thử chất thêm.' : 'Bên trái chỉ giữ giá trị tại thời điểm lấy ra. storeToRefs trả về ref nối với store nên vẫn theo kịp.' }}
     </template>
   </LearnFigure>
 </template>

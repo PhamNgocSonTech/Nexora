@@ -10,7 +10,7 @@ export const REACTIVITY: Lesson = {
   track: 'vue',
   chapter: 'reactivity',
   title: 'Vue biết phải vẽ lại chỗ nào bằng cách nào?',
-  intro: 'Bạn đổi một con số, màn hình đổi theo, mà chỉ đúng chỗ cần đổi. Bài này cho bạn kéo thử từng thứ để thấy chuyện gì xảy ra ở giữa.',
+  intro: 'Bạn đổi một con số, màn hình đổi theo, mà chỉ đúng chỗ cần đổi. Bài này minh họa từng bước ở giữa bằng các mô phỏng tương tác.',
   sections: [
     {
       id: 'bien-thuong',
@@ -79,7 +79,7 @@ Kéo tốc độ qua lại. \`isFast\` tính lại mỗi lần, nhưng lá cờ 
 `,
       demo: 'threshold',
       after: `
-Mẹo này chỉ ăn với giá trị đơn như số, chữ, đúng sai. Nếu \`computed\` trả về một object mới mỗi lần thì với Vue, lần nào cũng là khác.
+Cách này chỉ có tác dụng với giá trị đơn như số, chữ, đúng sai. Nếu \`computed\` trả về một object mới mỗi lần thì với Vue, lần nào cũng là khác.
 `,
       sources: [vue('guide/best-practices/performance', 'computed ổn định')],
     },
@@ -126,9 +126,9 @@ await nextTick()
     },
     {
       id: 'mat-ket-noi',
-      title: 'Làm sao để lỡ tay cắt dây?',
+      title: 'Khi nào thì mất kết nối?',
       body: `
-Hiểu chỗ Vue đứng rồi thì lỗi hay gặp nhất trở nên dễ đoán. \`reactive\` theo dõi việc đọc **thuộc tính của object**. Lấy một con số ra biến riêng là bạn cầm bản sao, không còn đi qua object nữa.
+Hiểu chỗ Vue đứng rồi thì lỗi hay gặp nhất trở nên dễ đoán. \`reactive\` theo dõi việc đọc **thuộc tính của object**. Lấy một con số ra biến riêng là bạn chỉ còn bản sao, không còn đi qua object nữa.
 
 ${code('ts', `
 const boat = reactive({ speed: 5 })

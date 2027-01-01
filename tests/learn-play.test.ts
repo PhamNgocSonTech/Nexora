@@ -142,9 +142,9 @@ describe('each figure teaches what is true', () => {
   it('server rendering shows sooner than it can be pressed', async () => {
     const d = mount(HydrationRace)
     await drag(d, 5)
-    expect(texts(d, '[data-stage]')).toEqual(['Đọc được, bấm chưa ăn', 'Trang trắng'])
+    expect(texts(d, '[data-stage]')).toEqual(['Đọc được, chưa tương tác được', 'Trang trắng'])
     await drag(d, 11)
-    expect(texts(d, '[data-stage]')).toEqual(['Bấm được', 'Bấm được'])
+    expect(texts(d, '[data-stage]')).toEqual(['Tương tác được', 'Tương tác được'])
   })
 
   it('file names become addresses', () => {

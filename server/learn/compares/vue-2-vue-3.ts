@@ -96,7 +96,7 @@ app.mount('#app')
     {
       id: 'nhieu-goc',
       title: 'Template được có nhiều thẻ gốc',
-      gist: 'Không phải bọc thêm một thẻ div chỉ để chiều Vue.',
+      gist: 'Không cần bọc thêm một thẻ div chỉ để đủ điều kiện của Vue.',
       kind: 'added',
       before: code('vue', `
 <template>

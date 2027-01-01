@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { CORE, ISLANDS, STATE_LABEL } from '../app/utils/islands'
 import { POST_SEEDS } from '../server/db/blog-data'
+import { CHANGE_KINDS, RELEASES, SOON, releaseDate } from '../shared/utils/releases'
 import { PORTFOLIO } from '../server/db/portfolio-data'
 
 const FILE = 'README.md'
@@ -37,7 +38,7 @@ const SCRIPTS: Record<string, string> = {
   'cv:check': 'Tìm link hỏng và câu chưa dịch trong CV',
   readme: 'Cập nhật README này từ code',
 }
-const QUIET = ['generate', 'preview', 'postinstall', 'test:watch', 'readme:check', 'db:up', 'db:down', 'db:wait', 'db:generate', 'db:migrate', 'db:push', 'db:seed', 'db:seed:portfolio', 'db:seed:blog']
+const QUIET = ['generate', 'preview', 'postinstall', 'test:watch', 'readme:check', 'release:notes', 'db:up', 'db:down', 'db:wait', 'db:generate', 'db:migrate', 'db:push', 'db:seed', 'db:seed:portfolio', 'db:seed:blog']
 
 const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ')
 const table = (head: string[], rows: string[][]) =>
@@ -84,6 +85,11 @@ function posts() {
     .join('\n')
 }
 
+function news() {
+  const recent = RELEASES.slice(0, 5).map((r) => `- **v${r.version}, ${releaseDate(r)}: ${r.title}.** ${CHANGE_KINDS.flatMap((k) => r[k.key] ?? []).join(' ')}`)
+  return `${recent.join('\n')}\n\nSắp có: ${SOON.map((s) => s.title.charAt(0).toLowerCase() + s.title.slice(1)).join('; ')}.`
+}
+
 function scripts() {
   const known = Object.keys(SCRIPTS).filter((s) => pkg.scripts[s])
   const fresh = Object.keys(pkg.scripts).filter((s) => !SCRIPTS[s] && !QUIET.includes(s))
@@ -93,7 +99,7 @@ function scripts() {
 const raw = readFileSync(FILE, 'utf8')
 const before = raw.replace(/\r\n/g, '\n')
 let after = before
-for (const [name, make] of Object.entries({ islands, stack, projects, posts, scripts })) {
+for (const [name, make] of Object.entries({ islands, news, stack, projects, posts, scripts })) {
   const block = new RegExp(`(<!-- auto:${name} -->\\n)[\\s\\S]*?(<!-- /auto:${name} -->)`)
   if (!block.test(after)) {
     console.error(`README.md thiếu cặp dấu auto:${name}.`)

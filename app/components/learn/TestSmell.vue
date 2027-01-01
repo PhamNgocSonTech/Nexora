@@ -4,7 +4,7 @@ const CHANGES = [
   { value: 'none', text: 'Chưa đổi gì', broken: false, inner: true, outer: true },
   { value: 'rename', text: 'Đổi tên biến count', broken: false, inner: false, outer: true },
   { value: 'store', text: 'Chuyển count vào Pinia', broken: false, inner: false, outer: true },
-  { value: 'bug', text: 'Nút quên gọi hàm trong template', broken: true, inner: true, outer: false },
+  { value: 'bug', text: 'Template không gọi hàm của nút', broken: true, inner: true, outer: false },
 ]
 const picked = ref('none')
 const change = computed(() => CHANGES.find((c) => c.value === picked.value)!)

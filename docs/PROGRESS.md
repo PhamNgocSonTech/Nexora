@@ -240,6 +240,12 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 - [x] Hình chạy thật: fetch, key, props, composable, Pinia, cuộn để nạp. Hình mô phỏng: server, router, cache, CSS scoped, phân quyền
 - [ ] Viết bài dài riêng cho key và hydration, như bài reactivity
 
+## 2027-01-01 — Bảng có gì mới và báo bản mới (branch `feat/whats-new`)
+
+- [x] Version theo semver, bắt đầu từ `0.1.0`, hiện là `0.10.0`; `1.0.0` là ngày lên mạng thật. Merge vào `main` thì GitHub tự có tag và Release
+- [x] Bảng hai tab: 12 bản đã ra và những gì sắp có; README lấy chung nguồn
+- [x] Tab đang mở biết khi server có bản mới (mỗi phút, và ngay khi quay lại tab), nói luôn bản mới có gì
+
 **Tồn đọng:**
 - [ ] Đua thuyền: Sơn không ưu tiên, thấy giống tính năng phụ thêm
 - [ ] Mang tính năng của Dream Diary sang blog (viết bài trên web, bài xem nhiều), cần đăng nhập trước

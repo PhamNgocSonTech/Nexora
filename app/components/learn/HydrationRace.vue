@@ -21,7 +21,7 @@ watch(net, () => {
 })
 watch(t, () => (taps.value = ''))
 const stage = (s: { seen: number; alive: number }) => (t.value < s.seen ? 'blank' : t.value < s.alive ? 'still' : 'alive')
-const LABEL = { blank: 'Trang trắng', still: 'Đọc được, bấm chưa ăn', alive: 'Bấm được' }
+const LABEL = { blank: 'Trang trắng', still: 'Đọc được, chưa tương tác được', alive: 'Tương tác được' }
 const sec = (n: number) => `${(n / 10).toLocaleString('vi-VN')} giây`
 </script>
 
@@ -46,6 +46,6 @@ const sec = (n: number) => `${(n / 10).toLocaleString('vi-VN')} giây`
         </div>
       </div>
     </div>
-    <template #says>{{ taps || 'Kéo thời gian, và bấm thử nút Ra khơi khi trang vừa hiện. Số giây chỉ để minh họa.' }}</template>
+    <template #says>{{ taps || 'Kéo thời gian, và nhấn nút Ra khơi khi trang vừa hiện. Số giây chỉ để minh họa.' }}</template>
   </LearnFigure>
 </template>
