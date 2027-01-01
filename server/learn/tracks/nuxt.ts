@@ -42,7 +42,7 @@ export default defineNuxtConfig({
             vue('guide/scaling-up/ssr', 'SSR'),
           ],
           nexora: { text: 'Chai thư trôi ở trang chủ nằm trong ClientOnly.', file: 'app/components/home/Archipelago.vue' },
-          demo: 'hydration',
+          demos: ['hydration-race', 'hydration'],
         },
         {
           id: 'nuxt-route',
@@ -73,6 +73,7 @@ definePageMeta({ middleware: 'signed-in' })
             nuxt('getting-started/error-handling', 'xử lý lỗi'),
           ],
           nexora: { text: 'Mỗi dự án là một địa chỉ sinh từ một file.', file: 'app/pages/portfolio/[slug].vue' },
+          demos: ['file-routes'],
         },
       ],
     },
@@ -109,6 +110,7 @@ async function publish(title: string) {
             nuxt('api/composables/use-async-data', 'useAsyncData'),
           ],
           nexora: { text: 'Danh sách bài viết lấy bằng useFetch, đổi tag là tự tải lại.', file: 'app/pages/blog/index.vue' },
+          demos: ['double-fetch'],
         },
         {
           id: 'nitro',
@@ -139,6 +141,7 @@ export default defineEventHandler(async (event) => {
             { label: 'Pinia: dùng với Nuxt', url: 'https://pinia.vuejs.org/ssr/nuxt.html' },
           ],
           nexora: { text: 'Thời tiết thật được nhớ 15 phút, để không gọi nguồn liên tục.', file: 'server/api/weather.get.ts' },
+          demos: ['server-share'],
         },
       ],
     },
@@ -171,6 +174,7 @@ export default defineEventHandler(async (event) => {
             nuxt('guide/going-further/runtime-config', 'runtime config'),
             { label: 'nuxt-auth-utils: README', url: 'https://github.com/atinux/nuxt-auth-utils#readme' },
           ],
+          demos: ['secret-place'],
         },
         {
           id: 'toc-do',
@@ -207,6 +211,7 @@ node .output/server/index.mjs
             nuxt('getting-started/deployment', 'triển khai'),
             vue('guide/best-practices/performance', 'tốc độ'),
           ],
+          demos: ['lazy-scroll'],
         },
       ],
     },

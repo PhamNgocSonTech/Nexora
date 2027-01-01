@@ -9,8 +9,8 @@ export type Chapter = {
   sources: Source[]
   // Where this site really uses it. Leave out when it does not.
   nexora?: { text: string; file: string }
-  // A key of DEMOS in app/utils/learnDemos.ts.
-  demo?: string
+  // Keys of DEMOS in app/utils/learnDemos.ts. Every chapter has something to play with.
+  demos: string[]
 }
 
 export type Stage = { id: string; title: string; goal: string; chapters: Chapter[] }
@@ -55,5 +55,28 @@ export type Compare = {
   changes: Change[]
   steps: { title: string; items: string[] }
   sources: Source[]
+  checkedOn: string
+}
+
+export type Section = {
+  id: string
+  title: string
+  // Markdown before and after the thing to play with.
+  body: string
+  demo?: string
+  after?: string
+  sources: Source[]
+}
+
+// A page that explains one chapter through things to drag and press.
+export type Lesson = {
+  id: string
+  track: string
+  // The chapter of that track it goes with.
+  chapter: string
+  title: string
+  intro: string
+  sections: Section[]
+  recap: string[]
   checkedOn: string
 }

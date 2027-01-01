@@ -5,7 +5,7 @@ export const VUE: Track = {
   id: 'vue',
   name: 'Vue',
   question: 'Học Vue theo thứ tự nào?',
-  intro: 'Từ JavaScript cần biết trước, tới một ứng dụng Vue nhiều trang có kiểm thử. Mỗi chương nói điều cần nhớ nhất, kèm code mẫu và đường dẫn tới tài liệu chính thức.',
+  intro: 'Từ JavaScript cần biết trước, tới một ứng dụng Vue nhiều trang có kiểm thử. Mỗi chương nói điều cần nhớ nhất, kèm code mẫu, một hình để bấm thử và đường dẫn tới tài liệu chính thức.',
   checkedOn: '2026-12-31',
   stages: [
     {
@@ -37,6 +37,7 @@ export async function getPost(slug) {
             mdn('JavaScript/Reference/Statements/async_function', 'async function'),
             mdn('API/Fetch_API/Using_Fetch', 'dùng fetch'),
           ],
+          demos: ['fetch-ok'],
         },
         {
           id: 'typescript',
@@ -62,6 +63,7 @@ function message(l: Loading) {
 `,
           sources: [ts('everyday-types', 'kiểu thường dùng'), ts('narrowing', 'narrowing'), ts('generics', 'generics')],
           nexora: { text: 'Trạng thái của mỗi đảo là union live, beta, building.', file: 'app/utils/islands.ts' },
+          demos: ['narrowing'],
         },
       ],
     },
@@ -98,6 +100,7 @@ const count = ref(0)
             vue('guide/essentials/reactivity-fundamentals', 'reactivity căn bản'),
             vue('guide/extras/reactivity-in-depth', 'reactivity hoạt động thế nào'),
           ],
+          demos: ['plain-vs-ref'],
         },
         {
           id: 'template',
@@ -128,6 +131,7 @@ Bốn lệnh dùng hằng ngày: \`v-if\` để ẩn hiện, \`v-for\` để l�
             vue('guide/essentials/event-handling', 'sự kiện'),
             vue('guide/essentials/forms', 'form'),
           ],
+          demos: ['keyed-list'],
         },
         {
           id: 'computed',
@@ -150,7 +154,7 @@ watch(quantity, (now) => localStorage.setItem('quantity', String(now)))
             vue('guide/essentials/lifecycle', 'vòng đời'),
           ],
           nexora: { text: 'Vị trí và hướng của từng chiếc thuyền là computed.', file: 'app/components/home/Sailboat.vue' },
-          demo: 'computed',
+          demos: ['computed'],
         },
       ],
     },
@@ -191,6 +195,7 @@ Lấy props ra biến như trên chỉ giữ được reactivity từ Vue 3.5.
             vue('guide/components/provide-inject', 'provide và inject'),
           ],
           nexora: { text: 'Thanh thời gian ở trang chủ dùng defineModel.', file: 'app/components/home/TimeMachine.vue' },
+          demos: ['props-down'],
         },
         {
           id: 'composable',
@@ -221,6 +226,7 @@ export function useOnline() {
 `,
           sources: [vue('guide/reusability/composables', 'composable'), vue('guide/typescript/composition-api', 'TypeScript với Composition API')],
           nexora: { text: 'useSky cho biết đang là ngày, hoàng hôn hay đêm ở Việt Nam.', file: 'app/composables/useSky.ts' },
+          demos: ['composable-scope'],
         },
         {
           id: 'style',
@@ -248,6 +254,7 @@ const tint = ref('#34d399')
 `,
           sources: [vue('api/sfc-css-features', 'CSS trong component'), vue('guide/built-ins/transition', 'Transition')],
           nexora: { text: 'Mảnh giấy trong chai mở ra bằng Transition.', file: 'app/components/home/Bottles.vue' },
+          demos: ['scoped-style'],
         },
       ],
     },
@@ -282,6 +289,7 @@ const { add } = cart
             { label: 'Pinia: định nghĩa store', url: 'https://pinia.vuejs.org/core-concepts/' },
             vue('guide/scaling-up/state-management', 'quản lý state'),
           ],
+          demos: ['store-refs'],
         },
         {
           id: 'vue-router',
@@ -312,6 +320,7 @@ router.beforeEach((to) => {
             { label: 'Vue Router: navigation guard', url: 'https://router.vuejs.org/guide/advanced/navigation-guards.html' },
             { label: 'Vue Router: tải trang khi cần', url: 'https://router.vuejs.org/guide/advanced/lazy-loading.html' },
           ],
+          demos: ['route-trip'],
         },
         {
           id: 'tanstack-query',
@@ -342,6 +351,7 @@ const { mutate } = useMutation({
             { label: 'TanStack Query: mặc định cần biết', url: 'https://tanstack.com/query/latest/docs/framework/vue/guides/important-defaults' },
             { label: 'TanStack Query: làm mới dữ liệu', url: 'https://tanstack.com/query/latest/docs/framework/vue/guides/query-invalidation' },
           ],
+          demos: ['stale-clock'],
         },
         {
           id: 'dang-nhap',
@@ -365,6 +375,7 @@ Set-Cookie: session=...; HttpOnly; Secure; SameSite=Strict; Path=/
             mdn('HTTP/Guides/Cookies', 'cookie'),
             vue('guide/best-practices/security', 'bảo mật'),
           ],
+          demos: ['guard-place'],
         },
       ],
     },
@@ -402,6 +413,7 @@ it('đếm số lần bấm', async () => {
             { label: 'Vite: build', url: 'https://vite.dev/guide/build' },
           ],
           nexora: { text: 'Test của quần đảo ở trang chủ.', file: 'tests/components/Archipelago.test.ts' },
+          demos: ['test-smell'],
         },
       ],
     },
