@@ -13,6 +13,9 @@ export default defineNuxtConfig({
     'nuxt-auth-utils',
   ],
 
+  // Icons ship with the site. Asking the icon service at run time held pages back by over a second.
+  icon: { serverBundle: 'local', clientBundle: { scan: true }, fallbackToApi: false },
+
   mdc: {
     highlight: {
       theme: { default: 'github-dark', dark: 'github-dark' },
@@ -22,6 +25,14 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  runtimeConfig: {
+    // The address people type, e.g. https://example.com. Empty means: whatever this request came to.
+    public: { siteUrl: '' },
+  },
+
+  // Lets TypeScript find a part of Nuxt's own head library that app/plugins/share.ts uses.
+  typescript: { hoist: ['@unhead/vue/plugins'] },
+
   nitro: {
     experimental: { websocket: true },
   },
@@ -30,6 +41,8 @@ export default defineNuxtConfig({
     families: [
       { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700] },
       { name: 'JetBrains Mono', provider: 'google', weights: [400, 500] },
+      // The CV page follows FlowCV, which uses this one.
+      { name: 'Source Code Pro', provider: 'google', weights: [400, 700], styles: ['normal', 'italic'] },
       { name: 'Outfit', provider: 'google', weights: [600] },
       { name: 'Oooh Baby', provider: 'google', weights: [400] },
     ],

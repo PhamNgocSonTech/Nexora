@@ -69,7 +69,7 @@ describe('the panel', () => {
 
   it('opens an older release from the list', async () => {
     const w = mount(WhatsNew)
-    const old = RELEASES.find((r) => r.fixed && r.added)!
+    const old = RELEASES.slice(1).find((r) => r.fixed && r.added)!
     await w.get(`[data-release="${old.version}"]`).trigger('click')
     const shown = w.get('#whats-list').text()
     for (const line of [...old.added!, ...old.fixed!]) expect(shown).toContain(line)
@@ -78,7 +78,7 @@ describe('the panel', () => {
 
   it('shows what is coming on the second tab', async () => {
     const w = mount(WhatsNew)
-    await w.get('#whats-soon').trigger('click')
+    await w.get('#whats-tab-soon').trigger('click')
     for (const s of SOON) expect(w.text()).toContain(s.title)
   })
 

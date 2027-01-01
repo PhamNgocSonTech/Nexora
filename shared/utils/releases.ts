@@ -20,6 +20,16 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.11.0',
+    date: '2027-01-01',
+    title: 'CV đồng nhất và ảnh xem trước',
+    island: 'portfolio',
+    to: '/cv',
+    added: ['Gửi link của bất kỳ trang nào cũng có ảnh xem trước riêng, vẽ từ chính hòn đảo của trang đó.', 'Trang báo lỗi mới khi địa chỉ không tồn tại.'],
+    better: ['CV hiển thị đúng nội dung, thứ tự và kiểu trình bày của bản gốc trên FlowCV.', 'Biểu tượng đi kèm trang thay vì tải từ dịch vụ ngoài, nên trang hiện nhanh hơn.'],
+    fixed: ['Một link mã nguồn trong Academy không mở được.'],
+  },
+  {
     version: '0.10.0',
     date: '2027-01-01',
     title: 'Nhật ký phiên bản',
@@ -133,7 +143,6 @@ export const RELEASES: Release[] = [
 // Only things already decided on, nearest first. No dates, no maybes.
 export const SOON: { title: string; note: string }[] = [
   { title: 'Bài tương tác về key và hydration', note: 'Hai bài chuyên sâu tiếp theo, cùng dạng với bài reactivity.' },
-  { title: 'Ảnh xem trước khi gửi link', note: 'Gửi link Nexora cho bạn bè thì hiện ảnh của đúng trang đó.' },
   { title: 'Viết bài ngay trên web', note: 'Đăng nhập và trang quản trị của riêng tôi.' },
   { title: 'Mở đảo Playground và Tools', note: 'Chỗ thử ý tưởng, và vài công cụ nhỏ dùng hằng ngày.' },
 ]

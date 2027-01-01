@@ -103,7 +103,7 @@ const reload = () => location.reload()
       </header>
       <div ref="tabs" role="tablist" aria-label="Xem" class="mt-3 flex gap-6 border-b border-slate-800 px-5 sm:px-7">
         <button
-          v-for="t in TABS" :id="`whats-${t.key}`" :key="t.key" type="button" role="tab" :aria-selected="tab === t.key" :tabindex="tab === t.key ? 0 : -1" aria-controls="whats-list"
+          v-for="t in TABS" :id="`whats-tab-${t.key}`" :key="t.key" type="button" role="tab" :aria-selected="tab === t.key" :tabindex="tab === t.key ? 0 : -1" aria-controls="whats-list"
           class="-mb-px border-b-2 pb-3 pt-1 text-sm font-medium transition-colors" :class="tab === t.key ? 'border-accent text-slate-50' : 'border-transparent text-slate-400 hover:text-slate-100'"
           @click="tab = t.key" @keydown.left.prevent="swap" @keydown.right.prevent="swap"
         >{{ t.text }}</button>
@@ -125,7 +125,7 @@ const reload = () => location.reload()
           </div>
         </nav>
 
-        <div id="whats-list" ref="list" role="tabpanel" :aria-labelledby="`whats-${tab}`" tabindex="0" class="min-h-0 min-w-0 overflow-y-auto overscroll-contain">
+        <div id="whats-list" ref="list" role="tabpanel" :aria-labelledby="`whats-tab-${tab}`" tabindex="0" class="min-h-0 min-w-0 overflow-y-auto overscroll-contain">
           <article v-if="tab === 'new'">
             <div class="sea">
               <div class="relative z-10 max-w-[60%]">

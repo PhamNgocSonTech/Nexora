@@ -1,6 +1,6 @@
 import type { FlowCv, FlowJob } from './flowcv'
 
-// What /portfolio and /cv say about work and study. The owner edits one place, the CV on FlowCV:
+// What /portfolio says about work and study; /cv shows the FlowCV page itself (flowsheet.ts). The owner edits one place, the CV on FlowCV:
 // the server reads it (`/api/cv`) and `buildCv` lays it over what is written here. This file adds
 // what FlowCV has no room for (Vietnamese, own projects, proof of each skill) and is what shows when
 // FlowCV cannot be reached. Phone number, birth date and address stay out on purpose: this
@@ -25,8 +25,6 @@ export type Stint = {
   slugs?: string[]
   // Not on FlowCV yet. Anything else that is missing there is taken as removed.
   ahead?: boolean
-  // Too small for a line of its own on the CV.
-  minor?: boolean
 }
 
 export const PERSON = {
@@ -36,10 +34,6 @@ export const PERSON = {
   email: 'phamngocson7a1@gmail.com',
   github: 'https://github.com/PhamNgocSonTech',
   gitlab: 'https://gitlab.com/PhamNgocSonTech',
-  summary: {
-    vi: 'Lập trình viên frontend, quen tay nhất với Vue 3 và Nuxt, làm được cả phần server bằng Node.js. Đang làm web ở Long Vân bằng Nuxt. Ngoài giờ tự xây Nexora, dự án cá nhân chạy trên Nuxt và PostgreSQL.',
-    en: 'Frontend developer, most at home with Vue 3 and Nuxt, and able to build the Node.js side too. Currently building web products with Nuxt at Long Van. Outside work, building Nexora, a personal project on Nuxt and PostgreSQL.',
-  },
 } as const
 
 // Follows the position, which comes from FlowCV. Shown only when filled in; never guess these.
@@ -95,7 +89,6 @@ export const STINTS: Stint[] = [
     place: { vi: 'Portfolio v2', en: 'Portfolio v2' },
     role: { vi: 'Viết lại trang portfolio bằng Vue 3', en: 'Portfolio rebuilt with Vue 3' },
     slugs: ['portfolio-v2'],
-    minor: true,
   },
   {
     key: 'cloudmedia',

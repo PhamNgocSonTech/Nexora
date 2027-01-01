@@ -246,6 +246,13 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 - [x] Bảng hai tab: 12 bản đã ra và những gì sắp có; README lấy chung nguồn
 - [x] Tab đang mở biết khi server có bản mới (mỗi phút, và ngay khi quay lại tab), nói luôn bản mới có gì
 
+## 2027-01-01 — CV khớp FlowCV, ảnh xem trước, rà tổng quan (branch `feat/share-and-cv`)
+
+- [x] `/cv` dựng lại từ FlowCV từng chữ, cùng kiểu trình bày; có nút mở bản gốc
+- [x] Ảnh xem trước cho mọi trang, tự có cho bài viết và dự án mới
+- [x] Rà 27 trang: sửa icon tải từ ngoài, trang 404, mô tả Blog, link GitHub hỏng, id trùng
+- [ ] Việc của lúc lên mạng: sitemap, nén file, header bảo mật, `NUXT_PUBLIC_SITE_URL`
+
 **Tồn đọng:**
 - [ ] Đua thuyền: Sơn không ưu tiên, thấy giống tính năng phụ thêm
 - [ ] Mang tính năng của Dream Diary sang blog (viết bài trên web, bài xem nhiều), cần đăng nhập trước

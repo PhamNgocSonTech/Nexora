@@ -65,7 +65,11 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - `shared/utils/cv.ts` giữ phần FlowCV không có: bản tiếng Việt, dự án cá nhân, dẫn chứng kỹ năng, và bản dự phòng khi FlowCV lỗi. Câu tiếng Anh ở đó phải giống hệt FlowCV thì bản dịch mới khớp; câu chưa dịch thì hiện tiếng Anh.
 - Việc ở công ty chỉ kể thứ đã công khai trên web, không nêu tính năng chưa ra mắt, đối tác hay chi tiết nội bộ.
 - Không đưa số điện thoại, ngày sinh, địa chỉ nhà lên trang hay repo.
-- `/cv` là tờ giấy trắng, chữ thật, một cột, để máy lọc hồ sơ đọc được. Không thêm hình trang trí.
+- `/cv` hiện đúng những gì có trên FlowCV: chữ, thứ tự, font, màu (`shared/utils/flowsheet.ts`). Không dịch, không thêm bớt. Ba thứ duy nhất bị giữ lại là số điện thoại, ngày sinh và địa chỉ.
+
+## Ảnh xem trước khi gửi link
+- `/og/<trang>.png` do server vẽ (`server/utils/ogImage.ts`), dùng lại hình đảo. Trang mới thì khai báo trong `server/routes/og/[...path].get.ts`; bài viết và dự án lấy từ database nên tự có.
+- Khi lên mạng phải đặt `NUXT_PUBLIC_SITE_URL`, nếu không link ảnh có thể sai địa chỉ.
 
 ## Có gì mới
 - Version theo semver, đang ở `0.x` vì chưa ra mắt: PR có tính năng mới tăng số giữa (`0.10.0` lên `0.11.0`), PR chỉ sửa lỗi hay chỉnh nhỏ tăng số cuối (`0.10.1`). `1.0.0` là ngày trang chạy trên tên miền thật.
