@@ -20,6 +20,18 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.13.0',
+    date: '2027-01-01',
+    title: 'Mặt biển sống động',
+    island: 'core',
+    to: '/',
+    added: [
+      'Mặt biển ở trang chủ có sóng, ánh nước và bọt trắng ôm theo từng hòn đảo. Thuyền đi tới đâu, nước gợn tới đó.',
+      'Cánh hoa ngày Tết và tuyết Giáng sinh rơi xuống đúng các đảo, không còn bay qua phần chữ.',
+    ],
+    better: ['Trang chủ tự giảm độ chi tiết trên máy yếu để chuyển động vẫn mượt.'],
+  },
+  {
     version: '0.12.0',
     date: '2027-01-01',
     title: 'Giao diện theo dịp, nền sáng và tối',

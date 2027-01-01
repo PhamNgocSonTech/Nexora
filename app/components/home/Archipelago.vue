@@ -45,6 +45,8 @@ const rows = [
   { isles: all.filter((i) => i.x + i.y === 0), sides: [1, 2] as const, lane: depth(6.2) },
   { isles: all.filter((i) => i.x + i.y > 0), sides: [] as const, lane: 0 },
 ]
+// How small earlier projects get once they move to the edge.
+const ISLET_SIZE = 0.42
 const BOATS = ['#fb7185', '#fbbf24', '#38bdf8']
 
 const past = computed(() =>
@@ -71,6 +73,18 @@ const past = computed(() =>
     ]
   }),
 )
+
+// The coastline as it is right now, for the painted sea and for what falls on the islands.
+const shores = computed(() => [
+  ...all.map((i) => {
+    const s = shoreOf(i.key, world.value)
+    return stands(i.key) ? s : sunk(s)
+  }),
+  ...past.value.map((p) => {
+    const s = isletShore(p.slug, modern.value ? p.rest : p.slot, modern.value ? ISLET_SIZE : 1)
+    return reached(p.slug) ? s : sunk(s)
+  }),
+])
 
 const scene = useTemplateRef<HTMLElement>('scene')
 const visible = ref(true)
@@ -149,7 +163,7 @@ async function visit(key: IslandKey) {
   // Keeps a previewed sky (`?sky=`) on the way in.
   await navigateTo({ path: island.to, query: route.query.sky ? { sky: route.query.sky } : undefined })
 }
-defineExpose({ visit })
+defineExpose({ visit, shores, waters })
 
 // The blocks on the building site fall over, and the workers put them back.
 const toppled = ref(false)
@@ -240,7 +254,7 @@ function fly(e: MouseEvent, island: (typeof all)[number]) {
         </span>
       </NuxtLink>
 
-      <LazySeasonScene v-if="season && modern" :season="season" />
+      <LazySeasonScene v-if="season && modern" :season="season" :shores="shores" />
       <span v-if="eras" :key="rank" class="levelup" aria-hidden="true" />
       <ClientOnly><HomeBottles v-if="harbor && modern" :boat="harbor.me.value" /></ClientOnly>
 
@@ -340,7 +354,7 @@ function fly(e: MouseEvent, island: (typeof all)[number]) {
   translate: var(--dx) var(--dy);
 }
 .resting .shrink {
-  scale: 0.42;
+  scale: v-bind(ISLET_SIZE);
 }
 /* Lifts the islet over its big neighbours while its label shows; the inline z-index needs beating. */
 .resting:hover,
