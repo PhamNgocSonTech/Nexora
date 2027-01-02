@@ -1,11 +1,14 @@
 // Tells the page its theme and its occasion. A plugin, so the error page gets them too.
 export default defineNuxtPlugin(() => {
-  const { theme, festive } = useAppearance()
+  const { theme, festive, glass, clear, motion } = useAppearance()
   const { season } = useSeason()
 
   useHead({
     htmlAttrs: {
       'data-theme': theme,
+      'data-glass': () => (glass.value ? 'on' : 'off'),
+      'data-motion': () => (motion.value ? undefined : 'off'),
+      style: () => `--clear:${clear.value / 100}`,
       // For the small badge, which stays when the decorations are off.
       'data-occasion': () => season.value?.key,
       'data-season': () => (festive.value ? season.value?.key : undefined),

@@ -66,6 +66,13 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Giải thể thao chỉ ghi tên kèm năm, không dùng logo, cúp, linh vật hay cờ quốc gia. Chỉ thêm ngày khi ban tổ chức đã công bố; World Cup 2030 đang chờ lịch.
 - Xem trước ở `/admin/seasons`, hoặc `?season=tet&theme=light`. Chỉ chạy ở `pnpm dev` hoặc khi có `NUXT_PUBLIC_PREVIEW=true`. Không đặt biến này trên trang thật; khi có đăng nhập thì đổi sang kiểm tra tài khoản admin.
 
+## Kính lỏng và cài đặt giao diện
+- Mọi lựa chọn của khách nằm trong `useAppearance()`, bảng chỉnh là `<ThemeSettings>`. Thêm lựa chọn mới: thêm ở hai nơi này và một thuộc tính `data-*` trong `app/plugins/appearance.ts`.
+- Kính chỉ dùng cho thứ nổi trên trang: header, bảng, nút nổi. Không dùng cho thẻ nội dung hay bài viết. Thêm lớp `glass` cho phần tử đã có `position`; nền riêng của nó là lúc khách tắt kính.
+- Viền cong (`useLens`) chạy trên Chromium từ 768px trở lên. Safari, Firefox và điện thoại dùng bản mờ có viền sáng.
+- Cảnh tràn hết bề ngang ở đầu trang thì thêm `under-bar` để cảnh chạy tiếp ra sau header.
+- Chuyển động viết bằng JavaScript phải hỏi `useCalm()`; CSS đã tự dừng theo `data-motion`.
+
 ## Phòng tranh (`/portfolio`)
 - Tranh treo ở đâu, chữ của từng góc: sửa `CORNERS` trong `app/utils/gallery.ts`. Tên, năm và ảnh lấy từ database; dự án chưa đăng thì tự bỏ trống chỗ đó.
 - Góc có dây vàng (`thread`) chỉ dành cho hai lần giải cùng một bài toán: cũ bên trái, mới bên phải. Không ghép gượng; không hợp thì treo ở góc luyện tay.

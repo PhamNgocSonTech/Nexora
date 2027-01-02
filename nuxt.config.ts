@@ -23,7 +23,7 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ['~/assets/css/main.css', '~/assets/css/seasons.css'],
+  css: ['~/assets/css/main.css', '~/assets/css/seasons.css', '~/assets/css/glass.css'],
 
   runtimeConfig: {
     // The address people type, e.g. https://example.com. Empty means: whatever this request came to.

@@ -92,10 +92,10 @@ useIntersectionObserver(scene, ([entry]) => {
   visible.value = entry?.isIntersecting ?? true
 })
 
-const calm = usePreferredReducedMotion()
+const calm = useCalm()
 const tilt = (e: PointerEvent) => {
   const el = scene.value
-  if (!el || e.pointerType !== 'mouse' || calm.value === 'reduce') return
+  if (!el || e.pointerType !== 'mouse' || calm.value) return
   const r = el.getBoundingClientRect()
   el.style.setProperty('--mx', String((e.clientX - r.left) / r.width - 0.5))
   el.style.setProperty('--my', String((e.clientY - r.top) / r.height - 0.5))
@@ -143,7 +143,7 @@ async function visit(key: IslandKey) {
   if (!island?.to || flight.value) return
   const entering = key === 'portfolio'
   if (entering) opened.value = null
-  if (calm.value !== 'reduce') {
+  if (!calm.value) {
     const across = (island.cx - VIEW.x) / VIEW.w
     const down = (island.cy - (entering ? 62 : 40) - VIEW.y) / VIEW.h
     const r = scene.value!.getBoundingClientRect()

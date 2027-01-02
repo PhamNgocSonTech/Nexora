@@ -44,7 +44,7 @@ useHead({
 
 <template>
   <div class="overflow-x-clip">
-    <div class="sea home-sea relative overflow-hidden" :class="{ 'live-water': painted }" :data-sky="sky">
+    <div class="sea home-sea under-bar relative overflow-hidden" :class="{ 'live-water': painted }" :data-sky="sky">
       <div v-if="!painted" class="waves" aria-hidden="true" />
       <ClientOnly><LazyHomeWater :shores="islands?.shores" :world="islands?.waters" :boats="harbor.boats" :mood="`${sky} ${festive ? season?.key : ''}`" @painted="painted = $event" /></ClientOnly>
       <HomeSkyWeather v-if="weather" :kind="weather.kind" />

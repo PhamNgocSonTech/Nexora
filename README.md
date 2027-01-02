@@ -37,11 +37,11 @@ Trang cá nhân của Sơn, vẽ thành một quần đảo: mỗi hòn đảo l
 
 <!-- auto:news -->
 
+- **v0.14.0, 02/01/2027: Kính lỏng và bảng cài đặt giao diện.** Thanh đầu trang và các bảng nổi trong như kính, cảnh phía sau cong theo viền. Hiệu ứng viền cong có trên Chrome và Edge bản máy tính. Bảng cài đặt giao diện mở từ đầu trang: nền sáng hoặc tối, kính lỏng và độ trong, hiệu ứng theo dịp, chuyển động. Trang ghi nhớ mọi lựa chọn. Các nút chỉnh giao diện không còn nằm ở cuối trang.
 - **v0.13.0, 01/01/2027: Mặt biển sống động.** Mặt biển ở trang chủ có sóng, ánh nước và bọt trắng ôm theo từng hòn đảo. Thuyền đi tới đâu, nước gợn tới đó. Cánh hoa ngày Tết và tuyết Giáng sinh rơi xuống đúng các đảo, không còn bay qua phần chữ. Trang chủ tự giảm độ chi tiết trên máy yếu để chuyển động vẫn mượt.
 - **v0.12.0, 01/01/2027: Giao diện theo dịp, nền sáng và tối.** Trang tự đổi giao diện vào các dịp lễ như Năm mới, Tết, Trung thu, Halloween, Giáng sinh, và các giải thể thao lớn. Nền sáng cho toàn trang. Mặc định theo thiết bị, chọn lại ở đầu trang hoặc cuối trang. Có thể tắt hiệu ứng theo dịp, trang ghi nhớ lựa chọn. Quần đảo ở trang chủ chuyển động mượt hơn. Mặt biển ở trang báo lỗi hiện thành các sọc dọc.
 - **v0.11.0, 01/01/2027: CV đồng nhất và ảnh xem trước.** Gửi link của bất kỳ trang nào cũng có ảnh xem trước riêng, vẽ từ chính hòn đảo của trang đó. Trang báo lỗi mới khi địa chỉ không tồn tại. CV hiển thị đúng nội dung, thứ tự và kiểu trình bày của bản gốc trên FlowCV. Biểu tượng đi kèm trang thay vì tải từ dịch vụ ngoài, nên trang hiện nhanh hơn. Một link mã nguồn trong Academy không mở được.
 - **v0.10.0, 01/01/2027: Nhật ký phiên bản.** Nhật ký từng phiên bản và những tính năng sắp có. Thông báo khi có phiên bản mới, tải lại chỉ với một lần nhấn. Nexora có số phiên bản chính thức, đồng bộ với tag trên GitHub.
-- **v0.9.0, 01/01/2027: Minh họa tương tác cho mọi chương.** 19 chương Vue và Nuxt đều có minh họa tương tác. Bài tương tác chuyên sâu đầu tiên: cơ chế reactivity của Vue.
 
 Sắp có: bài tương tác về key và hydration; viết bài ngay trên web; mở đảo Playground và Tools.
 

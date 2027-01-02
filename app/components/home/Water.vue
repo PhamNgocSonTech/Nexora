@@ -14,7 +14,7 @@ const emit = defineEmits<{ painted: [on: boolean] }>()
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 const probes = useTemplateRef<HTMLElement[]>('probes')
 const ready = ref(false)
-const calm = usePreferredReducedMotion()
+const calm = useCalm()
 const html = typeof document === 'undefined' ? undefined : document.documentElement
 
 let sea: Sea | undefined
@@ -109,7 +109,7 @@ function paint(at: number) {
 }
 
 function start() {
-  if (frame || !visible || calm.value === 'reduce' || !canvas.value) return
+  if (frame || !visible || calm.value || !canvas.value) return
   sea ??= createSea(canvas.value)
   if (!sea) return
   before = performance.now()
@@ -134,7 +134,11 @@ useIntersectionObserver(canvas, ([entry]) => {
   if (visible) start()
   else pause()
 })
-watch(calm, (v) => (v === 'reduce' ? stop() : undefined))
+watch(calm, (v) => {
+  if (v) return stop()
+  visible = true
+  start()
+})
 watch(() => props.mood, readColors, { flush: 'post' })
 // The theme is a class on <html>, and may follow the device without anyone here knowing.
 useMutationObserver(html, readColors, { attributes: true, attributeFilter: ['class', 'data-season'] })

@@ -76,3 +76,16 @@ export function nextDays(s: SeasonInfo, ms: number): { year: number; days: Days 
   const year = Number(day.slice(0, 4))
   return [...stretches(s, year), ...(s.every ? stretches(s, year + 1) : [])].sort((a, b) => a.days[0].localeCompare(b.days[0])).find((x) => x.days[1] >= day)
 }
+
+// One line for the settings: the occasion that is on and its last day, or the next one and its first.
+export function occasionNote(season: Season | null, ms: number): string {
+  const day = (d: string) => d.split('-').slice(1).reverse().map(Number).join('/')
+  const coming = (s: SeasonInfo) => nextDays(s, ms)?.days
+  if (season) {
+    const info = seasonInfo(season.key)
+    const days = coming(info)
+    return days && days[0] <= vietnamDay(ms) ? `Đang là dịp ${info.name}, đến hết ${day(days[1])}` : `Đang là dịp ${info.name}`
+  }
+  const next = SEASONS.flatMap((s) => (coming(s) ? [{ name: s.name, from: coming(s)![0] }] : [])).sort((a, b) => a.from.localeCompare(b.from))[0]
+  return next ? `Dịp tới: ${next.name}, từ ${day(next.from)}` : ''
+}

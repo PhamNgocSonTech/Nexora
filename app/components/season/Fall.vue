@@ -10,7 +10,7 @@ const TINTS = { petal: ['#fbbf24', '#f9a8d4', '#fde047', '#f472b6'], snow: ['#ff
 type Flake = { x: number; y: number; wet: boolean; height: number; from: number; speed: number; rest: number; size: number; turn: number; spin: number; phase: number; stamp: number }
 
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
-const calm = usePreferredReducedMotion()
+const calm = useCalm()
 let pen: CanvasRenderingContext2D | null = null
 let stamps: HTMLCanvasElement[] = []
 let flakes: Flake[] = []
@@ -101,7 +101,7 @@ function paint(at: number) {
 }
 
 function start() {
-  if (frame || !pen || calm.value === 'reduce' || !land.value.length) return
+  if (frame || !pen || calm.value || !land.value.length) return
   before = performance.now()
   frame = requestAnimationFrame(paint)
 }
@@ -111,6 +111,7 @@ function pause() {
 }
 
 useResizeObserver(canvas, resize)
+watch(calm, (v) => (v ? pause() : start()))
 useIntersectionObserver(canvas, ([entry]) => (entry?.isIntersecting ? start() : pause()))
 onMounted(() => {
   pen = canvas.value?.getContext('2d') ?? null
@@ -124,7 +125,7 @@ onBeforeUnmount(pause)
 </script>
 
 <template>
-  <canvas ref="canvas" class="fall" :style="{ top: `${(-ABOVE / VIEW.h) * 100}%`, height: `${((VIEW.h + ABOVE) / VIEW.h) * 100}%` }" />
+  <canvas v-show="!calm" ref="canvas" class="fall" :style="{ top: `${(-ABOVE / VIEW.h) * 100}%`, height: `${((VIEW.h + ABOVE) / VIEW.h) * 100}%` }" />
 </template>
 
 <style scoped>
@@ -134,10 +135,5 @@ onBeforeUnmount(pause)
   z-index: 1350;
   width: 100%;
   pointer-events: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fall {
-    display: none;
-  }
 }
 </style>

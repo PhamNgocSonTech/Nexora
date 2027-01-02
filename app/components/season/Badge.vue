@@ -3,6 +3,7 @@ const props = defineProps<{ season: Season; text: string }>()
 
 const info = computed(() => seasonInfo(props.season.key))
 const button = useTemplateRef<HTMLElement>('button')
+const { festive } = useAppearance()
 const left = ref('1rem')
 
 // Opens under the badge, or as near as the screen allows.
@@ -13,13 +14,13 @@ function place() {
 </script>
 
 <template>
-  <div class="flex min-w-0 max-[359px]:hidden">
+  <div class="flex min-w-0 max-[419px]:hidden">
     <!-- eslint-disable vue/no-v-html -- drawings from seasonArt.ts -->
     <button ref="button" type="button" class="badge" popovertarget="season-note" :aria-label="text">
       <svg viewBox="0 0 24 24" aria-hidden="true" v-html="seasonIcon(season.key)" />
       <span class="max-md:hidden">{{ text }}</span>
     </button>
-    <div id="season-note" popover class="note" :style="{ left }" @beforetoggle="place">
+    <div id="season-note" popover class="note glass" :style="{ left }" @beforetoggle="place">
       <div class="flex items-start gap-3.5 border-b border-slate-800 pb-3.5">
         <svg viewBox="0 0 24 24" class="h-10 w-10 flex-none" aria-hidden="true" v-html="seasonIcon(season.key)" />
         <div>
@@ -27,7 +28,7 @@ function place() {
           <p>{{ info.wish }}</p>
         </div>
       </div>
-      <SeasonSwitch class="mt-2" />
+      <ThemeToggle v-model="festive" title="Hiệu ứng theo dịp" class="mt-2" />
     </div>
   </div>
 </template>
@@ -60,11 +61,11 @@ function place() {
 }
 .note {
   position: fixed;
-  inset: 3.9rem auto auto;
+  inset: 4.75rem auto auto;
   width: min(21.25rem, calc(100vw - 2rem));
   margin: 0;
   border: 1px solid rgb(var(--slate-700));
-  border-radius: 0.875rem;
+  border-radius: 1.25rem;
   background: rgb(var(--slate-900));
   padding: 1rem;
   font-size: 0.875rem;
