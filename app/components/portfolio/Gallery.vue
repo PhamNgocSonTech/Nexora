@@ -33,7 +33,7 @@ useIntersectionObserver(room, ([entry]) => {
   visible.value = entry?.isIntersecting ?? true
 })
 
-const calm = usePreferredReducedMotion()
+const calm = useCalm()
 // The corner in front of the camera, or -1 for the whole room.
 const at = ref(cornerOf(opened.value))
 const narrow = ref(false)
@@ -61,7 +61,7 @@ function aim() {
 function look(n: number) {
   if (narrow.value) {
     const f = frame.value
-    if (f) f.scrollTo({ left: scrollFor(n), behavior: calm.value === 'reduce' ? 'auto' : 'smooth' })
+    if (f) f.scrollTo({ left: scrollFor(n), behavior: calm.value ? 'auto' : 'smooth' })
     return
   }
   gliding.value = true
@@ -246,6 +246,8 @@ const label = (h: { name: string; date?: number | null; note: string }) => `${h.
   /* A tall tablet would leave the wall lost in open sea. */
   max-height: max(38rem, 100vw);
   overflow: clip;
+  /* The sea goes on behind the floating header. */
+  box-shadow: 0 calc(-3.5rem - 1px) var(--sea-far);
   background: radial-gradient(70rem 40rem at 56% 66%, var(--sea), var(--sea-far) 82%);
 }
 /* Keeps the words readable over whichever wall slides behind them. */

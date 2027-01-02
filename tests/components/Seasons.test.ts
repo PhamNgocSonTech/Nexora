@@ -23,8 +23,7 @@ const show = async (path: string, ms: number) => {
 
 describe('the occasion on the page', () => {
   beforeEach(() => {
-    useAppearance().festive.value = true
-    useAppearance().theme.value = 'auto'
+    useAppearance().reset()
   })
 
   it('greets in the header and the footer', async () => {
@@ -45,17 +44,38 @@ describe('the occasion on the page', () => {
   it('keeps the greeting when the decorations are turned off, and remembers', async () => {
     const w = await show('/blog', TET)
     await vi.waitFor(() => expect(w.find('.dress').exists()).toBe(true))
-    await w.get('footer input[role="switch"]').setValue(false)
+    await toggle(w, 'Hiệu ứng theo dịp').setValue(false)
     expect(w.find('.dress').exists()).toBe(false)
     expect(w.get('footer').text()).toContain('Chúc mừng năm mới')
     expect(document.cookie).toContain('nexora-season=off')
   })
+})
 
-  it('remembers the theme', async () => {
+const toggle = (w: Awaited<ReturnType<typeof show>>, title: string) => w.findAll('#settings label').find((l) => l.text().startsWith(title))!.get('input[role="switch"]')
+
+describe('the settings', () => {
+  beforeEach(() => useAppearance().reset())
+
+  it('opens from the header, and the footer keeps no controls', async () => {
     const w = await show('/blog', PLAIN)
-    await w.get('footer input[value="light"]').setValue(true)
-    expect(useAppearance().theme.value).toBe('light')
-    await vi.waitFor(() => expect(document.cookie).toContain('nexora-theme=light'))
+    expect(w.find('header [popovertarget="settings"]').exists()).toBe(true)
+    expect(w.find('footer input').exists()).toBe(false)
+    expect(w.get('#settings').text()).toContain('Dịp tới: Trung thu, từ 9/9')
+  })
+
+  it('remembers every choice, and puts them all back', async () => {
+    const w = await show('/blog', PLAIN)
+    await w.get('#settings input[value="light"]').setValue(true)
+    await w.get('#settings input[type="range"]').setValue('25')
+    await toggle(w, 'Kính lỏng').setValue(false)
+    await toggle(w, 'Chuyển động').setValue(false)
+    await vi.waitFor(() => {
+      for (const c of ['theme=light', 'clear=25', 'glass=off', 'motion=off']) expect(document.cookie).toContain(`nexora-${c}`)
+    })
+    expect(useAppearance().usual.value).toBe(false)
+    await w.get('#settings .reset').trigger('click')
+    expect(useAppearance().usual.value).toBe(true)
+    expect(useAppearance().theme.value).toBe('auto')
   })
 })
 

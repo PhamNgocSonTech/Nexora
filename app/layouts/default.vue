@@ -11,6 +11,8 @@ const product = computed(() => productOf(section.value))
 
 const { season, info, badge, year, now } = useSeason()
 const { festive } = useAppearance()
+const bar = useTemplateRef<HTMLElement>('bar')
+useLens(bar)
 // A page left open changes at midnight too.
 useIntervalFn(() => (now.value = Date.now()), 60_000, { immediateCallback: false })
 onMounted(() => (now.value = Date.now()))
@@ -18,13 +20,13 @@ onMounted(() => (now.value = Date.now()))
 
 <template>
   <div class="min-h-screen flex flex-col" :data-section="section">
-    <header class="print:hidden sticky top-0 z-40 border-b border-slate-900/80 bg-slate-950/70 backdrop-blur">
-      <div class="container-page flex h-14 items-center gap-1.5 md:gap-3.5">
-        <NuxtLink to="/" aria-label="Nexora, về trang chủ" class="py-1 text-base text-slate-50 sm:text-lg">
+    <header class="site-header print:hidden sticky top-0 z-40 border-b border-slate-900/80 bg-slate-950/70 backdrop-blur">
+      <div ref="bar" class="site-bar glass container-page relative flex h-14 items-center gap-1.5 md:gap-3.5">
+        <NuxtLink to="/" aria-label="Nexora, về trang chủ" class="py-1 text-base text-slate-50 max-[389px]:text-[0.8125rem] max-[339px]:text-[0.625rem] sm:text-lg">
           <BrandLogo :product="product" />
         </NuxtLink>
         <LazySeasonBadge v-if="season" :season="season" :text="badge" />
-        <nav class="ml-auto flex items-center gap-3 text-sm max-[359px]:gap-2 max-[359px]:text-[0.8125rem] sm:gap-6">
+        <nav class="ml-auto flex items-center gap-3 text-sm max-[389px]:gap-2 max-[389px]:text-[0.8125rem] max-[339px]:gap-1.5 max-[339px]:text-xs sm:gap-6">
           <NuxtLink
             v-for="item in nav"
             :key="item.to"
@@ -35,7 +37,9 @@ onMounted(() => (now.value = Date.now()))
             {{ item.label }}
           </NuxtLink>
         </nav>
-        <ThemeButton class="-mr-2.5 max-md:hidden" />
+        <button type="button" popovertarget="settings" aria-label="Cài đặt giao diện" class="grid h-11 w-11 flex-none place-items-center rounded-full text-slate-300 transition-colors hover:bg-slate-400/20 hover:text-slate-50 max-md:-mx-1 max-[339px]:w-9">
+          <Icon name="lucide:sliders-horizontal" class="h-5 w-5" />
+        </button>
       </div>
     </header>
 
@@ -64,10 +68,6 @@ onMounted(() => (now.value = Date.now()))
             <p class="soft mt-1.5">{{ info?.wish }}</p>
           </div>
           <p class="soft mt-2 text-sm">© {{ year }} Sơn</p>
-          <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <ThemePicker />
-            <SeasonSwitch v-if="season" />
-          </div>
         </div>
         <nav aria-label="Cuối trang" class="flex flex-wrap gap-x-7 gap-y-3 text-sm lg:max-w-[29rem] lg:justify-end">
           <NuxtLink to="/portfolio" class="underline-offset-4 hover:underline">Portfolio</NuxtLink>
@@ -89,6 +89,7 @@ onMounted(() => (now.value = Date.now()))
         </nav>
       </div>
     </footer>
+    <ThemeSettings />
     <WhatsNew />
   </div>
 </template>

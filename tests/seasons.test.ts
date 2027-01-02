@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MIDAUTUMN, SEASONS, TET, lunarYear, nextDays, seasonAt, seasonInfo, vietnamDay } from '../shared/utils/seasons'
+import { MIDAUTUMN, SEASONS, TET, lunarYear, nextDays, occasionNote, seasonAt, seasonInfo, vietnamDay } from '../shared/utils/seasons'
 
 // A moment on a Vietnamese clock.
 const vn = (s: string) => Date.parse(`${s}+07:00`)
@@ -89,4 +89,13 @@ it('finds the next days of an occasion', () => {
 
 it('has one entry per occasion', () => {
   expect(new Set(SEASONS.map((s) => s.key)).size).toBe(SEASONS.length)
+})
+
+it('says in one line which occasion is on, or comes next', () => {
+  const note = (at: string) => occasionNote(seasonAt(vn(at)), vn(at))
+  expect(note('2027-01-02T12:00:00')).toBe('Đang là dịp Năm mới, đến hết 7/1')
+  expect(note('2027-01-08T00:30:00')).toBe('Dịp tới: Tết, từ 30/1')
+  expect(note('2027-12-27T12:00:00')).toBe('Dịp tới: Năm mới, từ 31/12')
+  // Shown early on the admin page.
+  expect(occasionNote({ key: 'tet', year: 2027 }, vn('2027-01-02T12:00:00'))).toBe('Đang là dịp Tết')
 })

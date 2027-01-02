@@ -20,6 +20,18 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.14.0',
+    date: '2027-01-02',
+    title: 'Kính lỏng và bảng cài đặt giao diện',
+    island: 'core',
+    to: '/',
+    added: [
+      'Thanh đầu trang và các bảng nổi trong như kính, cảnh phía sau cong theo viền. Hiệu ứng viền cong có trên Chrome và Edge bản máy tính.',
+      'Bảng cài đặt giao diện mở từ đầu trang: nền sáng hoặc tối, kính lỏng và độ trong, hiệu ứng theo dịp, chuyển động. Trang ghi nhớ mọi lựa chọn.',
+    ],
+    better: ['Các nút chỉnh giao diện không còn nằm ở cuối trang.'],
+  },
+  {
     version: '0.13.0',
     date: '2027-01-01',
     title: 'Mặt biển sống động',

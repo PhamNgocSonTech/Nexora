@@ -84,7 +84,7 @@ const reload = () => location.reload()
 <template>
   <div class="print:hidden">
     <!-- In the margin where there is one. On narrower screens it steps aside while scrolling down. -->
-    <button type="button" popovertarget="whats-new" class="edge" :class="{ hello, away }" :aria-label="`Có gì mới, Nexora v${CURRENT.version}`" @focus="away = false">
+    <button type="button" popovertarget="whats-new" class="edge glass" :class="{ hello, away }" :aria-label="`Có gì mới, Nexora v${CURRENT.version}`" @focus="away = false">
       <Icon name="lucide:sparkles" class="h-5 w-5 shrink-0 text-accent-hi" />
       <span class="edge-text"><span>Có gì mới</span></span>
       <span v-if="unread" class="tabular absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-semibold text-ink">{{ unread }}</span>

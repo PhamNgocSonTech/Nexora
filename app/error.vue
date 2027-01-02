@@ -11,7 +11,7 @@ const leave = (to: string) => clearError({ redirect: to })
 
 <template>
   <NuxtLayout>
-    <div class="sea dark-scene relative overflow-hidden" data-sky="day">
+    <div class="sea dark-scene under-bar relative overflow-hidden" data-sky="day">
       <div class="calm absolute inset-0" aria-hidden="true"><div class="waves" /></div>
       <div class="container-page relative grid min-h-[34rem] items-center gap-10 py-16 md:grid-cols-[minmax(0,1fr)_24rem]">
         <div>

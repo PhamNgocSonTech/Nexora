@@ -346,6 +346,9 @@ const budR = bud(1.35, 5.1)
   100% { transform: none; opacity: 0; }
 }
 
+[data-motion='off'] .toppled .drop { transform: translate(-49.5px, 105.6px) rotate(-240deg); }
+[data-motion='off'] .sweep { transform: rotate(-20deg); }
+[data-motion='off'] .ring { transform: scale(calc(var(--n) * 0.3)); opacity: 0.4; }
 @media (prefers-reduced-motion: reduce) {
   .foam, .blink, .float, .halo, .rays, .spark, .sweep, .slew, .ring, .drop {
     animation: none;

@@ -271,6 +271,13 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 - [ ] Thử trên điện thoại thật
 - [ ] Nếu trang mở chậm trên điện thoại: chuyển đảo từ SVG sang ảnh do server vẽ sẵn
 
+## 2027-01-02 — Kính lỏng và bảng cài đặt (branch `feat/settings-glass`)
+
+- [x] Bảng cài đặt ở header, bỏ các nút ở footer; lưu bằng cookie nên server vẽ đúng từ đầu
+- [x] Kính lỏng tự viết, không thêm thư viện; máy tính vẫn khoảng 120 fps
+- [x] Nút tắt chuyển động cho máy yếu
+- [ ] Thử trên Safari, Firefox và điện thoại thật
+
 **Tồn đọng:**
 - [ ] Đua thuyền: Sơn không ưu tiên, thấy giống tính năng phụ thêm
 - [ ] Mang tính năng của Dream Diary sang blog (viết bài trên web, bài xem nhiều), cần đăng nhập trước
