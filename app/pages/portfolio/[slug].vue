@@ -74,7 +74,8 @@ useHead({
         </div>
       </div>
 
-      <div v-if="island" class="stage painting mt-12" :style="{ '--c': island.color }">
+      <PortfolioBuddioTour v-if="data.slug === PLINTH.slug" class="mt-12" />
+      <div v-else-if="island" class="stage painting mt-12" :style="{ '--c': island.color }">
         <HomeIslandArt :island="island" class="mx-auto max-w-[30rem]" />
       </div>
       <img
@@ -86,7 +87,7 @@ useHead({
 
       <div class="mt-14 grid gap-x-16 gap-y-12 lg:grid-cols-[7fr_5fr]">
         <section v-if="data.highlights.length">
-          <h2 class="text-2xl font-semibold tracking-tight text-slate-50">Làm được gì</h2>
+          <h2 class="text-2xl font-semibold tracking-tight text-slate-50">{{ data.slug === PLINTH.slug ? 'Bên trong app' : 'Làm được gì' }}</h2>
           <ul class="mt-5 space-y-4">
             <li v-for="h in data.highlights" :key="h" class="flex gap-3 text-lg leading-relaxed text-slate-300">
               <Icon name="lucide:check" class="mt-1.5 h-5 w-5 flex-none text-accent-hi" />

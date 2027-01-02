@@ -278,6 +278,12 @@ Khi deploy: Nginx phải chuyển tiếp WebSocket (`proxy_http_version 1.1`, he
 - [x] Nút tắt chuyển động cho máy yếu
 - [ ] Thử trên Safari, Firefox và điện thoại thật
 
+## 2027-01-02 — Trang Buddio với ảnh thật (branch `feat/buddio-page`)
+
+- [x] Ảnh chụp từ app thật, tai nghe đang kết nối; đảo ở trang chủ giữ hình vẽ
+- [ ] Thay ảnh sản phẩm của Sony trong app bằng ảnh Sơn tự chụp
+- [ ] Buddio: tăng version và phát hành bản mới
+
 **Tồn đọng:**
 - [ ] Đua thuyền: Sơn không ưu tiên, thấy giống tính năng phụ thêm
 - [ ] Mang tính năng của Dream Diary sang blog (viết bài trên web, bài xem nhiều), cần đăng nhập trước

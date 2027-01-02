@@ -20,6 +20,14 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: '0.15.0',
+    date: '2027-01-02',
+    title: 'Trang Buddio với ảnh thật',
+    island: 'buddio',
+    to: '/portfolio/buddio',
+    better: ['Trang chi tiết Buddio có ảnh chụp từ app khi tai nghe đang kết nối: cửa sổ chính ở nền tối và sáng, popup, pin từng bên và phần chỉnh âm thanh.'],
+  },
+  {
     version: '0.14.0',
     date: '2027-01-02',
     title: 'Kính lỏng và bảng cài đặt giao diện',
