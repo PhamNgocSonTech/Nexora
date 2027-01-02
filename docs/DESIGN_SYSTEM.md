@@ -79,6 +79,7 @@ Tokens + nguyên tắc UI cho toàn bộ dự án. Mọi branch UI phải tuân.
 - Dự án mới có ảnh phải có chỗ treo, test sẽ báo nếu thiếu.
 - Khung xám là việc cũ, khung vàng là việc năm nay. Chỉ tranh hiện tại chuyển động, và chỉ khi đang đứng ở góc đó.
 - Cỡ phòng tính bằng `em` (1em = 100 đơn vị của `iso()`), nên đổi `font-size` của `.stage` là đổi cả phòng.
+- Ảnh Buddio nằm ở `public/img/buddio/`, chụp từ app thật ở tỉ lệ 2x, không dựng lại bằng HTML. Trang: `<PortfolioBuddioTour>`.
 - Trang nào muốn chuyển cảnh liền mạch thì đặt `viewTransition` trong `definePageMeta` và `view-transition-name: painting` cho hình chính.
 - Biến CSS đổi trên cả cảnh thì khai báo `@property` với `inherits: false`, nếu không trình duyệt tính lại màu mọi mặt vẽ.
 

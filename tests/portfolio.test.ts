@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import { PORTFOLIO } from '../server/db/portfolio-data'
 import { filterItems, toFilter, type PortfolioItem } from '~/utils/portfolio'
@@ -12,6 +12,12 @@ describe('portfolio data', () => {
 
   it('points every image at a file that ships with the site', () => {
     for (const p of PORTFOLIO) if (p.imageUrl) expect(existsSync(`public${p.imageUrl}`), p.imageUrl).toBe(true)
+  })
+
+  it('has every photograph of Buddio', () => {
+    const files = readFileSync('app/components/portfolio/BuddioTour.vue', 'utf8').match(/\/img\/buddio\/[\w-]+\.webp/g)!
+    expect(files.length).toBeGreaterThan(3)
+    for (const f of files) expect(existsSync(`public${f}`), f).toBe(true)
   })
 
   it('never swaps the demo and source links', () => {

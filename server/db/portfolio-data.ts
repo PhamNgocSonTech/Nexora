@@ -32,10 +32,10 @@ const products: Row[] = [
     description:
       'App Windows cho tai nghe Sony. Tôi dùng LinkBuds S hằng ngày mà Windows không báo pin từng bên, nên tự viết một app để xem.',
     highlights: [
-      'Xem pin tai trái, tai phải và hộp sạc ngay ở khay hệ thống',
-      'Bật popup khi tai nghe kết nối, ngắt, hoặc khi cất một bên vào hộp',
-      'Chỉnh chống ồn, âm lượng và điều khiển nhạc mà không cần mở điện thoại',
-      'Phần giao thức dựa trên dự án mã nguồn mở open-headphones-connect',
+      'Giữ một kết nối liên tục với tai nghe, mất sóng thì tự nối lại',
+      'Giao diện viết bằng Vue, phần chạy trong Windows viết bằng Rust',
+      'Phần giao thức và kết nối Bluetooth dựa trên dự án mã nguồn mở open-headphones-connect, tôi thêm phần đọc tên bài hát',
+      'Đã thử trên LinkBuds S thật',
     ],
     techStack: ['Rust', 'Tauri 2', 'Vue 3', 'TypeScript', 'Tailwind CSS', 'Bluetooth RFCOMM'],
     repoUrl: `${GITHUB}/mdr-companion`,

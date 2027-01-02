@@ -73,7 +73,7 @@ describe('the panel', () => {
     await w.get(`[data-release="${old.version}"]`).trigger('click')
     const shown = w.get('#whats-list').text()
     for (const line of [...old.added!, ...old.fixed!]) expect(shown).toContain(line)
-    expect(shown).not.toContain(CURRENT.added![0])
+    for (const line of CHANGE_KINDS.flatMap((k) => CURRENT[k.key] ?? [])) expect(shown).not.toContain(line)
   })
 
   it('shows what is coming on the second tab', async () => {
